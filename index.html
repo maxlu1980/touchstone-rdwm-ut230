@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="ext-resource-dependency" content="assets/lg-displacement.png" data-resource-id="lgDisplacement" />
+<meta name="ext-resource-dependency" content="assets/concrete-sunny.jpg" data-resource-id="concreteSunny" />
+<title>Touchstone DMRI by UT-230 — Liquid Glass Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="touchstone-tokens.css">
+<link rel="stylesheet" href="liquid-glass.css">
+</head>
+<body>
+
+<div class="facade-scene" aria-hidden="true">
+  <canvas class="facade-canvas" width="16" height="9"></canvas>
+  <div class="facade-atmo"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="lgLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="lgFeImage" href="assets/lg-displacement.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lgMap"></feImage>
+      <feDisplacementMap in="SourceGraphic" in2="lgMap" scale="78" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
+<nav>
+  <div class="nav-links">
+    <a href="#how" data-i18n="nav.how"></a>
+    <a href="#advantages" data-i18n="nav.adv"></a>
+    <a href="#timeline" data-i18n="nav.timeline"></a>
+    <a href="#specs" data-i18n="nav.specs"></a>
+    <a href="#lcc" data-i18n="nav.lcc"></a>
+    <a href="#compare" data-i18n="nav.cmp"></a>
+    <a href="DMRI Roof Simulator.html" class="nav-sim">Simulator</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="en" title="English">English</button>
+    <button class="lang-btn" data-lang="zh" title="Traditional Chinese">繁體中文</button>
+    <button class="lang-btn" data-lang="ja" title="Japanese">日本語</button>
+    <button class="lang-btn" data-lang="vi" title="Vietnamese">Tiếng Việt</button>
+    <button class="lang-btn" data-lang="ms" title="Malay">Bahasa Melayu</button>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-cat">Damaged waterproofing membrane / INJECTION</div>
+    <div class="hero-badge"><span></span> <span data-i18n="hero.badge"></span></div>
+    <div class="hero-stamp">UT-230</div>
+    <div class="hero-title"><span class="accent" data-i18n="hero.title1">Touchstone DMRI</span><br><span data-i18n="hero.title2"></span></div>
+    <div class="hero-desc" data-i18n="hero.desc"></div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label" data-i18n="hero.stat1"></div></div>
+      <div class="stat"><div class="stat-num">100<span>%</span></div><div class="stat-label" data-i18n="hero.stat2"></div></div>
+      <div class="stat"><div class="stat-num" data-i18n="hero.stat3num"></div><div class="stat-label" data-i18n="hero.stat3"></div></div>
+      <div class="stat"><div class="stat-num" data-i18n="hero.stat4num"></div><div class="stat-label" data-i18n="hero.stat4"></div></div>
+      <div class="stat"><div class="stat-num" data-i18n="hero.stat5num"></div><div class="stat-label" data-i18n="hero.stat5"></div></div>
+    </div>
+  </div>
+  <div class="hero-scroll" data-i18n="hero.scroll"></div>
+</section>
+
+<div class="netis-strip">
+  <div class="netis-item"><strong data-i18n="netis.1a"></strong> <span data-i18n="netis.1b"></span></div>
+  <div class="netis-item"><strong data-i18n="netis.2a"></strong> <span data-i18n="netis.2b"></span></div>
+  <div class="netis-item"><strong>100%</strong> <span data-i18n="netis.3b"></span></div>
+  <div class="netis-item"><strong>ADR-Free</strong> <span data-i18n="netis.4b"></span></div>
+</div>
+
+<section id="how">
+<div class="container">
+  <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 01</span></div></div>
+  <div class="section-head">
+    <div class="section-label" data-i18n="how.label"></div>
+    <div class="section-title" data-i18n="how.title"></div>
+    <hr class="rule">
+    <p class="section-sub" data-i18n="how.sub"></p>
+  </div>
+  <div class="mech3d fade-in" id="mech3d" data-screen-label="Mechanism 3D" style="margin-top:48px;">
+    <canvas class="mech3d-canvas"></canvas>
+    <div class="mech3d-caption"><span class="mech3d-cap-num">—</span><span class="mech3d-cap-title"></span></div>
+    <div class="mech3d-ui">
+      <button class="mech3d-play" type="button" aria-label="Play">▶</button>
+      <div class="mech3d-track">
+        <input class="mech3d-scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Timeline">
+        <div class="mech3d-marks">
+          <button class="mech3d-mark" data-t="0.44" style="left:44%" type="button">01</button>
+          <button class="mech3d-mark" data-t="0.57" style="left:57%" type="button">02</button>
+          <button class="mech3d-mark" data-t="0.69" style="left:69%" type="button">03</button>
+          <button class="mech3d-mark" data-t="0.80" style="left:80%" type="button">04</button>
+        </div>
+      </div>
+      <span class="mech3d-time">0:00 / 0:30</span>
+      <button class="mech3d-replay" type="button" aria-label="Replay">↺</button>
+    </div>
+  </div>
+  <div class="how-wrap" style="margin-top:60px">
+    <div class="how-steps" id="howSteps">
+      <div class="how-step active" data-idx="0">
+        <div class="how-step-num">01</div>
+        <div class="how-step-text"><h4 data-i18n="how.s1title"></h4><p data-i18n="how.s1desc"></p></div>
+      </div>
+      <div class="how-step" data-idx="1">
+        <div class="how-step-num">02</div>
+        <div class="how-step-text"><h4 data-i18n="how.s2title"></h4><p data-i18n="how.s2desc"></p></div>
+      </div>
+      <div class="how-step" data-idx="2">
+        <div class="how-step-num">03</div>
+        <div class="how-step-text"><h4 data-i18n="how.s3title"></h4><p data-i18n="how.s3desc"></p></div>
+      </div>
+      <div class="how-step" data-idx="3">
+        <div class="how-step-num">04</div>
+        <div class="how-step-text"><h4 data-i18n="how.s4title"></h4><p data-i18n="how.s4desc"></p></div>
+      </div>
+    </div>
+    <div class="cross-section-wrap">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:12px;font-family:'Georgia',sans-serif;" data-i18n="how.diagram"></div>
+      <div class="model-toggle" id="modelToggle" style="display:flex;gap:0;margin-bottom:16px;background:var(--ts-gray-100);border:1px solid var(--border);border-radius:4px;padding:3px;">
+        <button class="model-btn active" data-model="A" style="flex:1;padding:8px 10px;background:var(--accent2);color:#1E1606;border:none;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0.5px;font-family:inherit;transition:all .2s;" data-i18n="how.modelA"></button>
+        <button class="model-btn" data-model="B" style="flex:1;padding:8px 10px;background:transparent;color:var(--sub);border:none;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;letter-spacing:0.5px;font-family:inherit;transition:all .2s;" data-i18n="how.modelB"></button>
+      </div>
+      <div id="modelInfo" style="font-size:11px;color:var(--sub);margin-bottom:14px;line-height:1.6;font-family:'Georgia',sans-serif;letter-spacing:0.3px;" data-i18n="how.modelAdesc"></div>
+      <svg id="crossSvg" viewBox="0 0 560 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="470" fill="#1c1404"/>
+        <defs>
+          <filter id="texScreed" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="5" seed="4" stitchTiles="stitch" result="n"/><feDiffuseLighting in="n" surfaceScale="2" diffuseConstant="1.05" lighting-color="#b9b3a6" result="l"><feDistantLight azimuth="228" elevation="54"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+          <filter id="texConc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045 0.06" numOctaves="5" seed="11" stitchTiles="stitch" result="n"/><feDiffuseLighting in="n" surfaceScale="2.5" diffuseConstant="1.0" lighting-color="#807f7b" result="l"><feDistantLight azimuth="228" elevation="50"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+          <filter id="texSlab" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.055" numOctaves="5" seed="23" stitchTiles="stitch" result="n"/><feDiffuseLighting in="n" surfaceScale="2.1" diffuseConstant="1.08" lighting-color="#cbc0ad" result="l"><feDistantLight azimuth="228" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+          <filter id="insTex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.025" numOctaves="3" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="1.4" diffuseConstant="1.12" lighting-color="#d2bd6e" result="l"><feDistantLight azimuth="228" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+          <linearGradient id="memGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aabe2"/><stop offset="0.5" stop-color="#1f86c2"/><stop offset="1" stop-color="#136b9f"/></linearGradient>
+          <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#54585c"/><stop offset="0.22" stop-color="#c4c9cd"/><stop offset="0.46" stop-color="#eef1f3"/><stop offset="0.6" stop-color="#b3b8bc"/><stop offset="0.8" stop-color="#7a7f83"/><stop offset="1" stop-color="#494d51"/></linearGradient>
+          <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#75797c"/><stop offset="0.5" stop-color="#e8ebed"/><stop offset="1" stop-color="#5a5e61"/></linearGradient>
+          <pattern id="knurl" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.4" height="3.4" fill="#161618"/><line x1="0" y1="0" x2="0" y2="3.4" stroke="#3c3c40" stroke-width="0.7"/><line x1="0" y1="0" x2="3.4" y2="0" stroke="#27272b" stroke-width="0.6"/></pattern>
+          <pattern id="blockKnurl" width="4.6" height="4.6" patternUnits="userSpaceOnUse"><rect width="4.6" height="4.6" fill="#0b0b0d"/><rect x="0.5" y="0.5" width="3.6" height="3.6" rx="0.35" fill="#2c2c31"/><rect x="0.7" y="0.7" width="3.2" height="1.4" fill="#3e3e44" opacity="0.85"/><rect x="0.7" y="2.9" width="3.2" height="1.0" fill="#060607" opacity="0.85"/></pattern>
+          <g id="packerArt">
+            <!-- grease-nipple (zerk) -->
+            <path d="M0 0 C2.3 0 3.4 1.5 3.4 3.1 C3.4 4.8 2 6 0 6 C-2 6 -3.4 4.8 -3.4 3.1 C-3.4 1.5 -2.3 0 0 0 Z" fill="url(#capGrad)" stroke="#3a3e42" stroke-width="0.4"/>
+            <ellipse cx="-1" cy="2.4" rx="0.8" ry="1.2" fill="#ffffff" opacity="0.75"/>
+            <rect x="-1.4" y="5.8" width="2.8" height="2" fill="url(#capGrad)"/>
+            <rect x="-3.4" y="7.6" width="6.8" height="3.8" rx="0.3" fill="#cfd3d6" stroke="#3a3e42" stroke-width="0.4"/>
+            <rect x="-3.4" y="7.6" width="2.3" height="3.8" fill="#7e8387"/>
+            <rect x="1.1" y="7.6" width="2.3" height="3.8" fill="#5c6166"/>
+            <rect x="-2.4" y="11.4" width="4.8" height="3.6" fill="url(#capGrad)"/>
+            <!-- UPPER hex shaft -->
+            <path d="M-7.6 18 L-4.4 15 L4.4 15 L7.6 18 Z" fill="#c2c6c9" stroke="#383c40" stroke-width="0.3"/>
+            <rect x="-7.6" y="18" width="5.0" height="27" fill="#868b8f"/>
+            <rect x="-2.6" y="18" width="5.2" height="27" fill="#eef1f3"/>
+            <rect x="2.6" y="18" width="5.0" height="27" fill="#5c6166"/>
+            <rect x="-1.4" y="18" width="1.4" height="27" fill="#ffffff" opacity="0.5"/>
+            <line x1="-2.6" y1="15" x2="-2.6" y2="45" stroke="#383c40" stroke-width="0.35"/>
+            <line x1="2.6" y1="15" x2="2.6" y2="45" stroke="#2c3034" stroke-width="0.4"/>
+            <rect x="-7.6" y="18" width="15.2" height="27" fill="none" stroke="#383c40" stroke-width="0.4"/>
+            <!-- MID hex coupling (wider) -->
+            <rect x="-8.8" y="45" width="5.7" height="7" fill="#8b9094"/>
+            <rect x="-3.1" y="45" width="6.2" height="7" fill="#eef1f3"/>
+            <rect x="3.1" y="45" width="5.7" height="7" fill="#5c6166"/>
+            <rect x="-8.8" y="45" width="17.6" height="7" fill="none" stroke="#383c40" stroke-width="0.5"/>
+            <line x1="-8.8" y1="45" x2="8.8" y2="45" stroke="#f1f3f4" stroke-width="0.4" opacity="0.6"/>
+            <!-- LOWER hex shaft -->
+            <path d="M-8.8 52 L-7.6 54 L7.6 54 L8.8 52 Z" fill="#a9aeb1" stroke="#383c40" stroke-width="0.3"/>
+            <rect x="-7.6" y="54" width="5.0" height="22" fill="#868b8f"/>
+            <rect x="-2.6" y="54" width="5.2" height="22" fill="#eef1f3"/>
+            <rect x="2.6" y="54" width="5.0" height="22" fill="#5c6166"/>
+            <rect x="-1.4" y="54" width="1.4" height="22" fill="#ffffff" opacity="0.5"/>
+            <line x1="-2.6" y1="54" x2="-2.6" y2="76" stroke="#383c40" stroke-width="0.35"/>
+            <line x1="2.6" y1="54" x2="2.6" y2="76" stroke="#2c3034" stroke-width="0.4"/>
+            <rect x="-7.6" y="54" width="15.2" height="22" fill="none" stroke="#383c40" stroke-width="0.4"/>
+            <!-- steel collar into rubber -->
+            <path d="M-7.6 76 L-9 79 L9 79 L7.6 76 Z" fill="url(#capGrad)" stroke="#3d4145" stroke-width="0.4"/>
+            <rect x="-9" y="79" width="18" height="2.4" fill="url(#capGrad)" stroke="#3d4145" stroke-width="0.35"/>
+            <!-- rubber band 1 -->
+            <rect x="-9" y="81.4" width="18" height="18" fill="url(#blockKnurl)" stroke="#070708" stroke-width="0.7"/>
+            <rect x="-8.4" y="82.4" width="2.2" height="16" fill="#ffffff" opacity="0.07"/>
+            <!-- steel mid ring -->
+            <rect x="-9" y="99.4" width="18" height="2.8" fill="url(#capGrad)" stroke="#3d4145" stroke-width="0.35"/>
+            <!-- rubber band 2 -->
+            <rect x="-9" y="102.2" width="18" height="15.5" fill="url(#blockKnurl)" stroke="#070708" stroke-width="0.7"/>
+            <rect x="-8.4" y="103.2" width="2.2" height="13.5" fill="#ffffff" opacity="0.07"/>
+            <!-- bottom steel nut -->
+            <rect x="-7" y="117.7" width="14" height="3.4" rx="0.5" fill="url(#capGrad)" stroke="#3d4145" stroke-width="0.4"/>
+            <path d="M-5.8 121.1 L5.8 121.1 L4.2 125.4 Q0 127.6 -4.2 125.4 Z" fill="url(#capGrad)" stroke="#3d4145" stroke-width="0.5"/>
+          </g>
+          <linearGradient id="rainGrad" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4eefb" stop-opacity="0"/><stop offset="0.45" stop-color="#cfeaf7" stop-opacity="0.5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.85"/></linearGradient>
+          <radialGradient id="dropGrad" cx="0.4" cy="0.34" r="0.8"><stop offset="0" stop-color="#eaf7fd"/><stop offset="0.5" stop-color="#7fc4e8"/><stop offset="1" stop-color="#2f8fc4"/></radialGradient>
+          <g id="dropArt"><path d="M0,-9 C3,-3 6,0 6,4 A6,6 0 1,1 -6,4 C-6,0 -3,-3 0,-9 Z" fill="url(#dropGrad)" stroke="#9fd6ee" stroke-width="0.5"/><ellipse cx="-2" cy="2.5" rx="1.5" ry="2.3" fill="#ffffff" opacity="0.7"/></g>
+        </defs>
+        <!-- Rain (water) -->
+        <g opacity="0.8" stroke-linecap="round">
+          <line x1="80" y1="-2" x2="68" y2="40" stroke="url(#rainGrad)" stroke-width="1.8"/>
+          <line x1="170" y1="-2" x2="158" y2="40" stroke="url(#rainGrad)" stroke-width="1.4"/>
+          <line x1="248" y1="-2" x2="236" y2="40" stroke="url(#rainGrad)" stroke-width="1.2"/>
+          <line x1="330" y1="-2" x2="318" y2="40" stroke="url(#rainGrad)" stroke-width="1.6"/>
+          <line x1="400" y1="-2" x2="388" y2="40" stroke="url(#rainGrad)" stroke-width="1.3"/>
+          <line x1="468" y1="-2" x2="456" y2="40" stroke="url(#rainGrad)" stroke-width="1.7"/>
+          <line x1="510" y1="-2" x2="498" y2="40" stroke="url(#rainGrad)" stroke-width="1.2"/>
+        </g>
+
+        <!-- ===== MODEL A: NO INSULATION ===== -->
+        <g id="model-A">
+          <!-- Tiles + tile adhesive -->
+          <g id="finish-A">
+            <rect x="20" y="44" width="520" height="24" fill="#1f1912"/>
+            <g>
+              <rect x="22" y="45.5" width="61" height="20" fill="#968d80"/>
+              <rect x="87" y="45.5" width="61" height="20" fill="#8f867a"/>
+              <rect x="152" y="45.5" width="61" height="20" fill="#998f82"/>
+              <rect x="217" y="45.5" width="61" height="20" fill="#90887b"/>
+              <rect x="282" y="45.5" width="61" height="20" fill="#968d80"/>
+              <rect x="347" y="45.5" width="61" height="20" fill="#8e857a"/>
+              <rect x="412" y="45.5" width="61" height="20" fill="#988f81"/>
+              <rect x="477" y="45.5" width="61" height="20" fill="#91897c"/>
+            </g>
+            <g fill="#b9b0a1" opacity="0.55">
+              <rect x="22" y="45.5" width="61" height="2"/><rect x="87" y="45.5" width="61" height="2"/><rect x="152" y="45.5" width="61" height="2"/><rect x="217" y="45.5" width="61" height="2"/><rect x="282" y="45.5" width="61" height="2"/><rect x="347" y="45.5" width="61" height="2"/><rect x="412" y="45.5" width="61" height="2"/><rect x="477" y="45.5" width="61" height="2"/>
+            </g>
+            <rect x="20" y="68" width="520" height="10" fill="#57503e"/>
+            <line x1="23" y1="73" x2="537" y2="73" stroke="#3a3426" stroke-width="6" stroke-dasharray="3 5"/>
+          </g>
+          <rect x="20" y="78" width="520" height="100" fill="#444" filter="url(#texConc)"/>
+          <path d="M232 78 L226 124 L238 148 L230 178" stroke="#120d07" stroke-width="3" fill="none" opacity="0.9"/>
+          <rect x="20" y="178" width="520" height="22" fill="url(#memGrad)"/>
+          <rect x="20" y="179" width="520" height="2" fill="#c4e8fa" opacity="0.65"/>
+          <rect x="20" y="178" width="520" height="22" fill="none" stroke="#ECB000" stroke-width="1.8" stroke-dasharray="6 3"/>
+          <rect x="20" y="200" width="520" height="14" fill="#120d07" opacity="0.88"/>
+          <rect x="20" y="214" width="520" height="120" fill="#777" filter="url(#texSlab)"/><g id="rebar-A"><line x1="36" y1="236" x2="524" y2="236" stroke="#33302a" stroke-width="2"/><line x1="59.95" y1="236" x2="524" y2="236" stroke="#33302a" stroke-width="6.4" stroke-dasharray="0.1 47.9" stroke-linecap="round"/><line x1="59.95" y1="234.592" x2="524" y2="234.592" stroke="#8d8a83" stroke-width="1.92" stroke-dasharray="0.1 47.9" stroke-linecap="round" opacity="0.55"/><line x1="36" y1="312" x2="524" y2="312" stroke="#33302a" stroke-width="2"/><line x1="59.95" y1="312" x2="524" y2="312" stroke="#33302a" stroke-width="6.4" stroke-dasharray="0.1 47.9" stroke-linecap="round"/><line x1="59.95" y1="310.592" x2="524" y2="310.592" stroke="#8d8a83" stroke-width="1.92" stroke-dasharray="0.1 47.9" stroke-linecap="round" opacity="0.55"/></g>
+          <path d="M334 214 L328 286 L344 318 L338 334" stroke="#120d07" stroke-width="3.2" fill="none" opacity="0.9"/>
+          <rect x="20" y="334" width="520" height="24" fill="#2a241a" filter="url(#texSlab)" opacity="0.55"/>
+          <line x1="20" y1="78" x2="540" y2="78" stroke="#0c0905" stroke-width="1"/>
+          <line x1="20" y1="214" x2="540" y2="214" stroke="#0c0905" stroke-width="1"/>
+          <line x1="20" y1="334" x2="540" y2="334" stroke="#0c0905" stroke-width="1"/>
+          <text x="36" y="65" fill="#f4ede1" font-size="13" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.pm">保護モルタル</text>
+          <text x="36" y="132" fill="#f4ede1" font-size="13" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.sc">シンダーコンクリート（保護層）</text>
+          <text x="36" y="194" fill="#ffffff" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a3a57;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.wl">既設防水層</text>
+          <text x="36" y="280" fill="#f4ede1" font-size="13" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.sl">スラブコンクリート</text>
+          <text x="36" y="350" fill="#d7c9a6" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="600" style="paint-order:stroke;stroke:#0a0805;stroke-width:2.5px;stroke-linejoin:round;" data-i18n="how.svg.cl">階下天井面</text>
+          <g id="drillhole-A">
+            <rect x="172.5" y="44" width="15" height="184" fill="#0e0a05"/>
+            <rect x="172.5" y="44" width="2" height="184" fill="#000000" opacity="0.5"/>
+            <rect x="185.5" y="44" width="2" height="184" fill="#3a3322" opacity="0.7"/>
+            <path d="M172.5 226 Q180 231 187.5 226 L187.5 228 L172.5 228 Z" fill="#080502"/>
+            <path d="M174 128 L186 128 L186 224 Q180 229 174 224 Z" fill="rgba(236,176,0,0.85)"/>
+            <rect x="178.5" y="128" width="2" height="96" fill="#FEDA48" opacity="0.5"/>
+            <g stroke="#cdbf9a" stroke-width="0.8" opacity="0.8">
+              <line x1="190" y1="214" x2="206" y2="214"/>
+              <line x1="190" y1="228" x2="206" y2="228"/>
+              <line x1="200" y1="214" x2="200" y2="228"/>
+            </g>
+            <text x="204" y="224" fill="#cdbf9a" font-size="8.5" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" style="paint-order:stroke;stroke:#0a0805;stroke-width:2px;stroke-linejoin:round;">≈10 mm</text>
+          </g>
+          <g id="A-fill-0"><rect x="60" y="178" width="360" height="22" fill="rgba(236,176,0,0.5)" rx="1"/></g>
+          <g id="A-fill-1" opacity="0"><path d="M232 78 L226 124 L238 148 L230 178" stroke="rgba(236,176,0,0.9)" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g id="A-fill-2" opacity="0"><rect x="60" y="200" width="420" height="14" fill="rgba(236,176,0,0.55)" rx="1"/></g>
+          <g id="A-fill-3" opacity="0"><path d="M334 214 L328 286 L344 318 L338 334" stroke="rgba(236,176,0,0.9)" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+          <use href="#packerArt" transform="translate(180,0)"/>
+        </g>
+
+        <!-- ===== MODEL B: WITH THERMAL INSULATION ===== -->
+        <g id="model-B" style="display:none">
+          <!-- Tiles + tile adhesive -->
+          <g id="finish-B">
+            <rect x="20" y="44" width="520" height="21" fill="#1f1912"/>
+            <g>
+              <rect x="22" y="45.5" width="61" height="17" fill="#968d80"/>
+              <rect x="87" y="45.5" width="61" height="17" fill="#8f867a"/>
+              <rect x="152" y="45.5" width="61" height="17" fill="#998f82"/>
+              <rect x="217" y="45.5" width="61" height="17" fill="#90887b"/>
+              <rect x="282" y="45.5" width="61" height="17" fill="#968d80"/>
+              <rect x="347" y="45.5" width="61" height="17" fill="#8e857a"/>
+              <rect x="412" y="45.5" width="61" height="17" fill="#988f81"/>
+              <rect x="477" y="45.5" width="61" height="17" fill="#91897c"/>
+            </g>
+            <g fill="#b9b0a1" opacity="0.55">
+              <rect x="22" y="45.5" width="61" height="1.8"/><rect x="87" y="45.5" width="61" height="1.8"/><rect x="152" y="45.5" width="61" height="1.8"/><rect x="217" y="45.5" width="61" height="1.8"/><rect x="282" y="45.5" width="61" height="1.8"/><rect x="347" y="45.5" width="61" height="1.8"/><rect x="412" y="45.5" width="61" height="1.8"/><rect x="477" y="45.5" width="61" height="1.8"/>
+            </g>
+            <rect x="20" y="65" width="520" height="7" fill="#57503e"/>
+            <line x1="23" y1="68.5" x2="537" y2="68.5" stroke="#3a3426" stroke-width="4" stroke-dasharray="3 5"/>
+          </g>
+          <rect x="20" y="72" width="520" height="74" fill="#444" filter="url(#texConc)"/>
+          <path d="M232 72 L226 110 L238 132 L230 146" stroke="#120d07" stroke-width="3" fill="none" opacity="0.9"/>
+          <rect x="20" y="146" width="520" height="42" fill="#caa83f" filter="url(#insTex)"/>
+          <g stroke="#8f7322" stroke-width="1" opacity="0.5"><line x1="40" y1="146" x2="20" y2="166"/><line x1="80" y1="146" x2="20" y2="206"/><line x1="140" y1="146" x2="98" y2="188"/><line x1="220" y1="146" x2="178" y2="188"/><line x1="300" y1="146" x2="258" y2="188"/><line x1="380" y1="146" x2="338" y2="188"/><line x1="460" y1="146" x2="418" y2="188"/><line x1="540" y1="146" x2="498" y2="188"/></g>
+          <rect x="20" y="146" width="520" height="42" fill="none" stroke="#caa83f" stroke-width="1.2" opacity="0.7"/>
+          <rect x="20" y="188" width="520" height="22" fill="url(#memGrad)"/>
+          <rect x="20" y="189" width="520" height="2" fill="#c4e8fa" opacity="0.65"/>
+          <rect x="20" y="188" width="520" height="22" fill="none" stroke="#ECB000" stroke-width="1.8" stroke-dasharray="6 3"/>
+          <rect x="20" y="210" width="520" height="14" fill="#120d07" opacity="0.88"/>
+          <rect x="20" y="224" width="520" height="110" fill="#777" filter="url(#texSlab)"/><g id="rebar-B"><line x1="36" y1="246" x2="524" y2="246" stroke="#33302a" stroke-width="2"/><line x1="59.95" y1="246" x2="524" y2="246" stroke="#33302a" stroke-width="6.4" stroke-dasharray="0.1 47.9" stroke-linecap="round"/><line x1="59.95" y1="244.592" x2="524" y2="244.592" stroke="#8d8a83" stroke-width="1.92" stroke-dasharray="0.1 47.9" stroke-linecap="round" opacity="0.55"/><line x1="36" y1="312" x2="524" y2="312" stroke="#33302a" stroke-width="2"/><line x1="59.95" y1="312" x2="524" y2="312" stroke="#33302a" stroke-width="6.4" stroke-dasharray="0.1 47.9" stroke-linecap="round"/><line x1="59.95" y1="310.592" x2="524" y2="310.592" stroke="#8d8a83" stroke-width="1.92" stroke-dasharray="0.1 47.9" stroke-linecap="round" opacity="0.55"/></g>
+          <path d="M334 224 L328 290 L344 318 L338 334" stroke="#120d07" stroke-width="3.2" fill="none" opacity="0.9"/>
+          <rect x="20" y="334" width="520" height="24" fill="#2a241a" filter="url(#texSlab)" opacity="0.55"/>
+          <line x1="20" y1="72" x2="540" y2="72" stroke="#0c0905" stroke-width="1"/>
+          <line x1="20" y1="224" x2="540" y2="224" stroke="#0c0905" stroke-width="1"/>
+          <line x1="20" y1="334" x2="540" y2="334" stroke="#0c0905" stroke-width="1"/>
+          <text x="36" y="62" fill="#f4ede1" font-size="12" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.pm">保護モルタル</text>
+          <text x="36" y="113" fill="#f4ede1" font-size="12" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.sc">シンダーコンクリート（保護層）</text>
+          <text x="36" y="172" fill="#2a1f04" font-size="12" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#f3de82;stroke-width:2.5px;stroke-linejoin:round;" data-i18n="how.svg.ins">断熱材（保護断熱層）</text>
+          <text x="36" y="204" fill="#ffffff" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a3a57;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.wl">既設防水層</text>
+          <text x="36" y="284" fill="#f4ede1" font-size="13" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.svg.sl">スラブコンクリート</text>
+          <text x="36" y="350" fill="#d7c9a6" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="600" style="paint-order:stroke;stroke:#0a0805;stroke-width:2.5px;stroke-linejoin:round;" data-i18n="how.svg.cl">階下天井面</text>
+          <g id="drillhole-B">
+            <rect x="173.65" y="44" width="12.7" height="194" fill="#0e0a05"/>
+            <rect x="173.65" y="44" width="1.7" height="194" fill="#000000" opacity="0.5"/>
+            <rect x="184.65" y="44" width="1.7" height="194" fill="#3a3322" opacity="0.7"/>
+            <path d="M173.65 236 Q180 240.5 186.35 236 L186.35 238 L173.65 238 Z" fill="#080502"/>
+            <path d="M175 109 L185 109 L185 234 Q180 239 175 234 Z" fill="rgba(236,176,0,0.85)"/>
+            <rect x="179" y="109" width="2" height="125" fill="#FEDA48" opacity="0.5"/>
+            <g stroke="#cdbf9a" stroke-width="0.8" opacity="0.8">
+              <line x1="190" y1="224" x2="206" y2="224"/>
+              <line x1="190" y1="238" x2="206" y2="238"/>
+              <line x1="200" y1="224" x2="200" y2="238"/>
+            </g>
+            <text x="204" y="234" fill="#cdbf9a" font-size="8.5" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" style="paint-order:stroke;stroke:#0a0805;stroke-width:2px;stroke-linejoin:round;">≈10 mm</text>
+          </g>
+          <line x1="546" y1="146" x2="546" y2="188" stroke="#caa83f" stroke-width="1.2"/>
+          <line x1="542" y1="146" x2="550" y2="146" stroke="#caa83f" stroke-width="1"/>
+          <line x1="542" y1="188" x2="550" y2="188" stroke="#caa83f" stroke-width="1"/>
+          <text x="556" y="170" fill="#caa83f" font-size="9" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="600">INS</text>
+          <g id="B-fill-0"><rect x="60" y="188" width="360" height="22" fill="rgba(236,176,0,0.5)" rx="1"/></g>
+          <g id="B-fill-1" opacity="0"><path d="M232 72 L226 110 L238 132 L230 146" stroke="rgba(236,176,0,0.9)" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+          <g id="B-fill-2" opacity="0"><rect x="60" y="210" width="420" height="14" fill="rgba(236,176,0,0.55)" rx="1"/></g>
+          <g id="B-fill-3" opacity="0"><path d="M334 224 L328 290 L344 318 L338 334" stroke="rgba(236,176,0,0.9)" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+          <use href="#packerArt" transform="translate(180,1) scale(0.847)"/>
+        </g>
+
+        <!-- Common: nozzle label -->
+        <line x1="189" y1="29" x2="232" y2="29" stroke="rgba(236,176,0,0.5)" stroke-width="1"/>
+        <rect x="232" y="18" width="190" height="22" rx="4" fill="rgba(236,176,0,0.12)" stroke="rgba(236,176,0,0.3)" stroke-width="1"/>
+        <text id="svg-nozzle" x="242" y="33" fill="#ECB000" font-size="12" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="600" data-i18n="how.svg.nozzle">注入ノズル (10–12mm φ)</text>
+
+        <!-- Active fill label -->
+        <text id="naru-label" x="220" y="172" fill="#FEDA48" font-size="13" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700" style="paint-order:stroke;stroke:#0a0805;stroke-width:3px;stroke-linejoin:round;" data-i18n="how.naruLabel">UT-230 filling…</text>
+
+        <!-- Leak drips (water) — hidden once step 04 seals the slab cracks -->
+        <g id="leakDrips" style="transition:opacity .6s ease;">
+          <use href="#dropArt" transform="translate(338,378) scale(0.9)" opacity="0.9"/>
+          <use href="#dropArt" transform="translate(341,402) scale(0.7)" opacity="0.78"/>
+          <use href="#dropArt" transform="translate(336,424) scale(0.5)" opacity="0.62"/>
+        </g>
+      </svg>
+      <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);font-family:'Georgia',sans-serif;">
+          <div style="width:12px;height:8px;background:rgba(236,176,0,0.3);border-radius:2px;"></div> <span data-i18n="how.legend1"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);font-family:'Georgia',sans-serif;">
+          <div style="width:12px;height:8px;background:linear-gradient(#3aabe2,#1f86c2);border-radius:1px;"></div> <span data-i18n="how.legend2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="advantages" class="advantages">
+<div class="container">
+  <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 02</span></div></div>
+  <div class="section-head">
+    <div class="section-label" data-i18n="adv.label"></div>
+    <div class="section-title" data-i18n="adv.title"></div>
+    <hr class="rule">
+  </div>
+  <div class="adv-grid fade-in" id="advGrid"></div>
+  <div class="section-head" style="margin-top:56px;">
+    <div class="lcc-chart-title" data-i18n="adv.bulletsTitle"></div>
+    <ul class="benefit-bullets fade-in" id="benefitList" style="grid-template-columns:1fr 1fr;gap:10px 48px;max-width:920px;"></ul>
+  </div>
+</div>
+</section>
+
+<section id="timeline" class="timeline-section">
+  <div class="timeline-header fade-in">
+    <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 03</span></div></div>
+    <div class="section-head">
+      <div class="section-label" data-i18n="tl.label"></div>
+      <div class="section-title" data-i18n="tl.title"></div>
+      <hr class="rule">
+      <p class="section-sub" data-i18n="tl.sub"></p>
+    </div>
+  </div>
+  <div class="timeline-scroll-container">
+    <div class="timeline-track" id="timelineTrack"></div>
+  </div>
+</section>
+
+<section id="model3d" class="model3d-section">
+<div class="container">
+  <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 04</span></div></div>
+  <div class="section-head" style="margin-bottom:32px;">
+    <div class="section-label" data-i18n="m3d.label">3D Inspection</div>
+    <div class="section-title" data-i18n="m3d.title">Interactive 3D inspection</div>
+    <hr class="rule">
+    <p class="m3d-sub" data-i18n="m3d.sub" style="max-width:760px;margin:0;color:var(--sub);font-size:15px;line-height:1.7;">Drag to rotate, scroll to zoom, Shift+drag to pan. Inspect a photogrammetry scan of a cracked concrete structure and packer detail from any angle.</p>
+  </div>
+
+  <div class="m3d-tabs" role="tablist">
+    <button class="m3d-tab active" data-m3d="A">
+      <span class="m3d-tab-num">A</span>
+      <span class="m3d-tab-label" data-i18n="m3d.tabA">施工前 / Before</span>
+    </button>
+    <button class="m3d-tab" data-m3d="B">
+      <span class="m3d-tab-num">B</span>
+      <span class="m3d-tab-label" data-i18n="m3d.tabB">施工後 / After</span>
+    </button>
+  </div>
+
+  <div class="m3d-stage">
+    <div class="m3d-frame-wrap" data-active="A">
+      <iframe class="m3d-iframe" id="m3dFrameA"
+        data-src="https://www.kiriengine.app/share/shareModel/58ca56cde44e4d7a93ec9b5a09386c24"
+        allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope; autoplay"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="UT-230 DMRI 3D Model — Structure"></iframe>
+    </div>
+    <div class="m3d-frame-wrap" data-active="B" style="display:none">
+      <iframe class="m3d-iframe" id="m3dFrameB"
+        data-src="https://www.kiriengine.app/share/shareModel/da2aa67dcf5c460fbb460210f8eebec1"
+        allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope; autoplay"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="UT-230 DMRI 3D Model — Packer Detail"></iframe>
+    </div>
+
+    <div class="m3d-overlay">
+      <div class="m3d-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M5 19l4-4M15 9l4-4"/></svg>
+        <span data-i18n="m3d.hint">Drag · Scroll · Shift+Drag</span>
+      </div>
+      <div style="display:flex;gap:8px;pointer-events:auto;">
+        <button class="m3d-open" id="m3dReload" type="button" style="font-family:inherit;cursor:pointer;" title="Reload 3D model">
+          <span>↻ Reload</span>
+        </button>
+        <a class="m3d-open" id="m3dOpen" target="_blank" rel="noopener" href="https://www.kiriengine.app/share/shareModel/58ca56cde44e4d7a93ec9b5a09386c24">
+          <span data-i18n="m3d.open">Open full screen ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="m3d-callouts">
+    <div class="m3d-callout">
+      <span class="m3d-co-num">01</span>
+      <div>
+        <div class="m3d-co-title" data-i18n="m3d.co1.t">Identify leak path</div>
+        <p class="m3d-co-desc" data-i18n="m3d.co1.d">Locate cracks and seepage points on the protective layer surface.</p>
+      </div>
+    </div>
+    <div class="m3d-callout">
+      <span class="m3d-co-num">02</span>
+      <div>
+        <div class="m3d-co-title" data-i18n="m3d.co2.t">Plan injection grid</div>
+        <p class="m3d-co-desc" data-i18n="m3d.co2.d">500 mm pitch holes covering the full application area.</p>
+      </div>
+    </div>
+    <div class="m3d-callout">
+      <span class="m3d-co-num">03</span>
+      <div>
+        <div class="m3d-co-title" data-i18n="m3d.co3.t">Confirm finished surface</div>
+        <p class="m3d-co-desc" data-i18n="m3d.co3.d">Mortar-finished holes flush with surrounding protective layer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="practice" class="practice-band">
+<div class="container">
+  <div class="practice-card fade-in">
+    <div class="practice-grid-motif" aria-hidden="true"></div>
+    <div class="practice-copy">
+      <div class="section-label" data-i18n="game.label">Hands-on Training</div>
+      <div class="practice-title" data-i18n="game.title">Practise the procedure</div>
+      <p class="practice-desc" data-i18n="game.desc">Step into a first-person site simulation: trace the ceiling leak, climb to the roof, and complete the full DMRI injection sequence — survey, mark, drill, pack, inject and seal — with your own hands.</p>
+    </div>
+    <div class="practice-action">
+      <a class="practice-btn" href="DMRI Roof Simulator.html">
+        <span data-i18n="game.btn">Play DMRI Rooftop Operation ↗</span>
+      </a>
+      <div class="practice-hint" data-i18n="game.hint">Opens in a new window · WASD + mouse · ~10 min</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="specs" class="specs-section">
+<div class="container">
+  <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 05</span></div></div>
+  <div class="section-head">
+    <div class="section-label" data-i18n="specs.label"></div>
+    <div class="section-title" data-i18n="specs.title"></div>
+    <hr class="rule">
+  </div>
+  <div class="materials-grid fade-in" id="materialsGrid"></div>
+  <div class="specs-grid fade-in" style="margin-top:48px" id="specsGrid"></div>
+</div>
+</section>
+
+<section id="lcc">
+<div class="container">
+  <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 06</span></div></div>
+  <div class="section-head">
+    <div class="section-label" data-i18n="lcc.label"></div>
+    <div class="section-title" data-i18n="lcc.title"></div>
+    <hr class="rule">
+    <p class="lcc-intro fade-in" data-i18n="lcc.intro"></p>
+  </div>
+
+  <div class="section-head section-head--minor" style="margin-top:40px">
+    <div class="lcc-block-title" data-i18n="lcc.billTitle"></div>
+    <div class="lcc-block-sub" data-i18n="lcc.billSub"></div>
+  </div>
+  <div class="bill-grid fade-in" id="lccBill"></div>
+  <div class="bill-save fade-in" id="lccSave"></div>
+  <p class="bill-foot" data-i18n="lcc.billFoot"></p>
+
+  <div class="section-head section-head--minor" style="margin-top:54px">
+    <div class="lcc-block-title" data-i18n="lcc.stackTitle"></div>
+    <div class="lcc-block-sub" data-i18n="lcc.stackSub"></div>
+  </div>
+  <div class="cost-stack fade-in" id="lccStack"></div>
+  <div class="cstack-legend" id="lccLegend"></div>
+
+  <div class="section-head section-head--minor" style="margin-top:54px">
+    <div class="lcc-block-title" data-i18n="lcc.matrixTitle"></div>
+    <div class="lcc-block-sub" data-i18n="lcc.matrixSub"></div>
+  </div>
+  <div class="lcc-matrix-wrap fade-in"><table class="lcc-matrix" id="lccMatrix"></table></div>
+  <p class="lcc-note" data-i18n="lcc.legend"></p>
+
+  <div class="section-head section-head--minor" style="margin-top:54px">
+    <div class="lcc-block-title" data-i18n="lcc.envTitle" style="margin-bottom:0"></div>
+  </div>
+  <div class="lcc-env fade-in" id="lccEnv"></div>
+  <div class="tip-box" style="margin-top:30px"><p data-i18n="lcc.tip"></p></div>
+</div>
+</section>
+
+<section id="compare">
+<div class="container">
+  <div class="spine"><div><span>Damaged waterproofing membrane</span> <span class="tag">/ INJECTION</span></div><div><span class="code">UT-230</span> <span class="pg">page 07</span></div></div>
+  <div class="section-head">
+    <div class="section-label" data-i18n="cmp.label"></div>
+    <div class="section-title" data-i18n="cmp.title"></div>
+    <hr class="rule">
+    <p class="section-sub" data-i18n="cmp.sub"></p>
+  </div>
+  <div class="matrix-wrap fade-in"><table class="matrix" id="cmpTable"></table></div>
+</div>
+</section>
+
+<section class="cta-section">
+<div class="cta-inner">
+  <div class="section-label" data-i18n="cta.label"></div>
+  <div class="section-title" data-i18n="cta.title"></div>
+  <p data-i18n="cta.desc"></p>
+  <div class="cta-btns">
+    <a href="#timeline" class="btn btn-primary" data-i18n="cta.btn1"></a>
+    <a href="#specs" class="btn btn-ghost" data-i18n="cta.btn2"></a>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:540px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+      <img src="assets/logo-mark-transparent.png" alt="Touchstone mark" style="height:30px;">
+      <span class="foot-brand">TOUCHSTONE</span>
+    </div>
+    <p class="foot-brand" style="font-size:13px;" data-i18n="footer.company"></p>
+    <p data-i18n="footer.distributor"></p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;text-align:right;">
+    <p>© 2026 Touchstone Paint Group Ltd. All rights reserved.</p>
+    <p>Taiwan &nbsp;|&nbsp; Hong Kong &nbsp;|&nbsp; Malaysia &nbsp;|&nbsp; Vietnam</p>
+    <p style="font-size:11px;opacity:0.7;">UT-230 and the TOUCHSTONE mark are trademarks of Touchstone Paint Group Ltd. Product data is indicative; specifications subject to change without notice.</p>
+  </div>
+</footer>
+
+<script src="quotation.js"></script>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-tag" id="modalTag"></span>
+        <div class="modal-title" id="modalTitle"></div>
+      </div>
+      <div class="modal-step-num" id="modalNum"></div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div id="tweaks-panel">
+  <h5>Tweaks</h5>
+  <div class="tweak-item"><label>Accent Color</label><input type="color" id="tw-accent" value="#ECB000" oninput="applyTweaks()"></div>
+  <div class="tweak-item"><label>Timeline Step Width</label><input type="range" id="tw-stepw" min="240" max="400" value="307" oninput="applyTweaks()"></div>
+  <div class="tweak-item">
+    <label>Language / 言語 / 語言</label>
+    <select id="tw-lang" onchange="setLang(this.value); applyTweaks()">
+      <option value="en">English</option>
+      <option value="zh">繁體中文</option>
+      <option value="ja">日本語</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="ms">Bahasa Melayu</option>
+    </select>
+  </div>
+</div>
+
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#ECB000",
+  "stepw": 400,
+  "lang": "en"
+}/*EDITMODE-END*/;
+
+// ===== TRANSLATIONS =====
+const T = {
+  en: {
+    "nav.how":"Mechanism","nav.adv":"Advantages","nav.timeline":"Procedure","nav.specs":"Specs","nav.lcc":"Cost","nav.cmp":"Compare","nav.quote":"Quote",
+    "hero.badge":"2-component · hydrophobic · non-expanding flexible PU injection resin",
+    "hero.title1":"Touchstone DMRI","hero.title2":"Damaged membrane, regenerated by injection",
+    "hero.subtitle":"UT-230 · Regeneration of Damaged Waterproofing Membrane",
+    "hero.en":"Repair the waterproofing membrane by injection",
+    "hero.desc":"Most leaking roofs were waterproofed once — but cracks and ageing have failed the membrane. Rather than tearing it all out, UT-230 is pressure-injected through the protective screed to infiltrate and regenerate the original membrane, sealing every leak path from above.",
+    "hero.stat1":"Demolition","hero.stat2":"Roof retained","hero.stat3num":"Lowest","hero.stat3":"Cost & CO₂","hero.stat4num":"Spot","hero.stat4":"Targeted repair","hero.stat5num":"4×","hero.stat5":"Faster install",
+    "hero.scroll":"Scroll",
+    "netis.1a":"Hydrophobic","netis.1b":"Non-expanding flexible PU",
+    "netis.2a":"1:1 Mix","netis.2b":"Simple volumetric ratio",
+    "netis.3b":"Solid content — no shrinkage","netis.4b":"Transport — non-dangerous goods","netis.5b":"Professional building material manufacturer",
+    "how.label":"Mechanism","how.title":"How the DMRI method works",
+    "how.sub":"UT-230 is injected through the protective layer and continuously fills every void and crack, regenerating the damaged membrane into one continuous, flexible waterproof barrier.",
+    "how.s1title":"Seals the screed–membrane gap","how.s1desc":"Injected resin first spreads into the gap between the protective screed and the existing waterproofing membrane, closing the primary water path.",
+    "how.s2title":"Fills cracks & deteriorated joints","how.s2desc":"UT-230 penetrates cracks and failed expansion joints in the protective concrete, blocking every secondary route for water.",
+    "how.s3title":"Fills voids beneath the membrane","how.s3desc":"Passing through the damaged membrane, the resin fills delaminated voids between the membrane and the concrete slab.",
+    "how.s4title":"Reaches cracks in the slab","how.s4desc":"Through those voids the resin reaches and seals cracks in the structural slab, completing a continuous waterproof barrier.",
+    "how.diagram":"Cross-Section Diagram","how.legend1":"UT-230 fill zone","how.legend2":"Existing membrane",
+    "how.modelA":"A. Protected membrane (no insulation)","how.modelB":"B. Protected + insulated",
+    "how.modelAdesc":"Standard build-up: tiles + tile adhesive + protective concrete + waterproofing membrane + slab. Drill and inject down to the membrane plane.",
+    "how.modelBdesc":"Insulated build-up: tiles + tile adhesive + protective concrete + insulation board + membrane + slab. Set the packer halfway into the protective concrete; drill and inject down to the membrane beneath the insulation.",
+    "how.svg.ins":"Thermal insulation",
+    "how.svg.pm":"Surface finishing","how.svg.sc":"Protective concrete","how.svg.wl":"Existing membrane",
+    "how.svg.sl":"Concrete slab","how.svg.cl":"Ceiling below","how.svg.nozzle":"Injection packer","how.naruLabel":"UT-230 filling…",
+    "adv.label":"Key Advantages","adv.title":"Seven reasons UT-230 works",
+    "adv.cards":[
+      {val:"100%",title:"Full Solid Content",desc:"Cures to a dense, solid structure with no shrinkage — a permanent seal that will not pull away from the crack walls over time."},
+      {val:"135 mPa·s",title:"Deep, Lasting Penetration",desc:"SGS-measured mixed viscosity of just 135 mPa·s that drifts only to 146 over 30 minutes — it travels deep into hairline cracks and stays workable far longer than fast-setting resins."},
+      {val:"0 mm",title:"Proven Watertight",desc:"Zero water penetration on every specimen under DIN 1048-5 pressure testing — a continuous barrier rated to ≥ 2 Bar."},
+      {val:"67 N/cm²",title:"Verified Adhesion",desc:"Average bond strength of 67.4 N/cm² to the substrate after a 7-day cure (SGS · CNS 12611) — it grips the crack walls and holds."},
+      {val:"Not detected",title:"Clean, Non-Toxic Chemistry",desc:"Free TDI below 10 ppm, 19 heavy metals, all organotins and hexavalent chromium — every one reported not detected (SGS · EN 71-3 / ISO 10283)."},
+      {val:"ADR-Free",title:"Safe & Simple to Use",desc:"Solvent-free, non-flammable and phthalate-free, mixed at a simple 1:1 volume ratio — classified non-dangerous for transport with a 12-month shelf life."},
+      {feat:true,val:"2–3 days",title:"Fastest Application",desc:"Completes a representative 200 m² rooftop in 2–3 working days — about 4× faster than tear-off and re-lay (10–14 days). Injected from above with no demolition, and the roof stays watertight throughout the works."}
+    ],
+    "tl.label":"Step-by-Step Procedure","tl.title":"Application procedure","tl.sub":"Click any step for full method details. Eight sequential stages of the DMRI matrix-injection process.",
+    "specs.label":"Technical Data","specs.title":"Technical Data & Properties",
+    "specs.mat1.name":"UT-230 Part A","specs.mat1.sub":"Polyol blend — Component A",
+    "specs.mat1.props":[["Appearance","Polyol blend"],["Density (25°C)","1.0 ± 0.1 kg/L"],["Viscosity (25°C)","95 mPa·s (20°C)"],["Mixing ratio","1 : 1 by volume"],["Pot life (25°C)","≥ 60 min"],["Packaging","20 L pail"]],
+    "specs.mat2.name":"UT-230 Part B","specs.mat2.sub":"Di-isocyanate hardener — Component B",
+    "specs.mat2.props":[["Appearance","Di-isocyanate hardener"],["Density (25°C)","1.2 ± 0.1 kg/L"],["Viscosity (25°C)","224 mPa·s (20°C)"],["Mixing ratio","1 : 1 by volume"],["Solid content","100%"],["Packaging","20 L pail"]],
+    "specs.tbl1.title":"Cured properties",
+    "specs.tbl1.heads":["Property","Typical value"],
+    "specs.tbl1.rows":[["Hardness (Shore A)","65"],["Tensile strength","≥ 0.7 MPa"],["Elongation at break","≥ 70 %"],["Bond strength · substrate","67.4 N/cm² (SGS)"],["Water penetration","0 mm (DIN 1048-5)"],["Watertightness","≥ 2 Bar"]],
+    "specs.tbl2.title":"Application parameters",
+    "specs.tbl2.heads":["Parameter","Specification"],
+    "specs.tbl2.rows":[["Mixing ratio","1 : 1 by volume"],["Application temperature","5 °C – 35 °C"],["Low-pressure injection","< 10 Bar"],["High-pressure injection","≈ 20 Bar"],["Packer hole spacing","300 – 600 mm matrix"],["Drill bit diameter","10 – 12 mm φ"],["Shelf life","12 months (unopened)"],["Packaging","40 L set (A 20 L + B 20 L)"]],
+    "lcc.label":"Cost & Environment","lcc.title":"Cost & footprint",
+    "lcc.chart1title":"Renovation cost — relative (per roof)",
+    "lcc.b1":"Demolish & re-lay","lcc.b1val":"Highest","lcc.b2":"PU coating 2–3 mm","lcc.b2val":"High · 3–5 yr","lcc.b3":"TPO / PVC sheet","lcc.b3val":"Mid · 5–10 yr","lcc.b4":"UT-230 injection","lcc.b4val":"Lowest ✓",
+    "lcc.note1":"Conventional re-roofing adds demolition, removal and crane/maintenance time. UT-230 needs none of these — material plus labour only.",
+    "lcc.chart2title":"Relative carbon footprint","lcc.co2best":"Lowest ✓",
+    "lcc.note2":"By keeping the existing roof in place, UT-230 avoids demolition, haulage and replacement material — the lowest-impact option from a life-cycle view.",
+    "lcc.tip":"Low-destructive, fast and budget-friendly — UT-230 DMRI suits emergency repairs and projects under tight cost or programme constraints.",
+    "lcc.intro":"The price quoted for a coating or new membrane is only the visible tip. Conventional re-roofing also carries <strong>demolition, debris haulage and crane / access costs</strong> that often dwarf the material — plus a leak-exposure window while the roof is open. UT-230 DMRI avoids all of them.",
+    "lcc.billTitle":"What the job actually costs","lcc.billTotalLabel":"Total","lcc.billSub":"A representative 200 m² rooftop, itemised. The price you are quoted for a coating or new membrane is only part of the bill — demolition, debris haulage and crane access stack up behind it. UT-230 deletes every one of those lines.","lcc.billCols":[{tag:"Conventional method",name:"Tear off & re-lay",total:"Highest",dur:"<strong>10–14 working days</strong> · roof left open to the weather"},{tag:"Touchstone DMRI",name:"UT-230 injection",total:"Lowest",dur:"<strong>2–3 working days</strong> · stays watertight throughout"}],"lcc.billRows":[{l:"Demolition & tear-off of old layers",a:"Required",b:"None",az:"exp",bz:"zero"},{l:"Debris haulage · about 4 truck-loads",a:"Required",b:"None",az:"exp",bz:"zero"},{l:"Crane & vertical transport",a:"Required",b:"None",az:"exp",bz:"zero"},{l:"Waterproofing material + labour",a:"Full re-coat",b:"Targeted only",az:"muted",bz:"muted"},{l:"Downtime & leak-exposure risk",a:"High",b:"None",az:"exp",bz:"zero"}],"lcc.billSave":{num:"Lowest",label:"total cost on a typical 200 m² rooftop — before counting the disruption you avoid",stats:[{v:"66%",k:"lower total cost"},{v:"4×",k:"faster to finish"},{v:"0",k:"trucks of debris"}]},"lcc.billFoot":"Illustrative scenario. Conventional re-roofing also carries demolition, debris haulage, crane / access and per-floor carry costs on top of materials — UT-230 deletes every one. Actual costs vary with site, height and access.",
+    "lcc.stackTitle":"The hidden cost of re-roofing","lcc.stackSub":"Relative installed cost per roof, broken into what you actually pay for. Conventional methods stack demolition, removal and crane time on top of materials; UT-230 is material + labour only.",
+    "lcc.seg":["Material + labour","Demolition","Debris removal","Crane / access / downtime"],
+    "lcc.matrixTitle":"UT-230 DMRI vs. ordinary roof renovation","lcc.matrixSub":"Compared across the cost and programme factors that decide a re-waterproofing job (source: UT-230 DMRI technical comparison).",
+    "lcc.legend":"✓ advantage / included   ·   ✕ not available   ·   ●●● more is better",
+    "lcc.mrows":["Material + labour (per m²)","No demolition needed","No crane / access","Works speed","Substrate versatility","Spot / partial repair","No new coating or membrane","Watertight throughout works","Curing / weatherproofing"],
+    "lcc.comparable":"Comparable",
+    "lcc.envTitle":"Why it is also the greener choice",
+    "lcc.env":[{num:"0",title:"Zero tear-off",desc:"No demolition and no debris sent to landfill — the existing roof build-up stays in place."},{num:"100%",title:"Roof retained",desc:"Re-uses the existing structure and protection, so almost no new material or embodied carbon."},{num:"Lowest",title:"Life-cycle footprint",desc:"No haulage of waste or replacement materials, and no repeat top-coat cycles."}],
+    "cta.label":"Get Started","cta.title":"Stop the leak — keep the roof","cta.desc":"UT-230 regenerates a failed waterproofing membrane from above, with no demolition and minimal disruption. Suitable for roofs, podiums, basements, car parks and wet areas. Contact Touchstone Paint Group Ltd. for specification support.",
+    "cta.btn1":"View the procedure","cta.btn2":"View the data sheet",
+    "m3d.label":"3D Inspection","m3d.title":"Interactive 3D inspection","m3d.sub":"Drag to rotate, scroll to zoom, Shift+drag to pan. Inspect a photogrammetry scan of a cracked concrete structure and packer detail from any angle.",
+    "m3d.tabA":"A · Structure","m3d.tabB":"B · Packer detail",
+    "m3d.hint":"Drag · Scroll · Shift+Drag","m3d.open":"Open full screen ↗",
+    "game.label":"Hands-on Training","game.title":"Practise the procedure","game.desc":"Step into a first-person site simulation: trace the ceiling leak, climb to the roof, and complete the full DMRI injection sequence — survey, mark, drill, pack, inject and seal — with your own hands.","game.btn":"Play DMRI Rooftop Operation ↗","game.hint":"WASD + mouse · ~10 min · return link inside",
+    "m3d.co1.t":"Locate the leak","m3d.co1.d":"Find cracks and seepage on the negative (underside) face and project them to the surface above.",
+    "m3d.co2.t":"Set the matrix","m3d.co2.d":"Lay out a checkerboard of packer holes 30–60 cm apart over a 3 m radius around the leak.",
+    "m3d.co3.t":"Verify the seal","m3d.co3.d":"Resin spilling from neighbouring packers confirms the membrane plane is continuously filled.",
+    "footer.company":"Touchstone Paint Group Ltd.","footer.distributor":"Professional building material manufacturer — waterproofing, flooring, sports field, structure reinforcement and runway solutions across Taiwan, Hong Kong and Southeast Asia.",
+    "adv.bulletsTitle":"Key benefits","adv.bullets":["Mixed injection viscosity of just 135 mPa·s, stable to 146 over 30 min — long pot life (SGS · CNS 9725)","Zero water penetration — 0 mm under DIN 1048-5, rated ≥ 2 Bar","Average adhesion of 67.4 N/cm² to substrate after 7-day cure (SGS · CNS 12611)","Free TDI not detected below 10 ppm (SGS · ISO 10283)","19 heavy metals, all organotins and Cr(VI) not detected (SGS · EN 71-3)","100% solid content — dense seal with no shrinkage","Flexible and crack-bridging — Shore A 65, ≥ 70% elongation","ADR-free transport · 12-month shelf life"],
+    "cmp.label":"Method comparison","cmp.title":"How UT-230 compares","cmp.sub":"Injection resins for crack sealing and membrane repair, compared on the properties that matter underground.","cmp.heads":["Property","Hydro-reactive PU foam","Acrylate resin","Epoxy resin (EP)","Ultrafine cement suspension","Polymer-reinforced acrylate gel","Silane","Silicate resin","Polymer dispersion","UT-230"],"cmp.rows":[["Components","1 or 2","Multi-component","2 · 1:1 or 2:1","1 + water","Multi-component","1","1 or 2","1","2 · 1:1 by volume ✓"],["Viscosity","Medium–high","Low","Medium–high","Medium (particle)","Ultra-low","Very low","Low","Low–medium","Ultra-low ✓"],["Shrinkage","Yes, over time","Yes if dried out","Low","Some","Yes if dried out","N/A — impregnant","Yes (syneresis)","Yes, on drying","None ✓"],["Pot life","Medium","Short","Short–medium","Short (sets)","Adjustable","Long","Short","Long","Long ✓"],["Watertightness","Low (foam)","Low if dried","High but rigid","Medium–high","High when wet","Repellent only","Medium","Medium (film)","High ✓"],["Chemical resistance","Low","Low vs alkali","High","High (mineral)","Medium","Medium","High vs alkali","Low–medium","High ✓"],["Adhesion","Poor","High to minerals","High to dry concrete","High to minerals","Low–medium","N/A — penetrant","Medium to minerals","Medium","High to many ✓"],["Transport","Dangerous goods","Dangerous goods","Dangerous goods","Non-hazardous","Mostly non-hazardous","Flammable","Low hazard","Non-hazardous","ADR-free ✓"],["Application speed","Fast set","Very fast · short window","Slow · viscous","Slow · mix & set","Fast","Slow · dwell time","Medium","Slow · drying","Fastest ✓"]],"modal.overview":"Overview","modal.points":"Key procedure points","modal.warning":"Caution","modal.tip":"Tip","modal.more":"View Details"
+  },
+  zh: {
+    "nav.how":"原理","nav.adv":"優勢","nav.timeline":"施工步驟","nav.specs":"技術規格","nav.lcc":"成本比較","nav.cmp":"工法比較","nav.quote":"報價",
+    "hero.badge":"雙組分 · 疏水性 · 非膨脹型彈性聚氨酯灌注樹脂",
+    "hero.title1":"Touchstone DMRI","hero.title2":"以灌注工法再生受損防水膜",
+    "hero.subtitle":"UT-230 · 受損防水膜再生工法",
+    "hero.en":"Regeneration of Damaged Waterproofing Membrane",
+    "hero.desc":"多數會漏水的屋頂在施工時都曾做過防水，但裂縫與老化已使防水膜失效。UT-230 無需拆除原有構造，直接穿過保護層加壓灌注，滲入並再生原防水膜，由上方封堵所有滲漏路徑。",
+    "hero.stat1":"拆除作業","hero.stat2":"保留原屋頂","hero.stat3num":"最低","hero.stat3":"成本與碳排","hero.stat4num":"點狀","hero.stat4":"精準修補","hero.stat5num":"4×","hero.stat5":"更快完工",
+    "hero.scroll":"向下捲動",
+    "netis.1a":"疏水性","netis.1b":"非膨脹型彈性聚氨酯",
+    "netis.2a":"1:1 混合","netis.2b":"簡易體積比例",
+    "netis.3b":"固含量 — 不收縮","netis.4b":"運輸 — 非危險品","netis.5b":"專業建材製造商",
+    "how.label":"作用原理","how.title":"DMRI 工法如何發揮效果",
+    "how.sub":"UT-230 穿過保護層灌注，連續填充所有空隙與裂縫，將受損防水膜再生為一道連續且具彈性的防水屏障。",
+    "how.s1title":"封堵保護層與防水膜之間的縫隙","how.s1desc":"灌注樹脂首先擴散至保護砂漿與既有防水膜之間的縫隙，封閉主要水路。",
+    "how.s2title":"充填裂縫與劣化伸縮縫","how.s2desc":"UT-230 滲入保護混凝土中的裂縫與失效伸縮縫，阻斷所有次要水路。",
+    "how.s3title":"充填防水膜下方的空鼓","how.s3desc":"穿透受損防水膜，填充防水膜與混凝土樓板之間剝離的空鼓空間。",
+    "how.s4title":"到達樓板裂縫","how.s4desc":"透過這些空隙，樹脂到達並封堵結構樓板中的裂縫，完成連續的防水屏障。",
+    "how.diagram":"斷面示意圖","how.legend1":"UT-230 充填範圍","how.legend2":"既有防水膜",
+    "how.modelA":"A. 保護防水（無隔熱層）","how.modelB":"B. 保護隔熱防水（含隔熱層）",
+    "how.modelAdesc":"標準構造：磁磚＋磁磚黏著劑＋保護混凝土＋防水膜＋樓板。鑽孔並灌注至防水膜層位。",
+    "how.modelBdesc":"隔熱構造：磁磚＋磁磚黏著劑＋保護混凝土＋隔熱板＋防水膜＋樓板。封塞安裝至保護混凝土層的一半深度；鑽孔並灌注至隔熱層下方的防水膜。",
+    "how.svg.ins":"隔熱層",
+    "how.svg.pm":"表面飾面","how.svg.sc":"保護混凝土","how.svg.wl":"既有防水膜",
+    "how.svg.sl":"混凝土樓板","how.svg.cl":"樓下天花板","how.svg.nozzle":"灌注封塞","how.naruLabel":"UT-230 充填中…",
+    "adv.label":"核心優勢","adv.title":"UT-230 的七大理由",
+    "adv.cards":[
+      {val:"100%",title:"完全固含量",desc:"固化後形成緻密實心結構且不收縮 — 永久性密封，不會隨時間從裂縫壁面剝離。"},
+      {val:"135 mPa·s",title:"深層且持久的滲透",desc:"SGS 實測混合黏度僅 135 mPa·s，30 分鐘內也僅微升至 146 — 可深入髮絲裂縫，操作時間遠長於快乾型樹脂。"},
+      {val:"0 mm",title:"實證防水",desc:"依 DIN 1048-5 加壓試驗，每一試體透水深度均為 0 mm — 形成耐壓 ≥ 2 Bar 的連續屏障。"},
+      {val:"67 N/cm²",title:"實測接著力",desc:"養護 7 天後對基材平均接著強度 67.4 N/cm²（SGS · CNS 12611）— 緊咬裂縫壁面不脫落。"},
+      {val:"未檢出",title:"潔淨無毒配方",desc:"游離 TDI 低於 10 ppm、19 項重金屬、所有有機錫及六價鉻 — 全部判定未檢出（SGS · EN 71-3 / ISO 10283）。"},
+      {val:"無ADR",title:"安全且易於施作",desc:"無溶劑、不易燃且不含鄰苯二甲酸酯，採簡易 1:1 體積比混合 — 運輸歸類非危險品，保存期限 12 個月。"},
+      {feat:true,val:"2–3 天",title:"最快速施工",desc:"代表性 200 m² 屋頂僅需 2–3 個工作天即可完成 — 約為打除重做（10–14 天）的 4 倍速度。自表面灌注、無需打除，且施工全程保持水密。"}
+    ],
+    "tl.label":"逐步施工流程","tl.title":"施工流程","tl.sub":"點擊各步驟可查看完整施工要領。DMRI 矩陣式灌注工法共 8 個連續階段。",
+    "specs.label":"技術資料","specs.title":"技術資料與性能",
+    "specs.mat1.name":"UT-230 A 組分","specs.mat1.sub":"多元醇混合物 — 組分 A",
+    "specs.mat1.props":[["外觀","多元醇混合物"],["密度 (25°C)","1.0 ± 0.1 kg/L"],["黏度 (25°C)","95 mPa·s (20°C)"],["混合比例","1 : 1（體積）"],["操作時間 (25°C)","≥ 60 分鐘"],["包裝","20 L 桶"]],
+    "specs.mat2.name":"UT-230 B 組分","specs.mat2.sub":"二異氰酸酯硬化劑 — 組分 B",
+    "specs.mat2.props":[["外觀","二異氰酸酯硬化劑"],["密度 (25°C)","1.2 ± 0.1 kg/L"],["黏度 (25°C)","224 mPa·s (20°C)"],["混合比例","1 : 1（體積）"],["固含量","100%"],["包裝","20 L 桶"]],
+    "specs.tbl1.title":"固化性能",
+    "specs.tbl1.heads":["性能項目","典型值"],
+    "specs.tbl1.rows":[["硬度（邵氏 A）","65"],["抗拉強度","≥ 0.7 MPa"],["斷裂伸長率","≥ 70 %"],["接著強度 · 基材","67.4 N/cm²（SGS）"],["透水深度","0 mm（DIN 1048-5）"],["防水性","≥ 2 Bar"]],
+    "specs.tbl2.title":"施工參數",
+    "specs.tbl2.heads":["參數","規格"],
+    "specs.tbl2.rows":[["混合比例","1 : 1（體積）"],["施工溫度","5 °C – 35 °C"],["低壓灌注","< 10 Bar"],["高壓灌注","≈ 20 Bar"],["封塞孔距","300 – 600 mm 矩陣"],["鑽頭直徑","10 – 12 mm φ"],["保存期限","12 個月（未開封）"],["包裝","40 L 套裝（A 20 L + B 20 L）"]],
+    "lcc.label":"成本與環境","lcc.title":"成本與碳足跡",
+    "lcc.chart1title":"改修成本 — 相對比較（每屋頂）",
+    "lcc.b1":"拆除重做","lcc.b1val":"最高","lcc.b2":"PU 塗膜 2–3 mm","lcc.b2val":"高 · 3–5 年","lcc.b3":"TPO / PVC 卷材","lcc.b3val":"中 · 5–10 年","lcc.b4":"UT-230 灌注","lcc.b4val":"最低 ✓",
+    "lcc.note1":"傳統重做屋頂需額外的拆除、清運與吊車／維護工時。UT-230 完全不需要 — 僅材料加工資。",
+    "lcc.chart2title":"相對碳足跡","lcc.co2best":"最低 ✓",
+    "lcc.note2":"保留既有屋頂構造，UT-230 免去拆除、廢料運輸與更換材料 — 從生命週期觀點是衝擊最低的方案。",
+    "lcc.tip":"低破壞、快速且符合預算 — UT-230 DMRI 適用於緊急搶修以及成本或工期緊迫的專案。",
+    "lcc.intro":"塗膜或新防水卷材的報價只是看得見的冰山一角。傳統屋頂翻修還隱含<strong>拆除、廢料清運與吊車／進場成本</strong>，往往遠超過材料本身 — 並且在屋頂掀開期間存在漏水風險窗口。UT-230 DMRI 完全避免這些。",
+    "lcc.billTitle":"這項工程真正的花費","lcc.billTotalLabel":"總計","lcc.billSub":"以一處 200 m² 屋頂為例，逐項列出。塗料或新防水卷材的報價只是帳單的一部分 — 打除、廢棄物清運與吊車進場費用都堆疊在後頭。UT-230 直接刪除這些項目。","lcc.billCols":[{tag:"傳統工法",name:"打除重做",total:"最高",dur:"<strong>10–14 個工作天</strong> · 屋頂全程曝露於天候"},{tag:"Touchstone DMRI",name:"UT-230 灌注",total:"最低",dur:"<strong>2–3 個工作天</strong> · 施工全程保持防水"}],"lcc.billRows":[{l:"打除舊防水與保護層",a:"需打除",b:"免",az:"exp",bz:"zero"},{l:"廢棄物清運 · 約 4 車",a:"需清運",b:"免",az:"exp",bz:"zero"},{l:"吊車與垂直運輸",a:"需吊運",b:"免",az:"exp",bz:"zero"},{l:"防水材料＋施工",a:"整面重做",b:"僅局部灌注",az:"muted",bz:"muted"},{l:"停工與滲漏風險",a:"高",b:"免",az:"exp",bz:"zero"}],"lcc.billSave":{num:"最低",label:"單一 200 m² 屋頂的總成本 — 還未計入省去的施工干擾",stats:[{v:"66%",k:"總成本更低"},{v:"4×",k:"完工更快"},{v:"0",k:"車廢棄物"}]},"lcc.billFoot":"情境試算。傳統屋頂翻修在材料之外另含打除、廢棄物清運、吊車／進場及樓層搬運等費用；UT-230 全部免除。實際費用視現場、樓高與進場條件而異。",
+    "lcc.stackTitle":"屋頂翻修的隱藏成本","lcc.stackSub":"每屋頂的相對安裝成本，拆解為實際支付的項目。傳統工法在材料之上堆疊拆除、清運與吊車工時；UT-230 僅有材料＋工資。",
+    "lcc.seg":["材料＋工資","拆除","廢料清運","吊車／進場／停工"],
+    "lcc.matrixTitle":"UT-230 DMRI 與一般屋頂翻修比較","lcc.matrixSub":"依決定防水重做工程的成本與工期因素比較（資料來源：UT-230 DMRI 技術比較）。",
+    "lcc.legend":"✓ 具備此優勢　·　✕ 不適用　·　●●● 越多越佳",
+    "lcc.mrows":["材料＋工資（每 m²）","免拆除","免吊車／進場","施工速度","基材適應性","可局部／點狀修補","免新塗膜或卷材","施工全程保持防水","固化／耐候"],
+    "lcc.comparable":"相當",
+    "lcc.envTitle":"為何同時更環保",
+    "lcc.env":[{num:"0",title:"零拆除",desc:"無拆除、無廢料進入掩埋場 — 既有屋頂構造原地保留。"},{num:"100%",title:"保留屋頂",desc:"再利用既有結構與保護層，幾乎不需新材料或隱含碳。"},{num:"最低",title:"生命週期足跡",desc:"無廢料或更換材料運輸，亦無重複面塗週期。"}],
+    "cta.label":"立即開始","cta.title":"止住滲漏 — 保留屋頂","cta.desc":"UT-230 由上方再生失效的防水膜，無需拆除、干擾極小。適用於屋頂、平台、地下室、停車場與濕區。技術規範支援請洽本磐實業（Touchstone Paint Group Ltd.）。",
+    "cta.btn1":"查看施工流程","cta.btn2":"查看技術資料",
+    "m3d.label":"3D 實地診查","m3d.title":"互動式 3D 診查","m3d.sub":"拖曳旋轉、滾輪縮放、Shift+拖曳平移。以實體掃描的 3D 模型從任意角度觀察開裂混凝土結構與封塞細部。",
+    "m3d.tabA":"A · 結構","m3d.tabB":"B · 封塞細部",
+    "m3d.hint":"拖曳 · 滾輪 · Shift+拖曳","m3d.open":"全螢幕顯示 ↗",
+    "game.label":"實作訓練","game.title":"親手演練施工程序","game.desc":"進入第一人稱工地模擬：從天花板漏水點開始追查，登上屋頂，親手完成 DMRI 注入全流程——探測、放樣、鑽孔、封塞、注入與封孔。","game.btn":"開始 DMRI 屋頂作業 ↗","game.hint":"WASD + 滑鼠 · 約 10 分鐘 · 內有返回連結",
+    "m3d.co1.t":"確認滲漏位置","m3d.co1.d":"於背水面（下方）找出裂縫與滲漏點，並投影至上方表面。",
+    "m3d.co2.t":"佈設矩陣孔位","m3d.co2.d":"以漏水點為中心、半徑 3 m 範圍內，佈設孔距 30–60 cm 的棋盤式封塞孔。",
+    "m3d.co3.t":"確認止水效果","m3d.co3.d":"樹脂自相鄰封塞溢出，即確認防水膜層位已連續充填。",
+    "footer.company":"本磐實業股份有限公司 Touchstone Paint Group Ltd.","footer.distributor":"專業建材製造商 — 涵蓋台灣、香港與東南亞市場之防水、地坪、運動場、結構補強與跑道解決方案。",
+    "adv.bulletsTitle":"主要優勢","adv.bullets":["混合灌注黏度僅 135 mPa·s，30 分鐘內穩定於 146 — 操作時間長（SGS · CNS 9725）","透水深度 0 mm — 依 DIN 1048-5，耐壓 ≥ 2 Bar","養護 7 天對基材平均接著力 67.4 N/cm²（SGS · CNS 12611）","游離 TDI 低於 10 ppm 未檢出（SGS · ISO 10283）","19 項重金屬、所有有機錫及六價鉻均未檢出（SGS · EN 71-3）","100% 固含量 — 緻密密封且不收縮","具彈性可橋接裂縫 — 邵氏 A 65、伸長率 ≥ 70%","無 ADR 運輸 · 12 個月保存期限"],
+    "cmp.label":"工法比較","cmp.title":"UT-230 的比較優勢","cmp.sub":"用於裂縫密封與防水膜修復的灌注樹脂，依地下工程真正重要的性能比較。","cmp.heads":["性能項目","水反應型 PU 發泡","壓克力樹脂","環氧樹脂 (EP)","超細水泥懸浮液","高分子強化壓克力凝膠","矽烷","矽酸鹽樹脂","高分子分散液","UT-230"],"cmp.rows":[["組分","1 或 2","多組分","2 · 1:1 或 2:1","1 + 水","多組分","1","1 或 2","1","2 · 1:1 體積 ✓"],["黏度","中–高","低","中–高","中（顆粒）","超低","極低","低","低–中","超低 ✓"],["收縮","隨時間收縮","乾燥後收縮","低","些微","乾燥後收縮","不適用—滲透型","有（脫水）","乾燥時收縮","無 ✓"],["操作時間","中","短","短–中","短（速凝）","可調整","長","短","長","長 ✓"],["防水性","低（發泡）","乾燥後降低","高但剛性","中–高","潮濕時高","僅斥水","中","中（成膜）","高 ✓"],["耐化學性","低","對鹼性低","高","高（礦物）","中","中","對鹼高","低–中","高 ✓"],["接著力","差","對礦物高","對乾燥混凝土高","對礦物高","低–中","不適用—滲透","對礦物中","中","對多種材質高 ✓"],["運輸","危險品","危險品","危險品","非危險品","多為非危險品","易燃","低危害","非危險品","無 ADR ✓"],["施工速度","快速發泡","極快 · 操作時間短","慢 · 高黏度","慢 · 拌合與凝結","快","慢 · 需渗透停留","中","慢 · 需乾燥","最快 ✓"]],"modal.overview":"概要","modal.points":"施工要點","modal.warning":"注意事項","modal.tip":"小訣竅","modal.more":"查看詳細"
+  },
+  ja: {
+    "nav.how":"仕組み","nav.adv":"特長","nav.timeline":"施工手順","nav.specs":"技術仕様","nav.lcc":"コスト","nav.cmp":"比較","nav.quote":"見積",
+    "hero.badge":"2液性 · 疎水性 · 無膨張型 柔軟ポリウレタン注入樹脂",
+    "hero.title1":"Touchstone DMRI","hero.title2":"損傷した防水膜を注入で再生",
+    "hero.subtitle":"UT-230 · 損傷防水膜の再生 (DMRI)",
+    "hero.en":"注入による防水膜の補修・再生",
+    "hero.desc":"漏水する屋上の多くは施工時に防水されていますが、ひび割れや経年劣化で防水膜が機能を失っています。UT-230 は撤去せず、保護モルタルを通して加圧注入し、既存の防水膜に浸透・再生させ、上面からすべての漏水経路を封止します。",
+    "hero.stat1":"解体作業","hero.stat2":"既存屋上を保持","hero.stat3num":"最小","hero.stat3":"コスト・CO₂","hero.stat4num":"局所","hero.stat4":"ピンポイント補修","hero.stat5num":"4×","hero.stat5":"短工期",
+    "hero.scroll":"スクロール",
+    "netis.1a":"疎水性","netis.1b":"無膨張型・柔軟PU",
+    "netis.2a":"1:1 混合","netis.2b":"シンプルな容積比",
+    "netis.3b":"固形分 — 無収縮","netis.4b":"輸送 — 非危険物","netis.5b":"プロフェッショナル建材メーカー",
+    "how.label":"仕組み","how.title":"DMRI 工法の仕組み",
+    "how.sub":"UT-230 を保護層を通して注入し、すべての空隙とひび割れを連続的に充填。損傷した防水膜を、継ぎ目のない柔軟な防水層として再生します。",
+    "how.s1title":"保護層と防水膜の隙間を封止","how.s1desc":"注入された樹脂はまず保護モルタルと既存防水膜の隙間に広がり、主要な水みちを塞ぎます。",
+    "how.s2title":"ひび割れ・劣化目地を充填","how.s2desc":"UT-230 が保護コンクリートのひび割れや劣化した伸縮目地に浸透し、二次的な水の経路をすべて遮断します。",
+    "how.s3title":"防水膜下の空隙を充填","how.s3desc":"損傷した防水膜を通過し、防水膜とコンクリートスラブの間の剥離した空隙を充填します。",
+    "how.s4title":"スラブのひび割れに到達","how.s4desc":"それらの空隙を通じて樹脂が構造スラブのひび割れに到達・封止し、連続した防水層を完成させます。",
+    "how.diagram":"断面図","how.legend1":"UT-230 充填域","how.legend2":"既存防水膜",
+    "how.modelA":"A. 保護防水（断熱なし）","how.modelB":"B. 保護＋断熱",
+    "how.modelAdesc":"標準構成：タイル＋タイル張付け材＋保護コンクリート＋防水膜＋スラブ。防水膜の層位まで穿孔・注入します。",
+    "how.modelBdesc":"断熱構成：タイル＋タイル張付け材＋保護コンクリート＋断熱ボード＋防水膜＋スラブ。パッカーは保護コンクリートの半分の深さまで設置し、断熱材下の防水膜まで穿孔・注入します。",
+    "how.svg.ins":"断熱材",
+    "how.svg.pm":"表面仕上げ","how.svg.sc":"保護コンクリート","how.svg.wl":"既存防水膜",
+    "how.svg.sl":"コンクリートスラブ","how.svg.cl":"階下天井","how.svg.nozzle":"注入パッカー","how.naruLabel":"UT-230 充填中…",
+    "adv.label":"主な特長","adv.title":"UT-230 が効く7つの理由",
+    "adv.cards":[
+      {val:"100%",title:"完全固形分",desc:"収縮せず緻密で中実な構造に硬化 — 経時的にひび割れ面から剥離しない恒久的なシール。"},
+      {val:"135 mPa·s",title:"深部まで持続浸透",desc:"SGS実測の混合粘度はわずか135 mPa·s、30分でも146までしか上がらず — 微細ひび割れの奥まで届き、速硬化型より可使時間がはるかに長い。"},
+      {val:"0 mm",title:"実証された止水性",desc:"DIN 1048-5の加圧試験で全試体の透水深さが0 mm — ≥ 2 Barに耐える連続バリアを形成。"},
+      {val:"67 N/cm²",title:"実測の接着力",desc:"養生7日後の基材への平均接着強さ67.4 N/cm²（SGS · CNS 12611）— ひび割れ面をしっかり保持。"},
+      {val:"不検出",title:"クリーンで無害な配合",desc:"遊離TDIは10 ppm未満、19種の重金属・全有機スズ・六価クロム — いずれも不検出と報告（SGS · EN 71-3 / ISO 10283）。"},
+      {val:"非危険物",title:"安全で扱いやすい",desc:"無溶剤・不燃・フタル酸不使用、シンプルな1:1容積比で混合 — 輸送上は非危険物、保存期間12か月。"},
+      {feat:true,val:"2〜3日",title:"最速の施工",desc:"代表的な200 m²の屋上を2〜3営業日で完了 — 撤去・再施工（10〜14日）の約4倍の速さ。上面から注入し解体不要、施工中も止水を維持。"}
+    ],
+    "tl.label":"施工手順","tl.title":"施工手順","tl.sub":"各ステップをクリックすると詳細な施工要領が表示されます。DMRI マトリックス注入工法の連続8工程。",
+    "specs.label":"技術データ","specs.title":"技術データと性能",
+    "specs.mat1.name":"UT-230 A液","specs.mat1.sub":"ポリオール配合 — A成分",
+    "specs.mat1.props":[["外観","ポリオール配合"],["密度 (25°C)","1.0 ± 0.1 kg/L"],["粘度 (25°C)","95 mPa·s (20°C)"],["混合比","1 : 1（容積）"],["可使時間 (25°C)","≥ 60 分"],["荷姿","20 L 缶"]],
+    "specs.mat2.name":"UT-230 B液","specs.mat2.sub":"ジイソシアネート硬化剤 — B成分",
+    "specs.mat2.props":[["外観","ジイソシアネート硬化剤"],["密度 (25°C)","1.2 ± 0.1 kg/L"],["粘度 (25°C)","224 mPa·s (20°C)"],["混合比","1 : 1（容積）"],["固形分","100%"],["荷姿","20 L 缶"]],
+    "specs.tbl1.title":"硬化後の物性",
+    "specs.tbl1.heads":["項目","代表値"],
+    "specs.tbl1.rows":[["硬度（ショアA）","65"],["引張強さ","≥ 0.7 MPa"],["破断時伸び","≥ 70 %"],["接着強さ · 基材","67.4 N/cm²（SGS）"],["透水深さ","0 mm（DIN 1048-5）"],["止水性","≥ 2 Bar"]],
+    "specs.tbl2.title":"施工パラメータ",
+    "specs.tbl2.heads":["項目","仕様"],
+    "specs.tbl2.rows":[["混合比","1 : 1（容積）"],["施工温度","5 °C – 35 °C"],["低圧注入","< 10 Bar"],["高圧注入","≈ 20 Bar"],["パッカー孔間隔","300 – 600 mm マトリックス"],["ドリル径","10 – 12 mm φ"],["保存期間","12 か月（未開封）"],["荷姿","40 L セット（A 20 L + B 20 L）"]],
+    "lcc.label":"コストと環境","lcc.title":"コストと環境負荷",
+    "lcc.chart1title":"改修コスト — 相対（屋上あたり）",
+    "lcc.b1":"撤去・新設","lcc.b1val":"最高","lcc.b2":"PU塗膜 2–3 mm","lcc.b2val":"高 · 3–5 年","lcc.b3":"TPO / PVC シート","lcc.b3val":"中 · 5–10 年","lcc.b4":"UT-230 注入","lcc.b4val":"最低 ✓",
+    "lcc.note1":"従来の葺き替えは解体、撤去、クレーン／保守の工数が加わります。UT-230 はそれらが不要 — 材料費＋労務費のみ。",
+    "lcc.chart2title":"相対的なCO₂排出量","lcc.co2best":"最低 ✓",
+    "lcc.note2":"既存屋上を残すことで、UT-230 は解体・運搬・更新材料を回避 — ライフサイクル上もっとも負荷の小さい選択肢です。",
+    "lcc.tip":"低破壊・短工期・低コスト — UT-230 DMRI は緊急補修やコスト・工期に制約のある案件に適します。",
+    "lcc.intro":"塗膜や新規防水シートの見積は、見えている氷山の一角にすぎません。従来の屋上改修には<strong>解体・廃材運搬・クレーン／仮設費</strong>が伴い、材料費を大きく上回ることも多く、屋上を開けている間は漏水リスクの窓も生じます。UT-230 DMRI はそのすべてを回避します。",
+    "lcc.billTitle":"この工事の本当の費用","lcc.billTotalLabel":"合計","lcc.billSub":"代表例として200 m²の屋上を項目別に試算。塗膜や新規シートの見積は請求書の一部にすぎません — 解体・廃材運搬・クレーン費がその裏側に積み上がります。UT-230はこれらの項目をすべて消し去ります。","lcc.billCols":[{tag:"従来工法",name:"撤去・再施工",total:"最高",dur:"<strong>10–14 営業日</strong> · 屋上は天候にさらされたまま"},{tag:"Touchstone DMRI",name:"UT-230 注入",total:"最低",dur:"<strong>2–3 営業日</strong> · 施工中も止水を維持"}],"lcc.billRows":[{l:"既存層の解体・撤去",a:"要解体",b:"不要",az:"exp",bz:"zero"},{l:"廃材運搬 · 約4台分",a:"要運搬",b:"不要",az:"exp",bz:"zero"},{l:"クレーン・垂直搬送",a:"要クレーン",b:"不要",az:"exp",bz:"zero"},{l:"防水材料＋施工",a:"整面重做",b:"僅局部灌注",az:"muted",bz:"muted"},{l:"停工・漏水リスク",a:"高",b:"不要",az:"exp",bz:"zero"}],"lcc.billSave":{num:"最低",label:"200 m²の屋上1件の総コスト — 回避できる手間はこれ以外",stats:[{v:"66%",k:"総コスト減"},{v:"4×",k:"工期短縮"},{v:"0",k:"廃材トラック"}]},"lcc.billFoot":"試算例。従来の屋上改修は材料に加えて解体・廃材運搬・クレーン／仮設・階層搬送などの費用がかかりますが、UT-230 はそれらをすべて不要にします。実費は現場・高さ・搬入条件により異なります。",
+    "lcc.stackTitle":"屋上改修の隠れたコスト","lcc.stackSub":"屋上あたりの相対施工コストを、実際に支払う内訳に分解。従来工法は材料の上に解体・撤去・クレーン工数を積み上げますが、UT-230 は材料＋労務のみです。",
+    "lcc.seg":["材料＋労務","解体","廃材撤去","クレーン／仮設／停止"],
+    "lcc.matrixTitle":"UT-230 DMRI と一般的な屋上改修の比較","lcc.matrixSub":"防水改修工事を左右するコスト・工程要因で比較（出典：UT-230 DMRI 技術比較）。",
+    "lcc.legend":"✓ 優位性あり　·　✕ 該当なし　·　●●● 多いほど良い",
+    "lcc.mrows":["材料＋労務（㎡あたり）","解体不要","クレーン／仮設不要","施工スピード","下地適応性","部分・局所補修が可能","新規塗膜・シート不要","施工中も防水を保持","硬化／耐候性"],
+    "lcc.comparable":"同等",
+    "lcc.envTitle":"より環境にやさしい理由",
+    "lcc.env":[{num:"0",title:"解体ゼロ",desc:"解体なし・埋立廃材なし — 既存の屋上構成をそのまま残します。"},{num:"100%",title:"屋上を保持",desc:"既存の構造と保護層を再利用し、新材料や隠れた炭素をほぼ伴いません。"},{num:"最小",title:"ライフサイクル負荷",desc:"廃材や更新材料の運搬がなく、トップコートの再施工サイクルも不要。"}],
+    "cta.label":"はじめる","cta.title":"漏水を止め、屋上を残す","cta.desc":"UT-230 は失われた防水膜を上面から再生し、解体不要で影響を最小限に抑えます。屋上・デッキ・地下・駐車場・水まわりに適用可能。仕様のご相談は Touchstone Paint Group Ltd. まで。",
+    "cta.btn1":"施工手順を見る","cta.btn2":"技術資料を見る",
+    "m3d.label":"3D インスペクション","m3d.title":"インタラクティブ 3D インスペクション","m3d.sub":"ドラッグで回転、スクロールでズーム、Shift+ドラッグで移動。ひび割れたコンクリート構造とパッカー詳細をあらゆる角度から確認できます。",
+    "m3d.tabA":"A · 構造","m3d.tabB":"B · パッカー詳細",
+    "m3d.hint":"ドラッグ · スクロール · Shift+ドラッグ","m3d.open":"全画面表示 ↗",
+    "game.label":"ハンズオン訓練","game.title":"手順をシミュレーションで練習","game.desc":"一人称視点の現場シミュレーションで、天井の漏水確認から屋上での DMRI 注入工程（調査・マーキング・穿孔・パッカー・注入・仕上げ）まで一通り体験できます。","game.btn":"DMRI 屋上オペレーションを開始 ↗","game.hint":"WASD + マウス · 約10分 · 戻りリンクあり",
+    "m3d.co1.t":"漏水位置の特定","m3d.co1.d":"背面（下面）のひび割れや漏水点を見つけ、上面に投影します。",
+    "m3d.co2.t":"マトリックスを設定","m3d.co2.d":"漏水点を中心に半径3m、間隔30–60cmの碁盤目状にパッカー孔を配置します。",
+    "m3d.co3.t":"止水を確認","m3d.co3.d":"隣接パッカーから樹脂が溢れ出れば、防水膜の層位が連続充填された証です。",
+    "footer.company":"Touchstone Paint Group Ltd.","footer.distributor":"プロフェッショナル建材メーカー — 台湾・香港・東南アジアの防水、床、スポーツフィールド、構造補強、滑走路ソリューション。",
+    "adv.bulletsTitle":"主な利点","adv.bullets":["混合注入粘度はわずか135 mPa·s、30分でも146で安定 — 長い可使時間（SGS · CNS 9725）","透水深さ0 mm — DIN 1048-5、≥ 2 Bar耐圧","養生7日で基材への平均接着67.4 N/cm²（SGS · CNS 12611）","遊離TDIは10 ppm未満で不検出（SGS · ISO 10283）","19種の重金属・全有機スズ・六価クロムが不検出（SGS · EN 71-3）","固形分100% — 無収縮の緻密なシール","柔軟でひび割れ追従 — ショアA 65、伸び ≥ 70%","非危険物輸送 · 保存期間12か月"],
+    "cmp.label":"工法比較","cmp.title":"UT-230 の比較","cmp.sub":"ひび割れ封止・防水膜補修用の注入樹脂を、地下で重要となる性能で比較。","cmp.heads":["性能","水反応性PUフォーム","アクリレート樹脂","エポキシ樹脂 (EP)","超微粒子セメント懸濁液","ポリマー強化アクリレートゲル","シラン","ケイ酸塩樹脂","ポリマーディスパージョン","UT-230"],"cmp.rows":[["成分","1または2","多成分","2 · 1:1〜2:1","1 + 水","多成分","1","1または2","1","2 · 1:1 容積 ✓"],["粘度","中〜高","低","中〜高","中（粒子）","超低","極低","低","低〜中","超低 ✓"],["収縮","経時的にあり","乾燥すると収縮","小","わずか","乾燥すると収縮","該当なし—含浸型","あり（離水）","乾燥時に収縮","なし ✓"],["可使時間","中","短","短〜中","短（急結）","調整可","長","短","長","長 ✓"],["止水性","低（フォーム）","乾燥で低下","高いが剛性","中〜高","湿潤時高","撥水のみ","中","中（成膜）","高 ✓"],["耐薬品性","低","アルカリに弱い","高","高（鉱物）","中","中","アルカリに高い","低〜中","高 ✓"],["接着性","不良","鉱物に高い","乾燥コンクリートに高い","鉱物に高い","低〜中","該当なし—浸透","鉱物に中","中","多素材に高い ✓"],["輸送","危険物","危険物","危険物","非危険物","ほぼ非危険物","引火性","低危険","非危険物","非危険物 ✓"],["施工速度","速い（発泡）","極めて速い · 可使時間短","遅い · 高粘度","遅い · 混合と硬化","速い","遅い · 浸透待ち","中","遅い · 乾燥待ち","最速 ✓"]],"modal.overview":"概要","modal.points":"施工の要点","modal.warning":"注意","modal.tip":"ヒント","modal.more":"詳細を見る"
+  },
+  vi: {
+    "nav.how":"Cơ chế","nav.adv":"Ưu điểm","nav.timeline":"Quy trình","nav.specs":"Thông số","nav.lcc":"Chi phí","nav.cmp":"So sánh","nav.quote":"Báo giá",
+    "hero.badge":"Nhựa bơm PU đàn hồi · kỵ nước · không trương nở · 2 thành phần",
+    "hero.title1":"Touchstone DMRI","hero.title2":"Tái tạo màng chống thấm hư hỏng bằng bơm keo",
+    "hero.subtitle":"UT-230 · Tái tạo màng chống thấm hư hỏng",
+    "hero.en":"Sửa chữa màng chống thấm bằng phương pháp bơm keo",
+    "hero.desc":"Hầu hết mái dột đều đã được chống thấm khi thi công — nhưng nứt và lão hóa đã làm hỏng màng. Thay vì đục bỏ toàn bộ, UT-230 được bơm áp lực qua lớp vữa bảo vệ để thẩm thấu và tái tạo màng chống thấm ban đầu, bịt mọi đường rò từ phía trên.",
+    "hero.stat1":"Phá dỡ","hero.stat2":"Giữ lại mái cũ","hero.stat3num":"Thấp nhất","hero.stat3":"Chi phí & CO₂","hero.stat4num":"Cục bộ","hero.stat4":"Sửa chữa đúng điểm","hero.stat5num":"4×","hero.stat5":"Thi công nhanh",
+    "hero.scroll":"Cuộn xuống",
+    "netis.1a":"Kỵ nước","netis.1b":"PU đàn hồi không trương nở",
+    "netis.2a":"Trộn 1:1","netis.2b":"Tỉ lệ thể tích đơn giản",
+    "netis.3b":"Hàm lượng rắn — không co ngót","netis.4b":"Vận chuyển — hàng không nguy hiểm","netis.5b":"Nhà sản xuất vật liệu xây dựng chuyên nghiệp",
+    "how.label":"Cơ chế","how.title":"Phương pháp DMRI hoạt động thế nào",
+    "how.sub":"UT-230 được bơm qua lớp bảo vệ và lấp đầy liên tục mọi lỗ rỗng và vết nứt, tái tạo màng chống thấm hư hỏng thành một lớp chống thấm liền mạch, đàn hồi.",
+    "how.s1title":"Bịt khe giữa vữa và màng","how.s1desc":"Nhựa bơm trước tiên lan vào khe giữa lớp vữa bảo vệ và màng chống thấm hiện hữu, bịt đường nước chính.",
+    "how.s2title":"Lấp vết nứt & mạch ngừng hư hỏng","how.s2desc":"UT-230 thẩm thấu vào các vết nứt và khe co giãn hỏng trong bê tông bảo vệ, chặn mọi đường nước phụ.",
+    "how.s3title":"Lấp lỗ rỗng dưới màng","how.s3desc":"Đi xuyên qua màng hư hỏng, nhựa lấp đầy các lỗ rỗng bong tách giữa màng và bản bê tông.",
+    "how.s4title":"Tới các vết nứt của bản sàn","how.s4desc":"Qua các lỗ rỗng đó, nhựa tới và bịt các vết nứt trong bản kết cấu, hoàn thiện lớp chống thấm liên tục.",
+    "how.diagram":"Mặt cắt","how.legend1":"Vùng UT-230 lấp đầy","how.legend2":"Màng hiện hữu",
+    "how.modelA":"A. Màng bảo vệ (không cách nhiệt)","how.modelB":"B. Bảo vệ + cách nhiệt",
+    "how.modelAdesc":"Cấu tạo chuẩn: gạch ốp lát + keo dán gạch + bê tông bảo vệ + màng chống thấm + bản sàn. Khoan và bơm tới cao độ màng.",
+    "how.modelBdesc":"Cấu tạo có cách nhiệt: gạch + keo dán gạch + bê tông bảo vệ + tấm cách nhiệt + màng + bản sàn. Lắp packer vào nửa chiều dày lớp bê tông bảo vệ; khoan và bơm xuống tới màng dưới lớp cách nhiệt.",
+    "how.svg.ins":"Cách nhiệt",
+    "how.svg.pm":"Lớp hoàn thiện bề mặt","how.svg.sc":"Bê tông bảo vệ","how.svg.wl":"Màng hiện hữu",
+    "how.svg.sl":"Bản bê tông","how.svg.cl":"Trần phía dưới","how.svg.nozzle":"Packer bơm","how.naruLabel":"Đang bơm UT-230…",
+    "adv.label":"Ưu điểm chính","adv.title":"Bảy lý do UT-230 hiệu quả",
+    "adv.cards":[
+      {val:"100%",title:"Hàm lượng rắn đầy đủ",desc:"Đóng rắn thành cấu trúc đặc chắc, không co ngót — lớp bịt vĩnh viễn không bong khỏi thành vết nứt theo thời gian."},
+      {val:"135 mPa·s",title:"Thẩm thấu sâu, bền lâu",desc:"Độ nhớt hỗn hợp SGS đo chỉ 135 mPa·s, sau 30 phút chỉ nhích lên 146 — đi sâu vào vết nứt tóc và giữ thời gian thi công lâu hơn nhiều so với nhựa đóng rắn nhanh."},
+      {val:"0 mm",title:"Kín nước đã kiểm chứng",desc:"Độ thấm nước bằng 0 mm trên mọi mẫu thử áp lực theo DIN 1048-5 — lớp chắn liên tục chịu ≥ 2 Bar."},
+      {val:"67 N/cm²",title:"Bám dính đã kiểm chứng",desc:"Cường độ bám dính trung bình 67.4 N/cm² với nền sau 7 ngày đóng rắn (SGS · CNS 12611) — bám chắc thành vết nứt."},
+      {val:"Không phát hiện",title:"Hóa chất sạch, không độc",desc:"TDI tự do dưới 10 ppm, 19 kim loại nặng, toàn bộ hợp chất thiếc hữu cơ và crom hóa trị sáu — tất cả đều không phát hiện (SGS · EN 71-3 / ISO 10283)."},
+      {val:"Không ADR",title:"An toàn & dễ thi công",desc:"Không dung môi, không cháy và không phthalate, trộn theo tỉ lệ thể tích 1:1 đơn giản — phân loại hàng không nguy hiểm, hạn dùng 12 tháng."},
+      {feat:true,val:"2–3 ngày",title:"Thi công nhanh nhất",desc:"Hoàn thành mái 200 m² tiêu biểu trong 2–3 ngày làm việc — nhanh hơn khoảng 4× so với phá dỡ và làm lại (10–14 ngày). Bơm từ trên, không phá dỡ và mái luôn kín nước trong suốt quá trình."}
+    ],
+    "tl.label":"Quy trình từng bước","tl.title":"Quy trình thi công","tl.sub":"Bấm vào mỗi bước để xem chi tiết phương pháp. Tám giai đoạn liên tục của quy trình bơm ma trận DMRI.",
+    "specs.label":"Dữ liệu kỹ thuật","specs.title":"Dữ liệu kỹ thuật & tính năng",
+    "specs.mat1.name":"UT-230 Phần A","specs.mat1.sub":"Hỗn hợp polyol — Thành phần A",
+    "specs.mat1.props":[["Ngoại quan","Hỗn hợp polyol"],["Khối lượng riêng (25°C)","1.0 ± 0.1 kg/L"],["Độ nhớt (25°C)","95 mPa·s (20°C)"],["Tỉ lệ trộn","1 : 1 theo thể tích"],["Thời gian sử dụng (25°C)","≥ 60 phút"],["Quy cách","Thùng 20 L"]],
+    "specs.mat2.name":"UT-230 Phần B","specs.mat2.sub":"Chất đóng rắn di-isocyanate — Thành phần B",
+    "specs.mat2.props":[["Ngoại quan","Chất đóng rắn di-isocyanate"],["Khối lượng riêng (25°C)","1.2 ± 0.1 kg/L"],["Độ nhớt (25°C)","224 mPa·s (20°C)"],["Tỉ lệ trộn","1 : 1 theo thể tích"],["Hàm lượng rắn","100%"],["Quy cách","Thùng 20 L"]],
+    "specs.tbl1.title":"Tính chất sau đóng rắn",
+    "specs.tbl1.heads":["Chỉ tiêu","Giá trị điển hình"],
+    "specs.tbl1.rows":[["Độ cứng (Shore A)","65"],["Độ bền kéo","≥ 0.7 MPa"],["Độ giãn dài khi đứt","≥ 70 %"],["Độ bám dính · nền","67.4 N/cm² (SGS)"],["Độ thấm nước","0 mm (DIN 1048-5)"],["Độ kín nước","≥ 2 Bar"]],
+    "specs.tbl2.title":"Thông số thi công",
+    "specs.tbl2.heads":["Thông số","Quy định"],
+    "specs.tbl2.rows":[["Tỉ lệ trộn","1 : 1 theo thể tích"],["Nhiệt độ thi công","5 °C – 35 °C"],["Bơm áp thấp","< 10 Bar"],["Bơm áp cao","≈ 20 Bar"],["Khoảng cách lỗ packer","ma trận 300 – 600 mm"],["Đường kính mũi khoan","10 – 12 mm φ"],["Hạn dùng","12 tháng (chưa mở)"],["Quy cách","Bộ 40 L (A 20 L + B 20 L)"]],
+    "lcc.label":"Chi phí & Môi trường","lcc.title":"Chi phí & dấu chân carbon",
+    "lcc.chart1title":"Chi phí cải tạo — tương đối (mỗi mái)",
+    "lcc.b1":"Đục bỏ & làm lại","lcc.b1val":"Cao nhất","lcc.b2":"Phủ PU 2–3 mm","lcc.b2val":"Cao · 3–5 năm","lcc.b3":"Tấm TPO / PVC","lcc.b3val":"Trung bình · 5–10 năm","lcc.b4":"Bơm UT-230","lcc.b4val":"Thấp nhất ✓",
+    "lcc.note1":"Làm lại mái theo cách truyền thống phát sinh thêm chi phí phá dỡ, vận chuyển và thời gian cẩu/bảo trì. UT-230 không cần những thứ đó — chỉ vật liệu và nhân công.",
+    "lcc.chart2title":"Dấu chân carbon tương đối","lcc.co2best":"Thấp nhất ✓",
+    "lcc.note2":"Giữ nguyên mái hiện hữu, UT-230 tránh phá dỡ, vận chuyển và vật liệu thay thế — lựa chọn ít tác động nhất xét theo vòng đời.",
+    "lcc.tip":"Ít phá dỡ, nhanh và tiết kiệm — UT-230 DMRI phù hợp sửa chữa khẩn cấp và các dự án bị ràng buộc chặt về chi phí hay tiến độ.",
+    "lcc.intro":"Giá báo cho một lớp phủ hay màng mới chỉ là phần nổi nhìn thấy. Cải tạo mái theo cách truyền thống còn kéo theo <strong>chi phí phá dỡ, vận chuyển phế thải và cẩu / tiếp cận</strong> thường lớn hơn nhiều so với vật liệu — cùng một khoảng thời gian phơi lộ rò rỉ khi mái bị mở. UT-230 DMRI tránh được tất cả.",
+    "lcc.billTitle":"Chi phí thực sự của công việc","lcc.billTotalLabel":"Tổng cộng","lcc.billSub":"Một mái 200 m² điển hình, liệt kê từng khoản. Giá báo cho lớp phủ hay màng mới chỉ là một phần hóa đơn — phá dỡ, vận chuyển phế thải và cẩu tiếp cận chất chồng phía sau. UT-230 xóa bỏ tất cả những khoản đó.","lcc.billCols":[{tag:"Phương pháp truyền thống",name:"Phá dỡ & làm lại",total:"Cao nhất",dur:"<strong>10–14 ngày công</strong> · mái phơi ra ngoài thời tiết"},{tag:"Touchstone DMRI",name:"Bơm UT-230",total:"Thấp nhất",dur:"<strong>2–3 ngày công</strong> · kín nước suốt quá trình"}],"lcc.billRows":[{l:"Phá dỡ các lớp cũ",a:"Cần phá dỡ",b:"Không",az:"exp",bz:"zero"},{l:"Vận chuyển phế thải · ~4 xe",a:"Cần thiết",b:"Không",az:"exp",bz:"zero"},{l:"Cẩu & vận chuyển đứng",a:"Cần thiết",b:"Không",az:"exp",bz:"zero"},{l:"Vật liệu chống thấm + nhân công",a:"Phủ lại toàn bộ",b:"Chỉ cục bộ",az:"muted",bz:"muted"},{l:"Ngừng việc & rủi ro rò rỉ",a:"Cao",b:"Không",az:"exp",bz:"zero"}],"lcc.billSave":{num:"Thấp nhất",label:"tổng chi phí trên một mái 200 m² — chưa tính phần gián đoạn tránh được",stats:[{v:"66%",k:"tổng chi phí thấp hơn"},{v:"4×",k:"hoàn thành nhanh hơn"},{v:"0",k:"xe phế thải"}]},"lcc.billFoot":"Kịch bản minh họa. Cải tạo mái truyền thống còn kèm chi phí phá dỡ, vận chuyển phế thải, cẩu / tiếp cận và khiêng theo tầng ngoài vật liệu; UT-230 loại bỏ tất cả. Chi phí thực tế thay đổi theo công trình, độ cao và lối vào.",
+    "lcc.stackTitle":"Chi phí ẩn của việc làm lại mái","lcc.stackSub":"Chi phí lắp đặt tương đối mỗi mái, tách theo những gì bạn thực sự trả. Phương pháp truyền thống chồng phá dỡ, vận chuyển và giờ cẩu lên trên vật liệu; UT-230 chỉ gồm vật liệu + nhân công.",
+    "lcc.seg":["Vật liệu + nhân công","Phá dỡ","Vận chuyển phế thải","Cẩu / tiếp cận / ngừng việc"],
+    "lcc.matrixTitle":"UT-230 DMRI so với cải tạo mái thông thường","lcc.matrixSub":"So sánh theo các yếu tố chi phí và tiến độ quyết định một công trình chống thấm lại (nguồn: so sánh kỹ thuật UT-230 DMRI).",
+    "lcc.legend":"✓ có ưu điểm　·　✕ không áp dụng　·　●●● càng nhiều càng tốt",
+    "lcc.mrows":["Vật liệu + nhân công (mỗi m²)","Không cần phá dỡ","Không cần cẩu / tiếp cận","Tốc độ thi công","Tính linh hoạt nền","Sửa cục bộ / từng điểm","Không cần lớp phủ / màng mới","Kín nước suốt quá trình thi công","Đóng rắn / chịu thời tiết"],
+    "lcc.comparable":"Tương đương",
+    "lcc.envTitle":"Vì sao đây cũng là lựa chọn xanh hơn",
+    "lcc.env":[{num:"0",title:"Không đục bỏ",desc:"Không phá dỡ và không phế thải ra bãi rác — giữ nguyên cấu tạo mái hiện hữu."},{num:"100%",title:"Giữ lại mái",desc:"Tái dùng kết cấu và lớp bảo vệ sẵn có, hầu như không cần vật liệu mới hay carbon hàm chứa."},{num:"Thấp nhất",title:"Dấu chân vòng đời",desc:"Không vận chuyển phế thải hay vật liệu thay thế, không lặp lại chu kỳ sơn phủ."}],
+    "cta.label":"Bắt đầu","cta.title":"Chặn rò rỉ — giữ lại mái","cta.desc":"UT-230 tái tạo màng chống thấm hư hỏng từ phía trên, không phá dỡ và ít gây gián đoạn. Phù hợp cho mái, sàn đế, tầng hầm, bãi xe và khu vực ẩm ướt. Liên hệ Touchstone Paint Group Ltd. để được hỗ trợ quy cách.",
+    "cta.btn1":"Xem quy trình","cta.btn2":"Xem bảng dữ liệu",
+    "m3d.label":"Kiểm tra 3D","m3d.title":"Kiểm tra 3D tương tác","m3d.sub":"Kéo để xoay, cuộn để phóng, Shift+kéo để di chuyển. Quan sát mô hình quét kết cấu bê tông nứt và chi tiết packer từ mọi góc.",
+    "m3d.tabA":"A · Kết cấu","m3d.tabB":"B · Chi tiết packer",
+    "m3d.hint":"Kéo · Cuộn · Shift+Kéo","m3d.open":"Mở toàn màn hình ↗",
+    "game.label":"Thực hành","game.title":"Luyện tập quy trình","game.desc":"Bước vào mô phỏng công trường góc nhìn thứ nhất: lần theo điểm rò trên trần, lên mái và tự tay hoàn thành toàn bộ trình tự bơm DMRI — khảo sát, đánh dấu, khoan, đặt packer, bơm và trám.","game.btn":"Chơi DMRI Rooftop Operation ↗","game.hint":"WASD + chuột · ~10 phút · có liên kết quay lại",
+    "m3d.co1.t":"Xác định điểm rò","m3d.co1.d":"Tìm vết nứt và thấm ở mặt âm (mặt dưới) rồi chiếu lên bề mặt phía trên.",
+    "m3d.co2.t":"Bố trí ma trận","m3d.co2.d":"Bố trí các lỗ packer dạng bàn cờ, cách nhau 30–60 cm trong bán kính 3 m quanh điểm rò.",
+    "m3d.co3.t":"Kiểm chứng độ kín","m3d.co3.d":"Nhựa tràn ra từ các packer lân cận xác nhận cao độ màng đã được lấp đầy liên tục.",
+    "footer.company":"Touchstone Paint Group Ltd.","footer.distributor":"Nhà sản xuất vật liệu xây dựng chuyên nghiệp — giải pháp chống thấm, sàn, sân thể thao, gia cường kết cấu và đường băng tại Đài Loan, Hồng Kông và Đông Nam Á.",
+    "adv.bulletsTitle":"Lợi ích chính","adv.bullets":["Độ nhớt bơm hỗn hợp chỉ 135 mPa·s, ổn định ở 146 sau 30 phút — thời gian thi công dài (SGS · CNS 9725)","Độ thấm nước 0 mm — theo DIN 1048-5, chịu ≥ 2 Bar","Bám dính trung bình 67.4 N/cm² với nền sau 7 ngày (SGS · CNS 12611)","TDI tự do không phát hiện, dưới 10 ppm (SGS · ISO 10283)","19 kim loại nặng, toàn bộ thiếc hữu cơ và Cr(VI) không phát hiện (SGS · EN 71-3)","Hàm lượng rắn 100% — lớp bịt đặc chắc, không co ngót","Đàn hồi và bắc cầu vết nứt — Shore A 65, độ giãn ≥ 70%","Vận chuyển không ADR · hạn dùng 12 tháng"],
+    "cmp.label":"So sánh phương pháp","cmp.title":"UT-230 so với các loại khác","cmp.sub":"Các loại nhựa bơm để bịt nứt và sửa màng chống thấm, so sánh theo những tính năng quan trọng dưới lòng đất.","cmp.heads":["Tính chất","Bọt PU phản ứng nước","Nhựa acrylate","Nhựa epoxy (EP)","Huyền phù xi măng siêu mịn","Gel acrylate gia cường polymer","Silane","Nhựa silicat","Phân tán polymer","UT-230"],"cmp.rows":[["Thành phần","1 hoặc 2","Đa thành phần","2 · 1:1 hoặc 2:1","1 + nước","Đa thành phần","1","1 hoặc 2","1","2 · 1:1 theo thể tích ✓"],["Độ nhớt","Trung bình–cao","Thấp","Trung bình–cao","Trung bình (hạt)","Siêu thấp","Rất thấp","Thấp","Thấp–trung bình","Siêu thấp ✓"],["Co ngót","Có, theo thời gian","Có nếu bị khô","Thấp","Ít","Có nếu bị khô","Không áp dụng — thẩm thấu","Có (tách nước)","Có khi khô","Không ✓"],["Thời gian sử dụng","Trung bình","Ngắn","Ngắn–trung bình","Ngắn (đông nhanh)","Điều chỉnh được","Dài","Ngắn","Dài","Dài ✓"],["Độ kín nước","Thấp (bọt)","Thấp nếu khô","Cao nhưng cứng","Trung bình–cao","Cao khi ẩm","Chỉ chống thấm bề mặt","Trung bình","Trung bình (tạo màng)","Cao ✓"],["Kháng hóa chất","Thấp","Yếu với kiềm","Cao","Cao (khoáng)","Trung bình","Trung bình","Cao với kiềm","Thấp–trung bình","Cao ✓"],["Độ bám dính","Kém","Cao với khoáng","Cao với bê tông khô","Cao với khoáng","Thấp–trung bình","Không áp dụng — thẩm thấu","Trung bình với khoáng","Trung bình","Cao với nhiều vật liệu ✓"],["Vận chuyển","Hàng nguy hiểm","Hàng nguy hiểm","Hàng nguy hiểm","Không nguy hiểm","Phần lớn không nguy hiểm","Dễ cháy","Nguy hiểm thấp","Không nguy hiểm","Không ADR ✓"],["Tốc độ thi công","Nhanh (tạo bọt)","Rất nhanh · cửa sổ ngắn","Chậm · độ nhớt cao","Chậm · trộn & đông","Nhanh","Chậm · cần thẩm thấu","Trung bình","Chậm · cần khô","Nhanh nhất ✓"]],"modal.overview":"Tổng quan","modal.points":"Điểm thi công chính","modal.warning":"Lưu ý","modal.tip":"Mẹo","modal.more":"Xem chi tiết"
+  },
+  ms: {
+    "nav.how":"Mekanisme","nav.adv":"Kelebihan","nav.timeline":"Prosedur","nav.specs":"Spesifikasi","nav.lcc":"Kos","nav.cmp":"Bandingan","nav.quote":"Sebut Harga",
+    "hero.badge":"Resin suntikan PU anjal · kalis air · tidak mengembang · 2 komponen",
+    "hero.title1":"Touchstone DMRI","hero.title2":"Membran kalis air rosak, dijana semula melalui suntikan",
+    "hero.subtitle":"UT-230 · Penjanaan Semula Membran Kalis Air Rosak",
+    "hero.en":"Membaiki membran kalis air melalui suntikan",
+    "hero.desc":"Kebanyakan bumbung bocor pernah dikalis air semasa pembinaan — tetapi retak dan penuaan telah merosakkan membran. Tanpa merobohkan keseluruhannya, UT-230 disuntik bertekanan melalui lapisan simen pelindung untuk meresap dan menjana semula membran asal, menutup setiap laluan bocor dari atas.",
+    "hero.stat1":"Perobohan","hero.stat2":"Bumbung dikekalkan","hero.stat3num":"Terendah","hero.stat3":"Kos & CO₂","hero.stat4num":"Setempat","hero.stat4":"Pembaikan tepat","hero.stat5num":"4×","hero.stat5":"Pemasangan pantas",
+    "hero.scroll":"Tatal",
+    "netis.1a":"Kalis air","netis.1b":"PU anjal tidak mengembang",
+    "netis.2a":"Campuran 1:1","netis.2b":"Nisbah isipadu mudah",
+    "netis.3b":"Kandungan pepejal — tiada pengecutan","netis.4b":"Pengangkutan — barang tidak merbahaya","netis.5b":"Pengeluar bahan binaan profesional",
+    "how.label":"Mekanisme","how.title":"Cara kaedah DMRI berfungsi",
+    "how.sub":"UT-230 disuntik melalui lapisan pelindung dan mengisi setiap rongga dan retakan secara berterusan, menjana semula membran rosak menjadi satu penghadang kalis air yang berterusan dan anjal.",
+    "how.s1title":"Menutup celah simen–membran","how.s1desc":"Resin yang disuntik mula-mula merebak ke celah antara lapisan simen pelindung dan membran kalis air sedia ada, menutup laluan air utama.",
+    "how.s2title":"Mengisi retak & sambungan rosak","how.s2desc":"UT-230 meresap ke dalam retakan dan sambungan pengembangan yang gagal pada konkrit pelindung, menyekat setiap laluan air sekunder.",
+    "how.s3title":"Mengisi rongga di bawah membran","how.s3desc":"Menembusi membran rosak, resin mengisi rongga terkelupas antara membran dan papak konkrit.",
+    "how.s4title":"Mencapai retak pada papak","how.s4desc":"Melalui rongga itu, resin sampai dan menutup retakan pada papak struktur, melengkapkan penghadang kalis air berterusan.",
+    "how.diagram":"Rajah keratan rentas","how.legend1":"Zon isian UT-230","how.legend2":"Membran sedia ada",
+    "how.modelA":"A. Membran terlindung (tanpa penebat)","how.modelB":"B. Terlindung + bertebat",
+    "how.modelAdesc":"Binaan standard: jubin + perekat jubin + konkrit pelindung + membran kalis air + papak. Gerudi dan suntik hingga ke aras membran.",
+    "how.modelBdesc":"Binaan bertebat: jubin + perekat jubin + konkrit pelindung + papan penebat + membran + papak. Pasang packer separuh ke dalam konkrit pelindung; gerudi dan suntik turun ke membran di bawah penebat.",
+    "how.svg.ins":"Penebat haba",
+    "how.svg.pm":"Kemasan permukaan","how.svg.sc":"Konkrit pelindung","how.svg.wl":"Membran sedia ada",
+    "how.svg.sl":"Papak konkrit","how.svg.cl":"Siling di bawah","how.svg.nozzle":"Packer suntikan","how.naruLabel":"UT-230 sedang mengisi…",
+    "adv.label":"Kelebihan utama","adv.title":"Tujuh sebab UT-230 berkesan",
+    "adv.cards":[
+      {val:"100%",title:"Kandungan pepejal penuh",desc:"Mengeras menjadi struktur padat tanpa pengecutan — penutup kekal yang tidak tertanggal dari dinding retak dengan masa."},
+      {val:"135 mPa·s",title:"Penembusan dalam & tahan",desc:"Kelikatan campuran diukur SGS hanya 135 mPa·s, naik sedikit ke 146 dalam 30 minit — menembusi dalam retak halus dan kekal boleh kerja jauh lebih lama daripada resin cepat keras."},
+      {val:"0 mm",title:"Kalis air terbukti",desc:"Penembusan air 0 mm pada setiap spesimen ujian tekanan DIN 1048-5 — penghadang berterusan bertahan ≥ 2 Bar."},
+      {val:"67 N/cm²",title:"Lekatan disahkan",desc:"Kekuatan lekatan purata 67.4 N/cm² pada substrat selepas 7 hari mengeras (SGS · CNS 12611) — mencengkam dinding retak."},
+      {val:"Tak dikesan",title:"Kimia bersih, tidak toksik",desc:"TDI bebas bawah 10 ppm, 19 logam berat, semua organotin dan kromium heksavalen — semuanya dilaporkan tidak dikesan (SGS · EN 71-3 / ISO 10283)."},
+      {val:"Tanpa ADR",title:"Selamat & mudah digunakan",desc:"Tanpa pelarut, tidak mudah terbakar dan bebas ftalat, dicampur pada nisbah isipadu 1:1 yang mudah — dikelaskan barang tidak merbahaya, jangka simpan 12 bulan."},
+      {feat:true,val:"2–3 hari",title:"Pemasangan terpantas",desc:"Menyiapkan bumbung 200 m² biasa dalam 2–3 hari bekerja — kira-kira 4× lebih pantas daripada tanggal & pasang semula (10–14 hari). Disuntik dari atas tanpa perobohan, dan bumbung kekal kalis air sepanjang kerja."}
+    ],
+    "tl.label":"Prosedur langkah demi langkah","tl.title":"Prosedur pemasangan","tl.sub":"Klik mana-mana langkah untuk butiran kaedah penuh. Lapan peringkat berturutan proses suntikan matriks DMRI.",
+    "specs.label":"Data teknikal","specs.title":"Data teknikal & sifat",
+    "specs.mat1.name":"UT-230 Bahagian A","specs.mat1.sub":"Adunan poliol — Komponen A",
+    "specs.mat1.props":[["Rupa","Adunan poliol"],["Ketumpatan (25°C)","1.0 ± 0.1 kg/L"],["Kelikatan (25°C)","95 mPa·s (20°C)"],["Nisbah campuran","1 : 1 ikut isipadu"],["Hayat guna (25°C)","≥ 60 min"],["Pembungkusan","Tong 20 L"]],
+    "specs.mat2.name":"UT-230 Bahagian B","specs.mat2.sub":"Pengeras di-isosianat — Komponen B",
+    "specs.mat2.props":[["Rupa","Pengeras di-isosianat"],["Ketumpatan (25°C)","1.2 ± 0.1 kg/L"],["Kelikatan (25°C)","224 mPa·s (20°C)"],["Nisbah campuran","1 : 1 ikut isipadu"],["Kandungan pepejal","100%"],["Pembungkusan","Tong 20 L"]],
+    "specs.tbl1.title":"Sifat selepas mengeras",
+    "specs.tbl1.heads":["Sifat","Nilai tipikal"],
+    "specs.tbl1.rows":[["Kekerasan (Shore A)","65"],["Kekuatan tegangan","≥ 0.7 MPa"],["Pemanjangan pada putus","≥ 70 %"],["Lekatan · substrat","67.4 N/cm² (SGS)"],["Penembusan air","0 mm (DIN 1048-5)"],["Kekalisan air","≥ 2 Bar"]],
+    "specs.tbl2.title":"Parameter pemasangan",
+    "specs.tbl2.heads":["Parameter","Spesifikasi"],
+    "specs.tbl2.rows":[["Nisbah campuran","1 : 1 ikut isipadu"],["Suhu pemasangan","5 °C – 35 °C"],["Suntikan tekanan rendah","< 10 Bar"],["Suntikan tekanan tinggi","≈ 20 Bar"],["Jarak lubang packer","matriks 300 – 600 mm"],["Diameter mata gerudi","10 – 12 mm φ"],["Jangka simpan","12 bulan (belum dibuka)"],["Pembungkusan","Set 40 L (A 20 L + B 20 L)"]],
+    "lcc.label":"Kos & Alam Sekitar","lcc.title":"Kos & jejak karbon",
+    "lcc.chart1title":"Kos pembaikan — relatif (setiap bumbung)",
+    "lcc.b1":"Roboh & pasang semula","lcc.b1val":"Tertinggi","lcc.b2":"Salutan PU 2–3 mm","lcc.b2val":"Tinggi · 3–5 thn","lcc.b3":"Kepingan TPO / PVC","lcc.b3val":"Sederhana · 5–10 thn","lcc.b4":"Suntikan UT-230","lcc.b4val":"Terendah ✓",
+    "lcc.note1":"Pembaikan bumbung konvensional menambah kerja perobohan, pembuangan dan masa kren/penyelenggaraan. UT-230 tidak memerlukan semua itu — bahan campur buruh sahaja.",
+    "lcc.chart2title":"Jejak karbon relatif","lcc.co2best":"Terendah ✓",
+    "lcc.note2":"Dengan mengekalkan bumbung sedia ada, UT-230 mengelak perobohan, pengangkutan dan bahan gantian — pilihan paling rendah kesan dari sudut kitaran hayat.",
+    "lcc.tip":"Kurang merosakkan, pantas dan menjimatkan — UT-230 DMRI sesuai untuk pembaikan kecemasan dan projek dengan kekangan kos atau jadual yang ketat.",
+    "lcc.intro":"Harga yang disebut untuk salutan atau membran baru hanyalah puncak yang kelihatan. Pembaikan bumbung konvensional turut menanggung <strong>kos perobohan, pengangkutan sisa dan kren / akses</strong> yang sering jauh melebihi kos bahan — serta tempoh pendedahan bocor semasa bumbung dibuka. UT-230 DMRI mengelak semuanya.",
+    "lcc.billTitle":"Kos sebenar kerja ini","lcc.billTotalLabel":"Jumlah","lcc.billSub":"Bumbung 200 m² yang mewakili, diperincikan. Harga sebut harga untuk salutan atau membran baru hanyalah sebahagian bil — perobohan, pengangkutan sisa dan akses kren bertimbun di belakangnya. UT-230 memadam setiap baris itu.","lcc.billCols":[{tag:"Kaedah konvensional",name:"Roboh & pasang semula",total:"Tertinggi",dur:"<strong>10–14 hari kerja</strong> · bumbung terdedah kepada cuaca"},{tag:"Touchstone DMRI",name:"Suntikan UT-230",total:"Terendah",dur:"<strong>2–3 hari kerja</strong> · kekal kalis air sepanjang kerja"}],"lcc.billRows":[{l:"Perobohan lapisan lama",a:"Perlu roboh",b:"Tiada",az:"exp",bz:"zero"},{l:"Pengangkutan sisa · ~4 trak",a:"Diperlukan",b:"Tiada",az:"exp",bz:"zero"},{l:"Kren & angkutan menegak",a:"Diperlukan",b:"Tiada",az:"exp",bz:"zero"},{l:"Bahan kalis air + buruh",a:"Salut semula penuh",b:"Setempat sahaja",az:"muted",bz:"muted"},{l:"Henti kerja & risiko bocor",a:"Tinggi",b:"Tiada",az:"exp",bz:"zero"}],"lcc.billSave":{num:"Terendah",label:"jumlah kos pada satu bumbung 200 m² — belum mengira gangguan yang dielak",stats:[{v:"66%",k:"jumlah kos lebih rendah"},{v:"4×",k:"lebih cepat siap"},{v:"0",k:"trak sisa"}]},"lcc.billFoot":"Senario ilustrasi. Pembaikan bumbung konvensional turut menanggung kos perobohan, pengangkutan sisa, kren / akses dan caj angkut ikut tingkat selain bahan; UT-230 memadam semuanya. Kos sebenar berbeza mengikut tapak, ketinggian dan akses.",
+    "lcc.stackTitle":"Kos tersembunyi membaiki bumbung","lcc.stackSub":"Kos pemasangan relatif setiap bumbung, dipecah kepada perkara yang sebenarnya anda bayar. Kaedah konvensional menimbun perobohan, pembuangan dan masa kren di atas bahan; UT-230 hanya bahan + buruh.",
+    "lcc.seg":["Bahan + buruh","Perobohan","Pembuangan sisa","Kren / akses / henti kerja"],
+    "lcc.matrixTitle":"UT-230 DMRI vs pembaikan bumbung biasa","lcc.matrixSub":"Dibandingkan mengikut faktor kos dan jadual yang menentukan kerja kalis air semula (sumber: perbandingan teknikal UT-230 DMRI).",
+    "lcc.legend":"✓ ada kelebihan　·　✕ tidak berkenaan　·　●●● lebih banyak lebih baik",
+    "lcc.mrows":["Bahan + buruh (setiap m²)","Tiada perobohan","Tiada kren / akses","Kelajuan kerja","Kebolehsuaian substrat","Pembaikan separa / setempat","Tiada salutan atau membran baru","Kalis air sepanjang kerja","Pengerasan / kalis cuaca"],
+    "lcc.comparable":"Setanding",
+    "lcc.envTitle":"Mengapa ia juga pilihan lebih hijau",
+    "lcc.env":[{num:"0",title:"Tiada robohan",desc:"Tiada perobohan dan tiada sisa ke tapak pelupusan — binaan bumbung sedia ada kekal di tempatnya."},{num:"100%",title:"Bumbung dikekalkan",desc:"Guna semula struktur dan perlindungan sedia ada, jadi hampir tiada bahan baru atau karbon terkandung."},{num:"Terendah",title:"Jejak kitaran hayat",desc:"Tiada pengangkutan sisa atau bahan gantian, dan tiada kitaran salutan atas berulang."}],
+    "cta.label":"Mula","cta.title":"Hentikan bocor — kekalkan bumbung","cta.desc":"UT-230 menjana semula membran kalis air yang gagal dari atas, tanpa perobohan dan gangguan minimum. Sesuai untuk bumbung, podium, ruang bawah tanah, tempat letak kereta dan kawasan basah. Hubungi Touchstone Paint Group Ltd. untuk sokongan spesifikasi.",
+    "cta.btn1":"Lihat prosedur","cta.btn2":"Lihat lembaran data",
+    "m3d.label":"Pemeriksaan 3D","m3d.title":"Pemeriksaan 3D interaktif","m3d.sub":"Seret untuk putar, tatal untuk zum, Shift+seret untuk alih. Periksa imbasan struktur konkrit retak dan butiran packer dari sebarang sudut.",
+    "m3d.tabA":"A · Struktur","m3d.tabB":"B · Butiran packer",
+    "m3d.hint":"Seret · Tatal · Shift+Seret","m3d.open":"Buka skrin penuh ↗",
+    "game.label":"Latihan Praktikal","game.title":"Berlatih prosedur","game.desc":"Masuki simulasi tapak orang pertama: jejak kebocoran siling, naik ke bumbung dan lengkapkan keseluruhan urutan suntikan DMRI — tinjau, tanda, gerudi, packer, suntik dan kambus.","game.btn":"Main DMRI Rooftop Operation ↗","game.hint":"WASD + tetikus · ~10 minit · pautan kembali disediakan",
+    "m3d.co1.t":"Kesan kebocoran","m3d.co1.d":"Cari retak dan resapan pada muka negatif (bawah) dan unjurkannya ke permukaan atas.",
+    "m3d.co2.t":"Tetapkan matriks","m3d.co2.d":"Susun lubang packer corak papan dam, 30–60 cm jarak, dalam jejari 3 m sekeliling bocor.",
+    "m3d.co3.t":"Sahkan kedap","m3d.co3.d":"Resin melimpah dari packer berjiran mengesahkan aras membran telah diisi berterusan.",
+    "footer.company":"Touchstone Paint Group Ltd.","footer.distributor":"Pengeluar bahan binaan profesional — penyelesaian kalis air, lantai, padang sukan, pengukuhan struktur dan landasan di Taiwan, Hong Kong dan Asia Tenggara.",
+    "adv.bulletsTitle":"Manfaat utama","adv.bullets":["Kelikatan suntikan campuran hanya 135 mPa·s, stabil pada 146 selepas 30 minit — hayat guna panjang (SGS · CNS 9725)","Penembusan air 0 mm — ikut DIN 1048-5, tahan ≥ 2 Bar","Lekatan purata 67.4 N/cm² pada substrat selepas 7 hari (SGS · CNS 12611)","TDI bebas tidak dikesan, bawah 10 ppm (SGS · ISO 10283)","19 logam berat, semua organotin dan Cr(VI) tidak dikesan (SGS · EN 71-3)","Kandungan pepejal 100% — penutup padat tanpa pengecutan","Anjal dan merentang retak — Shore A 65, pemanjangan ≥ 70%","Pengangkutan tanpa ADR · jangka simpan 12 bulan"],
+    "cmp.label":"Perbandingan kaedah","cmp.title":"Bagaimana UT-230 dibandingkan","cmp.sub":"Resin suntikan untuk menutup retak dan membaiki membran, dibandingkan mengikut sifat yang penting di bawah tanah.","cmp.heads":["Sifat","Buih PU reaktif air","Resin akrilat","Resin epoksi (EP)","Ampaian simen ultrahalus","Gel akrilat diperkuat polimer","Silana","Resin silikat","Sebaran polimer","UT-230"],"cmp.rows":[["Komponen","1 atau 2","Berbilang komponen","2 · 1:1 atau 2:1","1 + air","Berbilang komponen","1","1 atau 2","1","2 · 1:1 isipadu ✓"],["Kelikatan","Sederhana–tinggi","Rendah","Sederhana–tinggi","Sederhana (zarah)","Amat rendah","Sangat rendah","Rendah","Rendah–sederhana","Amat rendah ✓"],["Pengecutan","Ya, dengan masa","Ya jika kering","Rendah","Sedikit","Ya jika kering","Tidak berkenaan — penyerap","Ya (sineresis)","Ya, semasa kering","Tiada ✓"],["Hayat guna","Sederhana","Pendek","Pendek–sederhana","Pendek (cepat set)","Boleh laras","Panjang","Pendek","Panjang","Panjang ✓"],["Kekalisan air","Rendah (buih)","Rendah jika kering","Tinggi tetapi tegar","Sederhana–tinggi","Tinggi semasa lembap","Kalis permukaan sahaja","Sederhana","Sederhana (filem)","Tinggi ✓"],["Rintangan kimia","Rendah","Lemah thd alkali","Tinggi","Tinggi (mineral)","Sederhana","Sederhana","Tinggi thd alkali","Rendah–sederhana","Tinggi ✓"],["Lekatan","Lemah","Tinggi pada mineral","Tinggi pada konkrit kering","Tinggi pada mineral","Rendah–sederhana","Tidak berkenaan — penyerap","Sederhana pada mineral","Sederhana","Tinggi pada banyak bahan ✓"],["Pengangkutan","Barang merbahaya","Barang merbahaya","Barang merbahaya","Tidak merbahaya","Kebanyakannya tidak merbahaya","Mudah terbakar","Bahaya rendah","Tidak merbahaya","Tanpa ADR ✓"],["Kelajuan pemasangan","Cepat (buih)","Sangat cepat · tetingkap pendek","Perlahan · likat","Perlahan · adun & set","Cepat","Perlahan · perlu serap","Sederhana","Perlahan · perlu kering","Terpantas ✓"]],"modal.overview":"Gambaran","modal.points":"Titik prosedur utama","modal.warning":"Awas","modal.tip":"Petua","modal.more":"Lihat butiran"
+  }
+};
+
+// ===== STEP DATA (5 languages: EN / ZH / JA / VI / MS) =====
+const steps = [
+  {
+    num:"01",
+    tag:{en:"STEP 1 — Survey",zh:"STEP 1 — 勘查",ja:"STEP 1 — 調査",vi:"BƯỚC 1 — Khảo sát",ms:"LANGKAH 1 — Tinjauan"},
+    title:{en:"Leak survey & matrix set-out",zh:"滲漏勘查與矩陣放樣",ja:"漏水調査とマトリックス位置出し",vi:"Khảo sát rò rỉ & bố trí ma trận",ms:"Tinjauan bocor & penyusunan matriks"},
+    short:{en:"Centre a 3 m-radius zone on the leak; mark a checkerboard matrix of holes 30–60 cm apart.",zh:"以漏水點為中心劃定半徑 3 m 範圍；佈設孔距 30–60 cm 的棋盤式矩陣孔位。",ja:"漏水点を中心に半径3mを設定し、間隔30〜60cmの碁盤目状に孔をマーキング。",vi:"Lấy điểm rò làm tâm bán kính 3 m; đánh dấu ma trận lỗ dạng bàn cờ cách nhau 30–60 cm.",ms:"Pusatkan zon jejari 3 m pada bocor; tanda matriks lubang corak papan dam 30–60 cm jarak."},
+    diagram:drawDiagram_marking,
+    details:{
+      overview:{en:"Locate the leak on the negative (underside) face and project it to the surface above. Centre a circular zone of about 3 m radius on that point and mark a checkerboard (matrix) pattern of injection holes across the protective screed.",zh:"於背水面（下方）找出漏水點並投影至上方表面。以該點為中心劃定半徑約 3 m 的圓形範圍，在保護砂漿上標記棋盤式（矩陣）灌注孔位。",ja:"背面（下面）で漏水点を特定し、上面に投影します。その点を中心に半径約3mの円形範囲を設定し、保護モルタル上に注入孔を碁盤目（マトリックス）状にマーキングします。",vi:"Xác định điểm rò ở mặt âm (mặt dưới) và chiếu lên bề mặt phía trên. Lấy điểm đó làm tâm, khoanh vùng tròn bán kính khoảng 3 m và đánh dấu các lỗ bơm theo dạng bàn cờ (ma trận) trên lớp vữa bảo vệ.",ms:"Kenal pasti titik bocor pada muka negatif (bawah) dan unjurkan ke permukaan atas. Pusatkan zon bulat jejari kira-kira 3 m pada titik itu dan tandakan corak lubang suntikan papan dam (matriks) pada simen pelindung."},
+      points:{
+        en:["Delineate a circle ≈ 3 m radius around the leak; extend the matrix at least 3 m in every direction","Set holes in a checkerboard / matrix pattern, 30–60 cm apart","Investigate piping, liner / insulation thickness and membrane depth beforehand to set the drill depth","Material consumption varies with screed / insulation / membrane thickness","Confirm the drainage fall so you can fill from the low side upward"],
+        zh:["以漏水點為中心劃出半徑約 3 m 的圓；矩陣向各方向至少延伸 3 m","孔位採棋盤／矩陣式配置，孔距 30–60 cm","事前調查管線、襯層／隔熱層厚度與防水膜深度，以決定鑽孔深度","材料用量依保護層／隔熱層／防水膜厚度而異","確認排水坡度，以便由低側向上灌注"],
+        ja:["漏水点を中心に半径約3mの円を描く；マトリックスは各方向に最低3m延長","孔は碁盤目／マトリックス状、間隔30〜60cm","事前に配管・ライナー／断熱材厚さ・防水膜深さを調査し穿孔深さを決定","材料使用量は保護層／断熱材／防水膜の厚さで変わる","低い側から上へ注入できるよう排水勾配を確認"],
+        vi:["Vẽ vòng tròn bán kính ≈ 3 m quanh điểm rò; mở rộng ma trận tối thiểu 3 m mọi hướng","Bố trí lỗ dạng bàn cờ / ma trận, cách nhau 30–60 cm","Khảo sát trước đường ống, độ dày lớp lót / cách nhiệt và độ sâu màng để định độ sâu khoan","Lượng vật liệu thay đổi theo độ dày vữa / cách nhiệt / màng","Xác nhận độ dốc thoát nước để bơm từ phía thấp lên cao"],
+        ms:["Lukis bulatan jejari ≈ 3 m sekeliling bocor; panjangkan matriks sekurang-kurangnya 3 m setiap arah","Susun lubang corak papan dam / matriks, 30–60 cm jarak","Siasat paip, ketebalan lapisan pelapik / penebat dan kedalaman membran dahulu untuk tetapkan kedalaman gerudi","Penggunaan bahan berubah ikut ketebalan simen / penebat / membran","Sahkan kecondongan saliran supaya boleh mengisi dari sisi rendah ke atas"]
+      },
+      warning:{en:"Confirm the location of embedded services (pipes, conduits) before marking, and keep injection holes clear of them.",zh:"放樣前務必確認埋設管線（管路、配線）位置，孔位需避開。",ja:"マーキング前に埋設物（配管・配線）の位置を確認し、注入孔がそれらを避けるようにします。",vi:"Trước khi đánh dấu, xác nhận vị trí các hệ thống ngầm (ống, ống luồn) và tránh đặt lỗ bơm vào chúng.",ms:"Sebelum menanda, sahkan lokasi perkhidmatan terbenam (paip, konduit) dan jauhkan lubang suntikan daripadanya."},
+      tip:{en:"Where access allows, the regeneration can also be run in reverse — from the soffit (bottom) upward.",zh:"在可由下方（天花板側）施作之處，再生程序亦可由下而上反向進行。",ja:"アクセスが可能な場合、再生は下面（天井側）から上へ逆方向に行うこともできます。",vi:"Nơi có thể tiếp cận, quá trình tái tạo cũng có thể thực hiện ngược lại — từ mặt dưới (trần) lên trên.",ms:"Di tempat yang boleh diakses, penjanaan semula juga boleh dijalankan secara terbalik — dari siling (bawah) ke atas."}
+    }
+  },
+  {
+    num:"02",
+    tag:{en:"STEP 2 — Drilling",zh:"STEP 2 — 鑽孔",ja:"STEP 2 — 穿孔",vi:"BƯỚC 2 — Khoan",ms:"LANGKAH 2 — Menggerudi"},
+    title:{en:"Drilling to the membrane",zh:"鑽孔至防水膜",ja:"防水膜までの穿孔",vi:"Khoan tới màng",ms:"Menggerudi hingga ke membran"},
+    short:{en:"Bore through the protective screed down to the membrane plane with a bit matched to the packer.",zh:"以配合封塞外徑的鑽頭穿過保護砂漿，鑽至防水膜層位。",ja:"パッカー外径に合うビットで保護モルタルを貫通し防水膜層位まで穿孔。",vi:"Khoan xuyên lớp vữa bảo vệ tới cao độ màng bằng mũi vừa với packer.",ms:"Gerudi menembusi simen pelindung hingga ke aras membran dengan mata yang padan dengan packer."},
+    diagram:drawDiagram_drilling,
+    details:{
+      overview:{en:"Using a rotary / hammer drill with a bit matched to the packer O.D., bore each hole through the protective screed and any insulation until it reaches the membrane plane and the poor concrete where the leak travels.",zh:"以旋轉／震動電鑽搭配配合封塞外徑的鑽頭，將各孔穿過保護砂漿及隔熱層，直至到達防水膜層位與漏水經過的劣化混凝土。",ja:"回転／振動ドリルにパッカー外径に合うビットを取り付け、保護モルタルと断熱材を貫通し、防水膜層位と漏水が通る劣化コンクリートに到達するまで各孔を穿孔します。",vi:"Dùng máy khoan xoay / búa với mũi vừa đường kính packer, khoan từng lỗ xuyên qua lớp vữa bảo vệ và lớp cách nhiệt (nếu có) cho tới cao độ màng và lớp bê tông yếu nơi nước đi qua.",ms:"Menggunakan gerudi putar / tukul dengan mata yang padan dengan O.D. packer, gerudi setiap lubang menembusi simen pelindung dan sebarang penebat sehingga mencapai aras membran dan konkrit lemah di mana bocor merebak."},
+      points:{
+        en:["Match the bit to the packer O.D.; depth set from the survey (screed + any insulation, down to the membrane)","For reinforced-concrete and composite floor decks, drill through to the underside of the protective layer","Watch the cuttings to judge when the bit reaches the membrane / slab interface","For insulated build-ups, drill through the insulation board as well"],
+        zh:["鑽頭配合封塞外徑；深度依勘查結果設定（保護砂漿＋隔熱層，至防水膜）","鋼筋混凝土及合成樓板需鑽至保護層底面","觀察碎屑以判斷鑽頭是否到達防水膜／樓板介面","隔熱構造時，亦需鑽穿隔熱板"],
+        ja:["ビットはパッカー外径に合わせる；深さは調査に基づき設定（保護モルタル＋断熱材、防水膜まで）","RC床版や合成床版では保護層の下面まで貫通させる","切粉を観察し、ビットが防水膜／スラブ境界に達したか判断","断熱構造では断熱ボードも貫通させる"],
+        vi:["Chọn mũi vừa đường kính packer; độ sâu theo khảo sát (vữa + cách nhiệt nếu có, tới màng)","Với sàn bê tông cốt thép và sàn liên hợp, khoan thấu tới mặt dưới lớp bảo vệ","Quan sát phoi khoan để biết khi mũi tới mặt tiếp giáp màng / bản sàn","Với cấu tạo có cách nhiệt, khoan xuyên cả tấm cách nhiệt"],
+        ms:["Padankan mata dengan O.D. packer; kedalaman ikut tinjauan (simen + penebat jika ada, hingga ke membran)","Untuk dek lantai konkrit bertetulang dan komposit, gerudi tembus hingga bawah lapisan pelindung","Perhati serpihan untuk menilai bila mata mencapai antara muka membran / papak","Untuk binaan bertebat, gerudi tembus papan penebat juga"]
+      },
+      warning:{en:"Use a bit long enough for the structure. Too short and it will not reach the membrane plane, leaving the resin to spread in the wrong layer.",zh:"鑽頭長度需足以配合結構厚度；過短將無法到達防水膜層位，導致樹脂在錯誤層位擴散。",ja:"構造に十分な長さのビットを使用。短すぎると防水膜層位に届かず、樹脂が誤った層に広がります。",vi:"Dùng mũi đủ dài cho kết cấu. Quá ngắn sẽ không tới cao độ màng, khiến nhựa lan vào sai lớp.",ms:"Guna mata cukup panjang untuk struktur. Terlalu pendek tidak mencapai aras membran, menyebabkan resin merebak ke lapisan yang salah."},
+      tip:{en:"Drill sound and cutting colour both change as the bit passes from screed to membrane to slab.",zh:"鑽頭由保護砂漿進入防水膜再到樓板時，鑽孔聲音與碎屑顏色都會改變。",ja:"ビットが保護モルタル→防水膜→スラブと進むにつれ、ドリル音と切粉の色が変わります。",vi:"Âm khoan và màu phoi đều thay đổi khi mũi đi từ vữa sang màng rồi tới bản sàn.",ms:"Bunyi gerudi dan warna serpihan berubah apabila mata bergerak dari simen ke membran ke papak."}
+    }
+  },
+  {
+    num:"03",
+    tag:{en:"STEP 3 — Cleaning",zh:"STEP 3 — 清孔",ja:"STEP 3 — 清掃",vi:"BƯỚC 3 — Vệ sinh",ms:"LANGKAH 3 — Pembersihan"},
+    title:{en:"Clearing & cleaning the holes",zh:"清除碎屑與清孔",ja:"孔内清掃",vi:"Dọn & vệ sinh lỗ",ms:"Membersihkan lubang"},
+    short:{en:"Vacuum out all drilling dust so the resin bonds cleanly to the crack walls.",zh:"以吸塵方式清除所有鑽孔碎屑，使樹脂與裂縫壁面潔淨接合。",ja:"切粉を吸引除去し、樹脂がひび割れ面に密着するようにします。",vi:"Hút sạch bụi khoan để nhựa bám sạch vào thành vết nứt.",ms:"Sedut keluar semua habuk gerudi supaya resin melekat bersih pada dinding retak."},
+    diagram:drawDiagram_cleaning,
+    details:{
+      overview:{en:"After drilling, remove all drill cuttings from inside each hole and the surrounding surface so the injected resin makes clean contact with the crack and void walls.",zh:"鑽孔後，清除孔內及周圍表面所有鑽孔碎屑，使灌注樹脂能與裂縫及空隙壁面潔淨接觸。",ja:"穿孔後、各孔内と周囲表面の切粉をすべて除去し、注入樹脂がひび割れや空隙の壁面に確実に密着するようにします。",vi:"Sau khi khoan, loại bỏ toàn bộ phoi khoan trong từng lỗ và bề mặt xung quanh để nhựa bơm tiếp xúc sạch với thành vết nứt và lỗ rỗng.",ms:"Selepas menggerudi, keluarkan semua serpihan gerudi dari dalam setiap lubang dan permukaan sekeliling supaya resin suntikan menyentuh bersih dinding retak dan rongga."},
+      points:{
+        en:["Use suction (vacuum) — compressed-air blowing alone does not clean the hole fully","Clear cuttings from inside the hole and the area around it","UT-230 is hydrophobic and seals dry to moist substrates, so holes need not be bone-dry","Standing water can be drawn off to speed and improve resin travel"],
+        zh:["採用吸引（吸塵）方式 — 僅以高壓空氣吹送無法徹底清孔","清除孔內及周圍區域的碎屑","UT-230 為疏水性，可封堵乾燥至潮濕基材，孔內不需完全乾燥","可抽除積水以加快並改善樹脂滲流"],
+        ja:["吸引（バキューム）方式を使用 — エアブローのみでは孔を完全に清掃できない","孔内と周囲の切粉を除去","UT-230は疎水性で乾湿いずれの下地も封止するため、孔を完全乾燥させる必要はない","滞留水は吸い出すと樹脂の流動が速く良好になる"],
+        vi:["Dùng phương pháp hút (chân không) — chỉ thổi khí nén không làm sạch lỗ hoàn toàn","Dọn phoi trong lỗ và khu vực xung quanh","UT-230 kỵ nước và bịt được nền khô đến ẩm, nên lỗ không cần khô tuyệt đối","Có thể hút nước đọng để nhựa chảy nhanh và tốt hơn"],
+        ms:["Guna kaedah sedutan (vakum) — tiupan udara termampat sahaja tidak membersihkan lubang sepenuhnya","Keluarkan serpihan dari dalam lubang dan kawasan sekelilingnya","UT-230 kalis air dan mengedap substrat kering hingga lembap, jadi lubang tidak perlu kering kontang","Air bertakung boleh disedut keluar untuk mempercepat dan menambah baik aliran resin"]
+      },
+      warning:{en:"Debris left in the hole reduces adhesion and can block the packer; clean every hole before fitting packers.",zh:"孔內殘留碎屑會降低接著力並可能堵塞封塞；裝設封塞前須清潔每一孔。",ja:"孔内に残った切屑は接着力を低下させ、パッカーを詰まらせる恐れがあります。パッカー取付前に全孔を清掃してください。",vi:"Mảnh vụn còn lại trong lỗ làm giảm độ bám và có thể nghẽn packer; vệ sinh mọi lỗ trước khi lắp packer.",ms:"Serpihan yang tertinggal dalam lubang mengurangkan lekatan dan boleh menyumbat packer; bersihkan setiap lubang sebelum memasang packer."},
+      tip:{en:"Work hole-by-hole so no drilled hole is left open and uncleaned.",zh:"逐孔施作，勿留下已鑽未清的孔。",ja:"1孔ずつ作業し、穿孔したまま未清掃の孔を残さないようにします。",vi:"Làm từng lỗ một để không lỗ nào bị bỏ ngỏ và chưa vệ sinh.",ms:"Kerjakan lubang demi lubang supaya tiada lubang yang digerudi dibiarkan terbuka dan belum dibersihkan."}
+    }
+  },
+  {
+    num:"04",
+    tag:{en:"STEP 4 — Packers",zh:"STEP 4 — 封塞",ja:"STEP 4 — パッカー",vi:"BƯỚC 4 — Packer",ms:"LANGKAH 4 — Packer"},
+    title:{en:"Fitting the packers",zh:"安裝封塞",ja:"パッカーの取付",vi:"Lắp packer",ms:"Memasang packer"},
+    short:{en:"Drive a packer firmly into each hole; plan to inject from the low side upward.",zh:"將封塞確實打入每一孔；規劃由低側向上灌注。",ja:"各孔にパッカーを確実に打ち込み、低い側から上へ注入する計画とします。",vi:"Đóng chặt packer vào từng lỗ; dự kiến bơm từ phía thấp lên cao.",ms:"Pacak packer dengan kukuh ke dalam setiap lubang; rancang menyuntik dari sisi rendah ke atas."},
+    diagram:drawDiagram_nozzle,
+    details:{
+      overview:{en:"Insert and tighten a packer in each cleaned hole so it grips the wall and will not blow out under pressure. Begin from the lowest (water-side) hole and work toward the higher side.",zh:"於每一已清孔內裝入並鎖緊封塞，使其緊抓孔壁、加壓時不致脫出。由最低（水側）孔開始，往高側依序施作。",ja:"清掃済みの各孔にパッカーを差し込んで締め付け、孔壁をしっかり掴み加圧時に抜けないようにします。最も低い（水側の）孔から始め、高い側へ進めます。",vi:"Cắm và siết packer vào mỗi lỗ đã vệ sinh để bám chặt thành lỗ và không bật ra khi có áp lực. Bắt đầu từ lỗ thấp nhất (phía nước) và làm dần lên phía cao.",ms:"Masukkan dan ketatkan packer dalam setiap lubang yang dibersihkan supaya mencengkam dinding dan tidak terpelanting di bawah tekanan. Mula dari lubang terendah (sisi air) dan kerja ke arah sisi tinggi."},
+      points:{
+        en:["Drive / tighten each packer so it cannot be ejected by injection pressure","Match packer length to the structure — the tip must reach the membrane plane","For insulated build-ups, use extended packers that pass the insulation","Start at the low side and move upward, pushing resin ahead of you"],
+        zh:["將每一封塞打緊／鎖緊，使其不致因灌注壓力彈出","封塞長度需配合結構 — 前端必須到達防水膜層位","隔熱構造須使用可穿過隔熱層的加長封塞","由低側開始向上移動，推動樹脂向前擴散"],
+        ja:["各パッカーを注入圧で抜けないよう打ち込む／締め付ける","パッカー長さを構造に合わせる — 先端が防水膜層位に届くこと","断熱構造では断熱材を貫通する延長パッカーを使用","低い側から始め、樹脂を前方へ押しながら上へ移動"],
+        vi:["Đóng / siết mỗi packer để không bị áp lực bơm đẩy bật ra","Chọn chiều dài packer phù hợp kết cấu — đầu phải tới cao độ màng","Với cấu tạo cách nhiệt, dùng packer nối dài xuyên qua lớp cách nhiệt","Bắt đầu từ phía thấp và đi lên, đẩy nhựa về phía trước"],
+        ms:["Pacak / ketatkan setiap packer supaya tidak terpelanting oleh tekanan suntikan","Padankan panjang packer dengan struktur — hujung mesti mencapai aras membran","Untuk binaan bertebat, guna packer lanjutan yang menembusi penebat","Mula dari sisi rendah dan bergerak ke atas, menolak resin ke hadapan"]
+      },
+      warning:{en:"For insulated systems the packer MUST reach the membrane; if too short, resin spreads only between the insulation and screed and the repair is incomplete.",zh:"隔熱系統的封塞前端「必須」到達防水膜；過短時樹脂僅在隔熱層與砂漿間擴散，修復不完整。",ja:"断熱構造ではパッカー先端が必ず防水膜に届くこと。短いと樹脂が断熱材と保護モルタルの間だけに広がり、補修が不完全になります。",vi:"Với hệ cách nhiệt, packer BẮT BUỘC tới màng; nếu quá ngắn, nhựa chỉ lan giữa lớp cách nhiệt và vữa, sửa chữa không trọn vẹn.",ms:"Untuk sistem bertebat, packer MESTI mencapai membran; jika terlalu pendek, resin hanya merebak antara penebat dan simen dan pembaikan tidak lengkap."},
+      tip:{en:"If resin later weeps around a packer, tighten or re-seat it before continuing.",zh:"若後續封塞周圍滲出樹脂，繼續前先鎖緊或重新就位。",ja:"後でパッカー周囲から樹脂が滲む場合は、続行前に締め直すか再セットします。",vi:"Nếu sau đó nhựa rỉ quanh packer, hãy siết lại hoặc đặt lại trước khi tiếp tục.",ms:"Jika resin kemudian meleleh sekeliling packer, ketatkan atau pasang semula sebelum meneruskan."}
+    }
+  },
+  {
+    num:"05",
+    tag:{en:"STEP 5 — Mixing",zh:"STEP 5 — 混合",ja:"STEP 5 — 混合",vi:"BƯỚC 5 — Trộn",ms:"LANGKAH 5 — Mencampur"},
+    title:{en:"Mixing UT-230 (1:1)",zh:"混合 UT-230（1:1）",ja:"UT-230の混合（1:1）",vi:"Trộn UT-230 (1:1)",ms:"Mencampur UT-230 (1:1)"},
+    short:{en:"Combine Part A and Part B 1:1 by volume; mechanical-mix at ~500 rpm, or let a 2C pump auto-mix.",zh:"A、B 兩組分以 1:1 體積混合；以約 500 rpm 機械攪拌，或由雙組分泵自動混合。",ja:"A液とB液を容積比1:1で混合；約500rpmで機械撹拌、または2液ポンプで自動混合。",vi:"Trộn Phần A và Phần B theo thể tích 1:1; khuấy cơ học ~500 rpm, hoặc để bơm 2 thành phần tự trộn.",ms:"Campur Bahagian A dan Bahagian B 1:1 ikut isipadu; campur mekanikal ~500 rpm, atau biar pam 2 komponen mencampur automatik."},
+    diagram:drawDiagram_mixing,
+    details:{
+      overview:{en:"Combine UT-230 Part A and Part B at a 1:1 volumetric ratio. With a 1C pump, mix the two parts to a homogeneous consistency with a mechanical mixer at moderate speed (≈ 500 rpm), then transfer to the hopper. With a 2C pump, fill each part into its own hopper and let the pump mix at the head.",zh:"將 UT-230 A、B 組分以 1:1 體積比例混合。單組分泵時，以機械攪拌器中速（約 500 rpm）將兩組分攪拌至均勻稠度後倒入料斗；雙組分泵時，將兩組分分別填入各自料斗，由泵在混合頭自動混合。",ja:"UT-230のA液とB液を容積比1:1で混合します。1液ポンプの場合は機械撹拌機で中速（約500rpm）で均一になるまで混合し、ホッパーに移します。2液ポンプの場合は各液を専用ホッパーに入れ、ポンプのミキシングヘッドで混合させます。",vi:"Trộn Phần A và Phần B của UT-230 theo tỉ lệ thể tích 1:1. Với bơm 1 thành phần, trộn hai phần đến độ đồng nhất bằng máy khuấy cơ học ở tốc độ vừa (≈ 500 rpm) rồi chuyển vào phễu. Với bơm 2 thành phần, đổ từng phần vào phễu riêng và để bơm trộn tại đầu trộn.",ms:"Campur Bahagian A dan Bahagian B UT-230 pada nisbah isipadu 1:1. Dengan pam 1 komponen, campur kedua-dua bahagian sehingga sekata menggunakan pengadun mekanikal pada kelajuan sederhana (≈ 500 rpm), kemudian pindahkan ke corong. Dengan pam 2 komponen, isikan setiap bahagian ke corong sendiri dan biar pam mencampur di kepala adunan."},
+      points:{
+        en:["Mixing ratio 1 : 1 by volume — supplied in pre-weighed sets","Mechanical-mix (≈ 500 rpm) to a uniform consistency for 1C pumps","2C pumps meter and mix Part A + B automatically at the mixing head","Use only clean, pure UT-230; keep the hopper filter clean","Pot life ≥ 60 min at 25 °C — higher temperatures shorten it, lower temperatures extend it"],
+        zh:["混合比例 1 : 1（體積）— 預秤套裝供應","單組分泵須機械攪拌（約 500 rpm）至均勻稠度","雙組分泵自動於混合頭計量並混合 A＋B 組分","僅使用潔淨、純正的 UT-230；保持料斗濾網清潔","25 °C 操作時間 ≥ 60 分鐘 — 溫度越高越短、越低越長"],
+        ja:["混合比 1 : 1（容積）— 計量済みセットで供給","1液ポンプは機械撹拌（約500rpm）で均一に","2液ポンプはミキシングヘッドでA＋Bを自動計量・混合","清浄・純正のUT-230のみ使用；ホッパーのフィルターを清潔に保つ","可使時間 25°Cで ≥ 60分 — 高温で短く、低温で長くなる"],
+        vi:["Tỉ lệ trộn 1 : 1 theo thể tích — cung cấp theo bộ đã cân sẵn","Bơm 1 thành phần cần trộn cơ học (≈ 500 rpm) đến độ đồng nhất","Bơm 2 thành phần tự định lượng và trộn A + B tại đầu trộn","Chỉ dùng UT-230 sạch, nguyên chất; giữ lưới lọc phễu sạch","Thời gian sử dụng ≥ 60 phút ở 25 °C — nhiệt cao rút ngắn, nhiệt thấp kéo dài"],
+        ms:["Nisbah campuran 1 : 1 ikut isipadu — dibekal dalam set pratimbang","Pam 1 komponen perlu campuran mekanikal (≈ 500 rpm) hingga sekata","Pam 2 komponen menyukat dan mencampur A + B automatik di kepala adunan","Guna hanya UT-230 yang bersih dan tulen; jaga penapis corong sentiasa bersih","Hayat guna ≥ 60 min pada 25 °C — suhu tinggi memendekkan, suhu rendah memanjangkan"]
+      },
+      warning:{en:"Use the whole batch within its pot life. Once it begins to cure, the resin will set in the lines and packers.",zh:"須在操作時間內用完整批材料；一旦開始固化，樹脂將在管路與封塞內凝結。",ja:"混合した分は可使時間内に使い切ること。硬化が始まるとホースやパッカー内で固まります。",vi:"Dùng hết cả mẻ trong thời gian sử dụng. Khi bắt đầu đóng rắn, nhựa sẽ đông trong đường ống và packer.",ms:"Guna seluruh kelompok dalam hayat guna. Sebaik mengeras, resin akan mengeras dalam paip dan packer."},
+      tip:{en:"Resin reaction is temperature-driven — plan smaller batches on hot days, larger on cold.",zh:"樹脂反應受溫度影響 — 高溫日分小批、低溫日可分大批。",ja:"樹脂の反応は温度に左右されます — 暑い日は小分け、寒い日は大きめのバッチで計画します。",vi:"Phản ứng nhựa phụ thuộc nhiệt độ — ngày nóng trộn mẻ nhỏ, ngày lạnh mẻ lớn hơn.",ms:"Tindak balas resin dipacu suhu — rancang kelompok kecil pada hari panas, lebih besar pada hari sejuk."}
+    }
+  },
+  {
+    num:"06",
+    tag:{en:"STEP 6 — Injection",zh:"STEP 6 — 灌注",ja:"STEP 6 — 注入",vi:"BƯỚC 6 — Bơm",ms:"LANGKAH 6 — Suntikan"},
+    title:{en:"Pressure injection",zh:"加壓灌注",ja:"加圧注入",vi:"Bơm áp lực",ms:"Suntikan bertekanan"},
+    short:{en:"Inject until resin infiltrates the membrane and spills from neighbouring packers.",zh:"持續灌注，直至樹脂滲入防水膜並自相鄰封塞溢出。",ja:"樹脂が防水膜に浸透し隣接パッカーから溢れ出るまで注入。",vi:"Bơm tới khi nhựa thẩm thấu màng và tràn ra từ packer lân cận.",ms:"Suntik sehingga resin meresap membran dan melimpah dari packer berjiran."},
+    diagram:drawDiagram_injection,
+    details:{
+      overview:{en:"Pump UT-230 through the packer under pressure. The aim is to drive the resin along the membrane plane as one continuous mass until it infiltrates the failed membrane and reaches the surrounding voids and cracks.",zh:"透過封塞加壓泵送 UT-230。目標是將樹脂沿防水膜層位以連續整體推進，直至滲入失效防水膜並到達周圍空隙與裂縫。",ja:"パッカーを通してUT-230を加圧注入します。樹脂を防水膜層位に沿って連続した一塊として押し進め、劣化した防水膜に浸透させ周囲の空隙とひび割れに到達させることが目的です。",vi:"Bơm UT-230 qua packer dưới áp lực. Mục tiêu là đẩy nhựa dọc theo cao độ màng thành một khối liên tục cho tới khi thẩm thấu màng hỏng và tới các lỗ rỗng và vết nứt xung quanh.",ms:"Pam UT-230 melalui packer di bawah tekanan. Matlamatnya adalah memacu resin di sepanjang aras membran sebagai satu jisim berterusan sehingga meresap membran yang gagal dan mencapai rongga serta retakan sekeliling."},
+      points:{
+        en:["Low-pressure work uses < 10 Bar; high-pressure methods start around 20 Bar","Set pressure to the structure and its condition; the starting hole needs the most pressure","Continue injecting until resin leaks from the masonry or from neighbouring packers","Material spilling from adjacent holes confirms continuous fill across that zone","A second injection may be needed depending on moisture and resin behaviour"],
+        zh:["低壓施作使用 < 10 Bar；高壓工法約自 20 Bar 起","依結構及其狀況設定壓力；起始孔需要最高壓力","持續灌注，直至樹脂自磚石或相鄰封塞溢出","相鄰孔溢出材料即確認該區已連續充填","視濕度與樹脂特性，可能需要二次灌注"],
+        ja:["低圧施工は < 10 Bar；高圧工法は約20 Barから","構造とその状態に応じて圧力を設定；起点孔が最も高い圧力を要する","樹脂が躯体や隣接パッカーから漏出するまで注入を継続","隣接孔からの溢出はその範囲が連続充填された証","湿度や樹脂の挙動により二次注入が必要な場合がある"],
+        vi:["Áp thấp dùng < 10 Bar; phương pháp áp cao bắt đầu khoảng 20 Bar","Đặt áp lực theo kết cấu và tình trạng; lỗ khởi đầu cần áp lực cao nhất","Tiếp tục bơm cho tới khi nhựa rỉ ra từ khối xây hoặc packer lân cận","Vật liệu tràn từ lỗ kề bên xác nhận vùng đó đã được lấp liên tục","Có thể cần bơm lần hai tùy độ ẩm và đặc tính nhựa"],
+        ms:["Kerja tekanan rendah guna < 10 Bar; kaedah tekanan tinggi bermula sekitar 20 Bar","Tetapkan tekanan ikut struktur dan keadaannya; lubang permulaan perlu tekanan tertinggi","Terus menyuntik sehingga resin bocor dari batu / bata atau packer berjiran","Bahan melimpah dari lubang bersebelahan mengesahkan isian berterusan merentas zon itu","Suntikan kedua mungkin diperlukan bergantung kelembapan dan kelakuan resin"]
+      },
+      warning:{en:"Do not stop early. An interrupted, discontinuous injection leaves gaps the water will find — keep filling until adjacent packers run.",zh:"切勿提早停止。中斷、不連續的灌注會留下水會找到的空隙 — 持續灌注至相鄰封塞流出為止。",ja:"早く止めないこと。中断した不連続注入は水が見つける隙間を残します — 隣接パッカーから出るまで充填を続けます。",vi:"Đừng dừng sớm. Bơm gián đoạn để lại khe hở mà nước sẽ tìm thấy — tiếp tục lấp tới khi packer lân cận chảy ra.",ms:"Jangan berhenti awal. Suntikan terganggu dan tidak berterusan meninggalkan celah yang akan ditemui air — terus mengisi sehingga packer berjiran mengalir."},
+      tip:{en:"If standing water sits in the structure, injection will push it ahead of the resin — this is normal.",zh:"若結構內有積水，灌注時樹脂會將其向前推出 — 此為正常現象。",ja:"構造内に滞留水がある場合、注入により樹脂が水を前方へ押し出します。これは正常です。",vi:"Nếu trong kết cấu có nước đọng, việc bơm sẽ đẩy nước ra trước nhựa — điều này là bình thường.",ms:"Jika ada air bertakung dalam struktur, suntikan akan menolaknya ke hadapan resin — ini perkara biasa."}
+    }
+  },
+  {
+    num:"07",
+    tag:{en:"STEP 7 — Matrix fill",zh:"STEP 7 — 矩陣填充",ja:"STEP 7 — マトリックス充填",vi:"BƯỚC 7 — Lấp ma trận",ms:"LANGKAH 7 — Isian matriks"},
+    title:{en:"Working the matrix outward",zh:"沿矩陣向外施作",ja:"マトリックスを外側へ施工",vi:"Lấp dần ra ngoài theo ma trận",ms:"Mengisi matriks ke arah luar"},
+    short:{en:"Move packer to packer across the grid until the whole zone is continuously filled.",zh:"逐一封塞移動施作，直至整個範圍連續充填完成。",ja:"範囲全体が連続充填されるまで、パッカーからパッカーへ移動します。",vi:"Di chuyển từ packer này sang packer khác trên lưới tới khi cả vùng được lấp liên tục.",ms:"Bergerak dari packer ke packer merentas grid sehingga seluruh zon diisi berterusan."},
+    diagram:drawDiagram_plugging,
+    details:{
+      overview:{en:"As each hole takes resin, move along the checkerboard to the next packer where resin has appeared, continuing until the matrix is filled out at least 3 m in every direction from the leak.",zh:"隨各孔吃料，沿棋盤移至已出現樹脂的下一封塞，持續施作，直至矩陣自漏水點向各方向至少填滿 3 m。",ja:"各孔が樹脂を受け入れたら、樹脂が現れた次のパッカーへ碁盤目に沿って移動し、漏水点から各方向に最低3mまでマトリックスが充填されるまで続けます。",vi:"Khi mỗi lỗ ăn nhựa, di chuyển dọc bàn cờ tới packer kế tiếp nơi nhựa đã xuất hiện, tiếp tục cho tới khi ma trận được lấp tối thiểu 3 m mọi hướng từ điểm rò.",ms:"Apabila setiap lubang menerima resin, bergerak di sepanjang papan dam ke packer seterusnya yang resin telah muncul, teruskan sehingga matriks terisi sekurang-kurangnya 3 m setiap arah dari bocor."},
+      points:{
+        en:["Move to the next packer where resin has emerged — never skip across dry holes","Judge the extent of membrane failure by how far resin spills between points","Extend the filled matrix at least 3 m in all directions from the leak centre","Check diagonally adjacent packers for outflow as you progress","Top-down (soffit-up) regeneration is also possible where access allows"],
+        zh:["移至已出現樹脂的下一封塞 — 切勿跳過乾孔","依樹脂於各點間溢出的範圍判斷防水膜失效程度","已填充矩陣自漏水中心向各方向至少延伸 3 m","施作過程中檢查對角相鄰封塞是否溢出","在可由下方施作之處，亦可採由下而上的再生方式"],
+        ja:["樹脂が出た次のパッカーへ移動 — 乾いた孔を飛ばさない","点間で樹脂が溢れる範囲から防水膜の劣化範囲を判断","充填マトリックスを漏水中心から各方向に最低3m延長","施工しながら対角の隣接パッカーの溢出も確認","アクセス可能なら下面からの再生も可能"],
+        vi:["Di chuyển tới packer kế đã có nhựa trào ra — đừng bỏ qua các lỗ khô","Đánh giá mức hỏng màng theo độ tràn của nhựa giữa các điểm","Mở rộng ma trận đã lấp tối thiểu 3 m mọi hướng từ tâm rò","Trong khi làm, kiểm tra cả packer chéo kề bên xem có trào không","Có thể tái tạo từ dưới lên nơi tiếp cận được"],
+        ms:["Bergerak ke packer seterusnya yang resin telah keluar — jangan langkau lubang kering","Nilai tahap kegagalan membran berdasarkan sejauh mana resin melimpah antara titik","Panjangkan matriks terisi sekurang-kurangnya 3 m setiap arah dari pusat bocor","Semasa bekerja, semak packer pepenjuru bersebelahan untuk limpahan","Penjanaan dari bawah ke atas juga mungkin di tempat yang boleh diakses"]
+      },
+      warning:{en:"Skipping holes breaks the continuity of the resin mass; an isolated fill will not bridge to the next and water will track between them.",zh:"跳孔會中斷樹脂整體的連續性；孤立的填充無法與下一處連接，水會在其間流竄。",ja:"孔を飛ばすと樹脂の塊の連続性が途切れます。孤立した充填は次へつながらず、その間を水が通ります。",vi:"Bỏ qua lỗ làm đứt tính liên tục của khối nhựa; phần lấp cô lập không nối sang phần kế và nước sẽ luồn giữa chúng.",ms:"Melangkau lubang memutuskan kesinambungan jisim resin; isian terpencil tidak menyambung ke yang seterusnya dan air akan menyusup di antaranya."},
+      tip:{en:"Keep a simple map of which packers have run — it makes a large matrix easy to complete without gaps.",zh:"簡單記錄已流出的封塞 — 可使大型矩陣易於無縫完成。",ja:"どのパッカーから出たか簡単に記録すると、大きなマトリックスも隙間なく仕上げやすくなります。",vi:"Ghi lại đơn giản những packer đã chảy — giúp hoàn thành ma trận lớn dễ dàng mà không sót.",ms:"Simpan peta ringkas packer mana telah mengalir — memudahkan menyiapkan matriks besar tanpa celah."}
+    }
+  },
+  {
+    num:"08",
+    tag:{en:"STEP 8 — Finishing",zh:"STEP 8 — 完工",ja:"STEP 8 — 仕上げ",vi:"BƯỚC 8 — Hoàn thiện",ms:"LANGKAH 8 — Penyiapan"},
+    title:{en:"Cure, remove packers & seal",zh:"固化、拆除封塞與封孔",ja:"硬化・パッカー撤去・封孔",vi:"Đóng rắn, tháo packer & bịt lỗ",ms:"Pengerasan, tanggal packer & tutup"},
+    short:{en:"After cure, remove the packers and seal every hole with non-shrink mortar.",zh:"固化後拆除封塞，並以無收縮砂漿封閉每一孔。",ja:"硬化後にパッカーを撤去し、無収縮モルタルで各孔を封止します。",vi:"Sau khi đóng rắn, tháo packer và bịt mọi lỗ bằng vữa không co ngót.",ms:"Selepas mengeras, tanggalkan packer dan tutup setiap lubang dengan mortar tanpa pengecutan."},
+    diagram:drawDiagram_finishing,
+    details:{
+      overview:{en:"Allow the resin to cure fully to a dense, flexible seal. Then remove the packers and close each drill hole with a suitable non-shrink mortar, finishing flush with the surrounding surface. Clean the pump with certified cleaner.",zh:"待樹脂完全固化形成緻密且具彈性的密封後，拆除封塞，以適當的無收縮砂漿封閉每一鑽孔並與周圍表面齊平收尾。以認證清潔劑清潔灌注泵。",ja:"樹脂を緻密で柔軟なシールへ完全硬化させます。その後パッカーを撤去し、各削孔を適切な無収縮モルタルで周囲面と面一に仕上げます。ポンプは認定クリーナーで洗浄します。",vi:"Để nhựa đóng rắn hoàn toàn thành lớp bịt đặc chắc, đàn hồi. Sau đó tháo packer và bịt từng lỗ khoan bằng vữa không co ngót thích hợp, hoàn thiện bằng mặt với bề mặt xung quanh. Vệ sinh bơm bằng dung dịch tẩy được chứng nhận.",ms:"Biar resin mengeras sepenuhnya menjadi penutup padat dan anjal. Kemudian tanggalkan packer dan tutup setiap lubang gerudi dengan mortar tanpa pengecutan yang sesuai, disiapkan rata dengan permukaan sekeliling. Bersihkan pam dengan pencuci yang disahkan."},
+      points:{
+        en:["Let the material cure fully before removing packers","Seal drill holes with a suitable non-shrinking mortar, finished flush","Remove temporary patching material once filling is complete and cured","Clean the pump with certified cleaner; remove cured remnants mechanically","Refer to the pump and cleaner data sheets for detailed procedures"],
+        zh:["拆除封塞前讓材料完全固化","以適當的無收縮砂漿封閉鑽孔並齊平收尾","充填完成並固化後，移除臨時補縫材料","以認證清潔劑清潔灌注泵；固化殘留以機械方式刨除","詳細程序請參閱灌注泵與清潔劑技術資料表"],
+        ja:["パッカー撤去前に材料を完全硬化させる","適切な無収縮モルタルで削孔を封止し、面一に仕上げる","充填完了・硬化後に仮の補修材を除去","認定クリーナーでポンプを洗浄；硬化残渣は機械的に除去","詳細手順はポンプ・クリーナーの技術資料を参照"],
+        vi:["Để vật liệu đóng rắn hoàn toàn trước khi tháo packer","Bịt lỗ khoan bằng vữa không co ngót thích hợp, hoàn thiện bằng mặt","Tháo bỏ vật liệu vá tạm sau khi lấp xong và đã đóng rắn","Vệ sinh bơm bằng dung dịch tẩy được chứng nhận; loại bỏ cặn đã đóng rắn bằng cơ học","Tham khảo bảng dữ liệu của bơm và dung dịch tẩy để biết quy trình chi tiết"],
+        ms:["Biar bahan mengeras sepenuhnya sebelum menanggalkan packer","Tutup lubang gerudi dengan mortar tanpa pengecutan yang sesuai, disiapkan rata","Tanggalkan bahan tampalan sementara sebaik isian selesai dan mengeras","Bersihkan pam dengan pencuci disahkan; buang baki terkeras secara mekanikal","Rujuk lembaran data pam dan pencuci untuk prosedur terperinci"]
+      },
+      warning:{en:"Persons regularly exposed to UT-230 or other PU resins should have preventive medical checks; consult the safety data sheet and ventilate enclosed areas.",zh:"經常接觸 UT-230 或其他聚氨酯樹脂者應進行預防性醫學檢查；請參閱安全資料表並於密閉空間保持通風。",ja:"UT-230や他のPU樹脂に常時接する作業者は予防的健康診断を受けてください。安全データシートを参照し、密閉空間は換気してください。",vi:"Người thường xuyên tiếp xúc UT-230 hoặc nhựa PU khác nên khám sức khỏe phòng ngừa; tham khảo bảng dữ liệu an toàn và thông gió khu vực kín.",ms:"Orang yang kerap terdedah kepada UT-230 atau resin PU lain perlu pemeriksaan perubatan pencegahan; rujuk lembaran data keselamatan dan beri pengudaraan kawasan tertutup."},
+      tip:{en:"A correctly filled matrix forms one continuous, flexible membrane — the original waterproofing is effectively regenerated, not just patched.",zh:"正確填充的矩陣會形成一道連續且具彈性的防水膜 — 原防水層實質上獲得再生，而非僅僅修補。",ja:"正しく充填されたマトリックスは連続した柔軟な防水膜を形成します — 元の防水層は単なる補修ではなく実質的に再生されます。",vi:"Một ma trận được lấp đúng cách tạo thành một màng liền mạch, đàn hồi — lớp chống thấm ban đầu thực sự được tái tạo, không chỉ vá.",ms:"Matriks yang diisi dengan betul membentuk satu membran berterusan dan anjal — kalis air asal benar-benar dijana semula, bukan sekadar ditampal."}
+    }
+  }
+];
+
+// ===== CURRENT LANG =====
+let curLang = 'en';
+
+function t(key) { return T[curLang][key] || T.en[key] || key; }
+function dl(o){ return o[curLang] || o.en; }
+
+// ===== APPLY LANGUAGE =====
+function applyLanguage(lang) {
+  curLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
+
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+
+  // Update SVG labels
+  const svgLabels = ['pm','sc','wl','sl','cl','nozzle'];
+  svgLabels.forEach(id => {
+    const el = document.getElementById('svg-' + id);
+    if (el) el.textContent = t('how.svg.' + id);
+  });
+  const naruLbl = document.getElementById('naru-label');
+  if (naruLbl) naruLbl.textContent = t('how.naruLabel');
+
+  // Update nav lang buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+
+  // Update Tweaks select
+  const sel = document.getElementById('tw-lang');
+  if (sel) sel.value = lang;
+
+  // Persist the chosen language and carry it to the standalone simulator page,
+  // so "Play DMRI Rooftop Operation" opens in the same language automatically.
+  try { localStorage.setItem('ts_lang', lang); } catch (e) {}
+  document.querySelectorAll('a[href="DMRI Roof Simulator.html"], a.nav-sim, a.practice-btn').forEach(a => {
+    a.setAttribute('href', 'DMRI Roof Simulator.html?lang=' + encodeURIComponent(lang));
+  });
+
+  // Rebuild dynamic sections
+  buildAdvantages();
+  buildBenefits();
+  buildTimeline();
+  buildSpecs();
+  buildComparison();
+  buildLCC();
+  buildBill();
+}
+
+function setLang(lang) { applyLanguage(lang); }
+
+// ===== BUILD ADVANTAGES =====
+const advIcons = [
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="#ECB000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+];
+function buildAdvantages() {
+  const grid = document.getElementById('advGrid');
+  if (!grid) return;
+  const cards = t('adv.cards');
+  grid.innerHTML = cards.map((c, i) => `
+    <div class="adv-card${c.feat ? ' featured' : ''}">
+      <div class="adv-icon">${advIcons[i]}</div>
+      <span class="adv-highlight">${c.val}</span>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+    </div>`).join('');
+}
+
+// ===== BUILD TIMELINE =====
+function buildTimeline() {
+  const track = document.getElementById('timelineTrack');
+  if (!track) return;
+  track.innerHTML = '';
+  steps.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'timeline-step';
+    const lTag = typeof s.tag === 'object' ? (s.tag[curLang]||s.tag.en) : s.tag;
+    const lTitle = typeof s.title === 'object' ? (s.title[curLang]||s.title.en) : s.title;
+    const lShort = typeof s.short === 'object' ? (s.short[curLang]||s.short.en) : s.short;
+    div.innerHTML = `
+      <div class="step-node">${s.num}</div>
+      <div class="step-card">
+        <div class="step-thumb" data-step-thumb="${i}"></div>
+        <span class="step-tag">${lTag}</span>
+        <h3>${lTitle}</h3>
+        <p>${lShort}</p>
+        <div class="step-more">${t('modal.more')}</div>
+      </div>`;
+    div.addEventListener('click', () => openModal(i));
+    track.appendChild(div);
+  });
+  renderTimelineThumbs(window.currentRoofModel || 'A');
+}
+
+// Per-step section thumbnail (Model A vs B). Each step highlights a different action zone.
+function renderTimelineThumbs(model){
+  const isB = model === 'B';
+  // Layer Y-coords for the mini diagram (viewBox 0 0 200 100)
+  const L = isB ? {pm:[0,12], sc:[12,30], ins:[30,46], wl:[46,56], gap:[56,62], slab:[62,90], ceil:[90,100]}
+                : {pm:[0,14], sc:[14,42], wl:[42,52], gap:[52,58], slab:[58,90], ceil:[90,100]};
+  const baseLayers = isB ? `
+    <rect x="0" y="${L.pm[0]}"   width="200" height="${L.pm[1]-L.pm[0]}"   fill="#4a380f"/>
+    <rect x="0" y="${L.sc[0]}"   width="200" height="${L.sc[1]-L.sc[0]}"   fill="#3a2c0c"/>
+    <rect x="0" y="${L.ins[0]}"  width="200" height="${L.ins[1]-L.ins[0]}" fill="#5a4518" stroke="#caa83f" stroke-width="0.6"/>
+    <rect x="0" y="${L.wl[0]}"   width="200" height="${L.wl[1]-L.wl[0]}"   fill="#574212" stroke="#ECB000" stroke-width="0.7" stroke-dasharray="3 1"/>
+    <rect x="0" y="${L.gap[0]}"  width="200" height="${L.gap[1]-L.gap[0]}" fill="#1a1305"/>
+    <rect x="0" y="${L.slab[0]}" width="200" height="${L.slab[1]-L.slab[0]}" fill="#2e2308"/><line x1="4" y1="${L.slab[0]+7}" x2="196" y2="${L.slab[0]+7}" stroke="#7d7257" stroke-width="0.6"/><line x1="10" y1="${L.slab[0]+7}" x2="196" y2="${L.slab[0]+7}" stroke="#7d7257" stroke-width="2" stroke-dasharray="0.1 17.9" stroke-linecap="round"/><line x1="4" y1="${L.slab[1]-6}" x2="196" y2="${L.slab[1]-6}" stroke="#7d7257" stroke-width="0.6"/><line x1="10" y1="${L.slab[1]-6}" x2="196" y2="${L.slab[1]-6}" stroke="#7d7257" stroke-width="2" stroke-dasharray="0.1 17.9" stroke-linecap="round"/>
+    <rect x="0" y="${L.ceil[0]}" width="200" height="${L.ceil[1]-L.ceil[0]}" fill="#1c1404"/>
+  ` : `
+    <rect x="0" y="${L.pm[0]}"   width="200" height="${L.pm[1]-L.pm[0]}"   fill="#4a380f"/>
+    <rect x="0" y="${L.sc[0]}"   width="200" height="${L.sc[1]-L.sc[0]}"   fill="#3a2c0c"/>
+    <rect x="0" y="${L.wl[0]}"   width="200" height="${L.wl[1]-L.wl[0]}"   fill="#574212" stroke="#ECB000" stroke-width="0.7" stroke-dasharray="3 1"/>
+    <rect x="0" y="${L.gap[0]}"  width="200" height="${L.gap[1]-L.gap[0]}" fill="#1a1305"/>
+    <rect x="0" y="${L.slab[0]}" width="200" height="${L.slab[1]-L.slab[0]}" fill="#2e2308"/><line x1="4" y1="${L.slab[0]+7}" x2="196" y2="${L.slab[0]+7}" stroke="#7d7257" stroke-width="0.6"/><line x1="10" y1="${L.slab[0]+7}" x2="196" y2="${L.slab[0]+7}" stroke="#7d7257" stroke-width="2" stroke-dasharray="0.1 17.9" stroke-linecap="round"/><line x1="4" y1="${L.slab[1]-6}" x2="196" y2="${L.slab[1]-6}" stroke="#7d7257" stroke-width="0.6"/><line x1="10" y1="${L.slab[1]-6}" x2="196" y2="${L.slab[1]-6}" stroke="#7d7257" stroke-width="2" stroke-dasharray="0.1 17.9" stroke-linecap="round"/>
+    <rect x="0" y="${L.ceil[0]}" width="200" height="${L.ceil[1]-L.ceil[0]}" fill="#1c1404"/>
+  `;
+  const tag = (txt) => `<text x="4" y="9" fill="${isB?'#FEDA48':'#8a7c55'}" font-size="6.5" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700">${isB?'B · INSULATED':'A · NO INSULATION'}</text><text x="${isB?60:62}" y="9" fill="#FEDA48" font-size="6.5" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" font-weight="700">${txt}</text>`;
+
+  // Build per-step overlay (action highlights)
+  // Realistic mini packer matching the cross-section #packerArt: zerk + faceted hex steel + knurled rubber + nut
+  const packer = (cx, y0, yb) => {
+    const H = yb - y0, w = 2.2, rw = 2.8, Y = a => (y0 + H*a).toFixed(1);
+    return `<g>
+      <ellipse cx="${cx}" cy="${Y(0.05)}" rx="${(w*0.6).toFixed(1)}" ry="${(H*0.035).toFixed(1)}" fill="#e3e7ea" stroke="#3a3e42" stroke-width="0.3"/>
+      <rect x="${(cx-w*0.5).toFixed(1)}" y="${Y(0.08)}" width="${w.toFixed(1)}" height="${(H*0.05).toFixed(1)}" fill="#bcc1c4"/>
+      <rect x="${(cx-w).toFixed(1)}" y="${Y(0.12)}" width="${(2*w).toFixed(1)}" height="${(H*0.42).toFixed(1)}" fill="#6f7478"/>
+      <rect x="${(cx-w).toFixed(1)}" y="${Y(0.12)}" width="${(w*0.7).toFixed(1)}" height="${(H*0.42).toFixed(1)}" fill="#9aa0a4"/>
+      <rect x="${(cx-w*0.3).toFixed(1)}" y="${Y(0.12)}" width="${(w*0.55).toFixed(1)}" height="${(H*0.42).toFixed(1)}" fill="#eef1f3"/>
+      <rect x="${(cx-w*1.3).toFixed(1)}" y="${Y(0.30)}" width="${(2.6*w).toFixed(1)}" height="${(H*0.05).toFixed(1)}" fill="#cdd2d5" stroke="#3d4145" stroke-width="0.2"/>
+      <rect x="${(cx-rw).toFixed(1)}" y="${Y(0.56)}" width="${(2*rw).toFixed(1)}" height="${(H*0.34).toFixed(1)}" fill="#1a1a1c" stroke="#070708" stroke-width="0.3"/>
+      <g stroke="#4a4a4f" stroke-width="0.3">
+        <line x1="${(cx-rw).toFixed(1)}" y1="${Y(0.64)}" x2="${(cx+rw).toFixed(1)}" y2="${Y(0.64)}"/>
+        <line x1="${(cx-rw).toFixed(1)}" y1="${Y(0.80)}" x2="${(cx+rw).toFixed(1)}" y2="${Y(0.80)}"/>
+        <line x1="${cx}" y1="${Y(0.56)}" x2="${cx}" y2="${Y(0.90)}"/>
+        <line x1="${(cx-rw*0.5).toFixed(1)}" y1="${Y(0.56)}" x2="${(cx-rw*0.5).toFixed(1)}" y2="${Y(0.90)}"/>
+        <line x1="${(cx+rw*0.5).toFixed(1)}" y1="${Y(0.56)}" x2="${(cx+rw*0.5).toFixed(1)}" y2="${Y(0.90)}"/>
+      </g>
+      <rect x="${(cx-rw).toFixed(1)}" y="${Y(0.715)}" width="${(2*rw).toFixed(1)}" height="${(H*0.03).toFixed(1)}" fill="#cdd2d5"/>
+      <path d="M${(cx-rw*0.7).toFixed(1)} ${Y(0.90)} L${(cx+rw*0.7).toFixed(1)} ${Y(0.90)} L${(cx+rw*0.4).toFixed(1)} ${Y(0.99)} Q${cx} ${(yb+0.8).toFixed(1)} ${(cx-rw*0.4).toFixed(1)} ${Y(0.99)} Z" fill="#cdd2d5" stroke="#3d4145" stroke-width="0.2"/>
+    </g>`;
+  };
+  const step = (i) => {
+    if(i===0){
+      // 01 PRE-INSPECTION — magnifier + check marks on protective layer
+      return `
+        ${baseLayers}
+        ${tag('STEP 01 · SURVEY')}
+        <circle cx="40" cy="24" r="8" fill="none" stroke="#FEDA48" stroke-width="1.4"/>
+        <line x1="46" y1="30" x2="54" y2="38" stroke="#FEDA48" stroke-width="1.6"/>
+        ${[80,104,128,152,176].map(x=>`<circle cx="${x}" cy="6" r="1.5" fill="#FEDA48"/>`).join('')}
+        <text x="80" y="24" fill="#b3a577" font-size="6" font-family="Georgia, 'Noto Serif TC', serif">locate leak</text>
+        <text x="80" y="33" fill="#b3a577" font-size="6" font-family="Georgia, 'Noto Serif TC', serif">3 m matrix set-out</text>
+      `;
+    }
+    if(i===1){
+      // 02 DRILLING — bit punching down to the membrane
+      return `
+        ${baseLayers}
+        ${tag('STEP 02 · DRILLING')}
+        <rect x="58" y="-4" width="6" height="${L.pm[0]+6}" fill="#9a8c66"/>
+        <line x1="61" y1="${L.pm[1]}" x2="61" y2="${L.wl[1]}" stroke="#ECB000" stroke-width="1.4" stroke-dasharray="2 1"/>
+        <circle cx="61" cy="${L.wl[1]}" r="2" fill="#ECB000"/>
+        <text x="74" y="${L.pm[1]+8}" fill="#b3a577" font-size="6" font-family="Georgia, 'Noto Serif TC', serif">10–12 φ ${isB?'extended':'to membrane'}</text>
+      `;
+    }
+    if(i===2){
+      // 03 CLEANING — vacuum suction clears the hole
+      return `
+        ${baseLayers}
+        ${tag('STEP 03 · CLEANING')}
+        <rect x="55" y="-4" width="12" height="6" rx="1" fill="#9a8c66"/>
+        <rect x="59" y="2" width="4" height="${L.wl[0]}" fill="#ECB000" opacity="0.45"/>
+        <g opacity="0.85"><circle cx="61" cy="${L.pm[1]}" r="1" fill="#b3a577"/><circle cx="61" cy="${L.sc[0]+4}" r="0.8" fill="#b3a577"/></g>
+        <text x="74" y="6" fill="#b3a577" font-size="6" font-family="Georgia, 'Noto Serif TC', serif">vacuum clean</text>
+      `;
+    }
+    if(i===3){
+      // 04 PACKERS — packer set halfway into the protective concrete
+      return `
+        ${baseLayers}
+        ${tag('STEP 04 · PACKERS')}
+        ${packer(61, -7, (L.sc[0]+L.sc[1])/2)}
+        <text x="74" y="6" fill="#b3a577" font-size="6" font-family="Georgia, 'Noto Serif TC', serif">packer · low side first</text>
+      `;
+    }
+    if(i===4){
+      // 05 MIXING — Part A + Part B, 1:1 by volume
+      return `
+        ${baseLayers}
+        ${tag('STEP 05 · MIXING')}
+        <rect x="30" y="3" width="15" height="15" rx="1" fill="#33270c" stroke="#FEDA48" stroke-width="0.8"/>
+        <text x="37" y="14" fill="#FEDA48" font-size="7" font-family="Georgia, serif" text-anchor="middle">A</text>
+        <text x="53" y="15" fill="#ECB000" font-size="9" text-anchor="middle">+</text>
+        <rect x="61" y="3" width="15" height="15" rx="1" fill="#33270c" stroke="#FEDA48" stroke-width="0.8"/>
+        <text x="68" y="14" fill="#FEDA48" font-size="7" font-family="Georgia, serif" text-anchor="middle">B</text>
+        <text x="84" y="15" fill="#ECB000" font-size="9" text-anchor="middle">=</text>
+        <text x="94" y="15" fill="#b3a577" font-size="6.5" font-family="Georgia, 'Noto Serif TC', serif">1 : 1 by volume</text>
+      `;
+    }
+    if(i===5){
+      // 06 INJECTION — UT-230 filling all voids
+      const wpFill = `<rect x="0" y="${L.wl[0]}" width="200" height="${L.wl[1]-L.wl[0]}" fill="rgba(236,176,0,0.55)"/>`;
+      const gapFill = `<rect x="0" y="${L.gap[0]}" width="200" height="${L.gap[1]-L.gap[0]}" fill="rgba(236,176,0,0.4)"/>`;
+      const crack = `<path d="M120 ${L.sc[0]} L114 ${(L.sc[0]+L.sc[1])/2} L122 ${L.sc[1]}" stroke="rgba(236,176,0,0.8)" stroke-width="1.6"/>`;
+      const slabCrack = `<path d="M150 ${L.slab[0]} L144 ${L.slab[0]+12} L154 ${L.slab[0]+22} L148 ${L.slab[0]+30}" stroke="rgba(236,176,0,0.8)" stroke-width="1.4"/>`;
+      return `
+        ${baseLayers}${wpFill}${gapFill}${crack}${slabCrack}
+        ${tag('STEP 06 · INJECTION')}
+        <rect x="60.1" y="${(L.sc[0]+L.sc[1])/2}" width="1.8" height="${(isB?L.ins[1]:L.wl[1]) - (L.sc[0]+L.sc[1])/2}" fill="rgba(236,176,0,0.85)"/>
+        ${packer(61, -7, (L.sc[0]+L.sc[1])/2)}
+        <text x="78" y="6" fill="#FEDA48" font-size="6" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">UT-230 · ≥ 2 Bar</text>
+      `;
+    }
+    if(i===6){
+      // 07 MATRIX FILL — move packer to packer across the grid
+      const wpFill = `<rect x="0" y="${L.wl[0]}" width="200" height="${L.wl[1]-L.wl[0]}" fill="rgba(236,176,0,0.5)"/>`;
+      return `
+        ${baseLayers}${wpFill}
+        ${tag('STEP 07 · MATRIX FILL')}
+        ${[40,80,120,160].map(x=>`<rect x="${x-2}" y="-2" width="4" height="${L.wl[0]+2}" fill="#ECB000"/>`).join('')}
+        <path d="M40 7 L160 7" stroke="#FEDA48" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <text x="66" y="${L.sc[0]+7}" fill="#FEDA48" font-size="6" font-family="Georgia, serif">fill outward ≥ 3 m</text>
+      `;
+    }
+    if(i===7){
+      // 08 MORTAR FINISH — surface restored
+      return `
+        ${baseLayers}
+        ${tag('STEP 08 · FINISH')}
+        <rect x="55" y="${L.pm[0]-1}" width="12" height="${L.pm[1]-L.pm[0]+1}" fill="#4a3a18" stroke="#FEDA48" stroke-width="0.6"/>
+        <text x="74" y="6" fill="#b3a577" font-size="6" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">non-shrink mortar · flush</text>
+        <text x="74" y="14" fill="#FEDA48" font-size="6" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">✓ regenerated</text>
+      `;
+    }
+    return baseLayers;
+  };
+
+  document.querySelectorAll('[data-step-thumb]').forEach(el => {
+    const i = parseInt(el.dataset.stepThumb);
+    el.innerHTML = `<svg viewBox="0 0 200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${step(i)}</svg>`;
+  });
+}
+window.renderTimelineThumbs = renderTimelineThumbs;
+
+function buildBenefits(){
+  const ul = document.getElementById('benefitList');
+  if(!ul) return;
+  const items = t('adv.bullets') || [];
+  ul.innerHTML = items.map(b=>`<li>${b}</li>`).join('');
+}
+function buildBill(){
+  const grid=document.getElementById('lccBill');
+  if(grid){
+    const cols=t('lcc.billCols')||[]; const rows=t('lcc.billRows')||[];
+    grid.innerHTML=cols.map((c,ci)=>{
+      const feat=ci===1;
+      const items=rows.map(r=>{const v=feat?r.b:r.a;const z=feat?(r.bz||''):(r.az||'');return '<div class="bill-row"><div class="bl">'+r.l+'</div><div class="bv '+z+'">'+v+'</div></div>';}).join('');
+      return '<div class="bill-col '+(feat?'feat':'')+'"><div class="bill-head"><div class="tag">'+(c.tag||'')+'</div><div class="name">'+(c.name||'')+'</div></div><div class="bill-items">'+items+'</div><div class="bill-total"><div class="tl">'+(t('lcc.billTotalLabel')||'Total')+'</div><div class="tv">'+(c.total||'')+'</div></div><div class="bill-dur">'+(c.dur||'')+'</div></div>';
+    }).join('');
+  }
+  const sv=document.getElementById('lccSave');
+  if(sv){const s=t('lcc.billSave')||{};const stats=(s.stats||[]).map(x=>'<div class="bs-stat"><div class="v">'+x.v+'</div><div class="k">'+x.k+'</div></div>').join('');
+    sv.innerHTML='<div class="bs-main"><div class="bs-num">'+(s.num||'')+'</div><div class="bs-label">'+(s.label||'')+'</div></div><div class="bs-stats">'+stats+'</div>';}
+}
+function buildLCC(){
+  const SEG=['mat','dem','rem','crane'];
+  const stack=document.getElementById('lccStack');
+  if(stack){
+    const rows=[{k:'b1',s:[22,40,18,20]},{k:'b2',s:[26,24,12,16]},{k:'b3',s:[30,20,10,14]},{k:'b4',s:[30,0,0,0],feat:true}];
+    const seg=t('lcc.seg')||[];
+    stack.innerHTML=rows.map(r=>{
+      const total=r.s.reduce((a,b)=>a+b,0);
+      const bars=r.s.map((v,i)=>v>0?`<div class="cseg ${SEG[i]}" style="width:${v}%" title="${seg[i]||''}"></div>`:'').join('');
+      return `<div class="cstack-row ${r.feat?'feat':''}"><div class="cstack-name ${r.feat?'feat':''}">${t('lcc.'+r.k)}</div><div style="display:flex;align-items:center;gap:12px"><div class="cstack-track" style="flex:1">${bars}</div><div class="cstack-total">${total}</div></div></div>`;
+    }).join('');
+  }
+  const leg=document.getElementById('lccLegend');
+  if(leg){
+    const seg=t('lcc.seg')||[]; const cls=['mat','dem','rem','crane']; const notes=['','','',''];
+    leg.innerHTML=seg.map((n,i)=>`<div class="cleg"><span class="sw ${cls[i]}"></span><span>${n}${notes[i]?' · <span class="note">'+notes[i]+'</span>':''}</span></div>`).join('');
+  }
+  const mtx=document.getElementById('lccMatrix');
+  if(mtx){
+    const heads=[t('lcc.b1'),t('lcc.b2'),t('lcc.b3'),t('lcc.b4')]; const labels=t('lcc.mrows')||[];
+    const cmp=t('lcc.comparable')||'Comparable';
+    const M=[[cmp,cmp,cmp,cmp],['req','req','req','free'],['req','req','req','free'],['dot1','dot2','dot2','dot3'],['dot2','dot2','dot1','dot3'],['no','no','no','yes'],['req','req','req','free'],['no','no','no','yes'],['dot1','dot2','dot2','dot3']];
+    const cell=(tok,feat)=>{const fc=feat?' featcell':'';
+      if(tok.indexOf('dot')===0){const n=+tok.slice(3);let s='';for(let i=0;i<3;i++)s+='<span class="'+(i<n?'dot-on':'dot-off')+'">●</span>';return '<td class="'+fc+'"><span class="dots">'+s+'</span></td>';}
+      if(tok==='yes'||tok==='free')return '<td class="adv'+fc+'"><span class="mk mk-yes">\u2713</span></td>';
+      if(tok==='no'||tok==='req')return '<td class="adv'+fc+'"><span class="mk mk-no">\u2715</span></td>';
+      if(tok.indexOf('cost:')===0)return '<td class="cost'+fc+'">'+tok.slice(5)+'</td>';
+      return '<td class="'+fc+'" style="color:var(--sub);font-size:12px">'+tok+'</td>';};
+    mtx.innerHTML='<colgroup><col><col><col><col><col class="featcol"></colgroup><thead><tr><th></th>'+heads.map((x,i)=>'<th class="'+(i===3?'feat':'')+'">'+x+'</th>').join('')+'</tr></thead><tbody>'+M.map((row,ri)=>'<tr><th>'+(labels[ri]||'')+'</th>'+row.map((c,ci)=>cell(c,ci===3)).join('')+'</tr>').join('')+'</tbody>';
+  }
+  const env=document.getElementById('lccEnv');
+  if(env){ env.innerHTML=(t('lcc.env')||[]).map(e=>'<div class="lcc-env-card"><div class="lcc-env-num">'+e.num+'</div><h5>'+e.title+'</h5><p>'+e.desc+'</p></div>').join(''); }
+}
+function buildComparison(){
+  const tbl = document.getElementById('cmpTable');
+  if(!tbl) return;
+  const heads = t('cmp.heads') || [];
+  const rows = t('cmp.rows') || [];
+  tbl.innerHTML = `<thead><tr>${heads.map((h,i)=>`<th class="${i===heads.length-1?'feat':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const cells=r.slice(1);return `<tr><th>${r[0]}</th>${cells.map((cell,i)=>`<td class="${i===cells.length-1?'feat yes':''}">${cell}</td>`).join('')}</tr>`;}).join('')}</tbody>`;
+}
+// ===== BUILD SPECS =====
+function buildSpecs() {
+  const mg = document.getElementById('materialsGrid');
+  if (mg) {
+    mg.innerHTML = `
+      <div class="material-card">
+        <h4>${t('specs.mat1.name')}</h4><span class="mat-name">${t('specs.mat1.sub')}</span>
+        ${t('specs.mat1.props').map(([k,v])=>`<div class="mat-prop"><span>${k}</span><span>${v}</span></div>`).join('')}
+      </div>
+      <div class="material-card">
+        <h4>${t('specs.mat2.name')}</h4><span class="mat-name">${t('specs.mat2.sub')}</span>
+        ${t('specs.mat2.props').map(([k,v])=>`<div class="mat-prop"><span>${k}</span><span>${v}</span></div>`).join('')}
+      </div>`;
+  }
+  const sg = document.getElementById('specsGrid');
+  if (sg) {
+    sg.innerHTML = `
+      <div>
+        <div class="lcc-chart-title">${t('specs.tbl1.title')}</div>
+        <table class="spec-table">
+          <tr>${t('specs.tbl1.heads').map(h=>`<th>${h}</th>`).join('')}</tr>
+          ${t('specs.tbl1.rows').map(r=>`<tr>${r.map((c,i)=>`<td>${i===1?`<strong>${c}</strong>`:c}</td>`).join('')}</tr>`).join('')}
+        </table>
+      </div>
+      <div>
+        <div class="lcc-chart-title">${t('specs.tbl2.title')}</div>
+        <table class="spec-table">
+          <tr>${t('specs.tbl2.heads').map(h=>`<th>${h}</th>`).join('')}</tr>
+          ${t('specs.tbl2.rows').map(r=>`<tr>${r.map((c,i)=>`<td>${i===1?`<strong>${c}</strong>`:c}</td>`).join('')}</tr>`).join('')}
+        </table>
+      </div>`;
+  }
+}
+
+// ===== SVG DIAGRAMS =====
+function baseSvg(content, vb="0 0 700 240") { return `<svg viewBox="${vb}" fill="none" xmlns="http://www.w3.org/2000/svg">${content}</svg>`; }
+function layers(h=[]) {
+  const hl = id => h.includes(id) ? 'filter:drop-shadow(0 0 6px rgba(236,176,0,0.8))' : '';
+  return `
+    <rect x="10" y="10" width="680" height="30" fill="#4a380f" stroke="#5a481f"/><text x="20" y="29" fill="#b3a577" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">${t('how.svg.pm')}</text>
+    <rect x="10" y="40" width="680" height="70" fill="#3a2c0c" stroke="#5a481f" style="${hl('sc')}"/><text x="20" y="78" fill="#b3a577" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">${t('how.svg.sc')}</text>
+    <rect x="10" y="110" width="680" height="18" fill="#574212" stroke="#ECB000" stroke-dasharray="4 2" style="${hl('wl')}"/><text x="20" y="123" fill="#caa83f" font-size="9" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">${t('how.svg.wl')}</text>
+    <rect x="10" y="128" width="680" height="14" fill="#1a1305" stroke="#5a481f" stroke-width="0.5" stroke-dasharray="2 2" style="${hl('gap')}"/>
+    <rect x="10" y="142" width="680" height="88" fill="#2e2308" stroke="#5a481f" style="${hl('sl')}"/><g><line x1="26" y1="160" x2="674" y2="160" stroke="#7d7257" stroke-width="1.6"/><line x1="53.95" y1="160" x2="674" y2="160" stroke="#7d7257" stroke-width="5" stroke-dasharray="0.1 55.9" stroke-linecap="round"/><line x1="53.95" y1="158.9" x2="674" y2="158.9" stroke="#bdb191" stroke-width="1.5" stroke-dasharray="0.1 55.9" stroke-linecap="round" opacity="0.55"/><line x1="26" y1="214" x2="674" y2="214" stroke="#7d7257" stroke-width="1.6"/><line x1="53.95" y1="214" x2="674" y2="214" stroke="#7d7257" stroke-width="5" stroke-dasharray="0.1 55.9" stroke-linecap="round"/><line x1="53.95" y1="212.9" x2="674" y2="212.9" stroke="#bdb191" stroke-width="1.5" stroke-dasharray="0.1 55.9" stroke-linecap="round" opacity="0.55"/></g><text x="20" y="188" fill="#b3a577" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">${t('how.svg.sl')}</text>`;
+}
+function drawDiagram_marking() {
+  return baseSvg(`${layers()}${[120,240,360,480,600].map(x=>`<circle cx="${x}" cy="25" r="7" fill="rgba(236,176,0,0.15)" stroke="#ECB000" stroke-width="1.5"/><text x="${x}" y="29" fill="#ECB000" font-size="9" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" text-anchor="middle">✓</text><line x1="${x}" y1="30" x2="${x}" y2="80" stroke="#ECB000" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>`).join('')}
+    <line x1="120" y1="52" x2="240" y2="52" stroke="#ECB000" stroke-width="1" opacity="0.75"/>
+    <path d="M120 48.5 L120 55.5 M240 48.5 L240 55.5" stroke="#ECB000" stroke-width="1" opacity="0.75"/>
+    <text x="180" y="45" fill="#ECB000" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" text-anchor="middle">${dl({zh:'孔距 500mm',en:'500mm pitch',ja:'ピッチ 500mm',vi:'Khoảng cách 500mm',ms:'Jarak 500mm'})}</text>`);
+}
+function drawDiagram_drilling() {
+  return baseSvg(`${layers(['sc','wl'])}
+    <!-- bored hole down to the membrane, sized to the packer O.D. -->
+    <rect x="352" y="10" width="16" height="105" fill="#0e0a05"/>
+    <rect x="352" y="10" width="2.2" height="105" fill="#000000" opacity="0.55"/>
+    <rect x="365.8" y="10" width="2.2" height="105" fill="#3a3322" opacity="0.7"/>
+    <!-- empty bored length below the packer, down to the membrane plane -->
+    <rect x="354" y="90" width="12" height="25" fill="rgba(236,176,0,0.16)"/>
+    <path d="M352 113 Q360 118 368 113 L368 115 L352 115 Z" fill="#080502"/>
+    <!-- packer set halfway into the protective concrete -->
+    <use href="#packerArt" transform="translate(360,-12) scale(0.82)"/>
+    <!-- O.D. callout -->
+    <line x1="372" y1="2" x2="392" y2="2" stroke="#ECB000" stroke-width="0.9" opacity="0.8"/>
+    <line x1="392" y1="2" x2="392" y2="12" stroke="#ECB000" stroke-width="0.9" opacity="0.8"/>
+    <text x="396" y="14" fill="#ECB000" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">${dl({zh:'依封塞外徑鑽孔',en:'Bore to suit packer O.D.',ja:'パッカー外径に合わせて穿孔',vi:'Khoan vừa đường kính packer',ms:'Gerudi ikut O.D. packer'})}</text>
+    <!-- halfway-set callout -->
+    <line x1="376" y1="70" x2="398" y2="70" stroke="#FEDA48" stroke-width="0.9" opacity="0.85"/>
+    <text x="402" y="67" fill="#FEDA48" font-size="11" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif">${dl({zh:'封塞嵌入保護層約一半',en:'Packer set halfway into screed',ja:'パッカーを保護層の半分まで挿入',vi:'Cắm packer nửa lớp bê tông bảo vệ',ms:'Packer separuh ke dalam konkrit'})}</text>
+    <circle cx="360" cy="113" r="5" fill="rgba(236,176,0,0.4)" stroke="#ECB000"/>
+    <line x1="368" y1="113" x2="384" y2="113" stroke="#ECB000" stroke-width="0.9" opacity="0.8"/>
+    <text x="388" y="116" fill="#ECB000" font-size="9" font-family="Georgia, 'Noto Serif TC', serif">${dl({zh:'到達防水膜',en:'Membrane reached',ja:'防水膜に到達',vi:'Tới màng',ms:'Capai membran'})}</text>`);
+}
+function drawDiagram_cleaning() {
+  return baseSvg(`${layers()}
+    <rect x="348" y="0" width="16" height="110" fill="rgba(107,138,170,0.1)" rx="2"/>
+    <rect x="290" y="-8" width="80" height="24" rx="4" fill="#3a2c0c" stroke="#5a481f"/>
+    <text x="330" y="7" fill="#b3a577" font-size="9" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${dl({zh:'吸塵清孔',en:'Vacuum',ja:'吸引清掃',vi:'Hút',ms:'Vakum'})}</text>
+    <path d="M340 16 L355 24" stroke="#b3a577" stroke-width="2"/>
+    <circle cx="356" cy="60" r="4" fill="#8a7340" opacity="0.7"/>
+    <circle cx="356" cy="45" r="3" fill="#8a7340" opacity="0.5"/>
+    <circle cx="356" cy="30" r="2" fill="#8a7340" opacity="0.3"/>
+    <text x="375" y="65" fill="#b3a577" font-size="10" font-family="Georgia, 'Noto Serif TC', serif">${dl({zh:'清除碎屑',en:'Remove cuttings',ja:'切粉除去',vi:'Dọn phoi',ms:'Buang serpihan'})}</text>
+    <text x="375" y="48" fill="#FEDA48" font-size="10" font-family="Georgia, 'Noto Serif TC', serif">${dl({zh:'潔淨接合面',en:'Clean bond face',ja:'接合面を清浄に',vi:'Mặt bám sạch',ms:'Muka lekat bersih'})}</text>`);
+}
+function drawDiagram_mixing() {
+  const lab = (zh,en,ja,vi,ms)=> ({zh,en,ja,vi,ms})[curLang] || en;
+  return baseSvg(`<rect width="700" height="240" fill="#1c1404"/>
+    <rect x="90" y="58" width="120" height="140" rx="6" fill="#33270c" stroke="#5a481f"/>
+    <rect x="100" y="88" width="100" height="100" rx="2" fill="#3d2f10"/>
+    <text x="150" y="78" fill="#b3a577" font-size="11" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">UT-230 Part A</text>
+    <text x="150" y="145" fill="#d8e8f5" font-size="13" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${lab('多元醇','Polyol','ポリオール','Polyol','Poliol')}</text>
+    <text x="245" y="146" fill="#ECB000" font-size="30" font-family="Georgia, serif" text-anchor="middle">+</text>
+    <rect x="290" y="58" width="120" height="140" rx="6" fill="#33270c" stroke="#ECB000"/>
+    <rect x="300" y="88" width="100" height="100" rx="2" fill="rgba(236,176,0,0.08)"/>
+    <text x="350" y="78" fill="#ECB000" font-size="11" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">UT-230 Part B</text>
+    <text x="350" y="145" fill="#ECB000" font-size="13" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${lab('異氰酸酯','Isocyanate','イソシアネート','Isocyanate','Isosianat')}</text>
+    <text x="445" y="146" fill="#ECB000" font-size="30" font-family="Georgia, serif" text-anchor="middle">=</text>
+    <rect x="490" y="48" width="160" height="160" rx="6" fill="#33270c" stroke="#FEDA48" stroke-width="1.5"/>
+    <rect x="503" y="70" width="134" height="116" rx="2" fill="rgba(254,218,72,0.1)"/>
+    <text x="570" y="66" fill="#FEDA48" font-size="11" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${lab('混合樹脂','Mixed resin','混合樹脂','Nhựa đã trộn','Resin tercampur')}</text>
+    <text x="570" y="128" fill="#FEDA48" font-size="22" font-family="Georgia, serif" font-weight="700" text-anchor="middle">1 : 1</text>
+    <text x="570" y="150" fill="#b3a577" font-size="10" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${lab('體積比 · 約 500 rpm','by volume · ~500 rpm','容積比 · 約500rpm','theo thể tích · ~500 rpm','ikut isipadu · ~500 rpm')}</text>
+    <text x="570" y="168" fill="#b3a577" font-size="10" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${lab('操作時間 ≥ 60 分','pot life ≥ 60 min','可使時間 ≥ 60分','thời gian dùng ≥ 60 phút','hayat guna ≥ 60 min')}</text>`, "0 0 700 240");
+}
+function drawDiagram_nozzle() {
+  return baseSvg(`${layers()}
+    <rect x="348" y="-5" width="14" height="30" rx="3" fill="#ECB000" opacity="0.9"/>
+    <rect x="344" y="22" width="22" height="90" rx="2" fill="#ECB000" opacity="0.3" stroke="#ECB000"/>
+    <path d="M350 112 L360 112 L358 120 L352 120 Z" fill="#ECB000" opacity="0.7"/>
+    <text x="378" y="20" fill="#ECB000" font-size="11" font-family="Georgia, 'Noto Serif TC', serif">${dl({zh:'封塞',en:'Packer',ja:'パッカー',vi:'Packer',ms:'Packer'})}</text>
+    <text x="100" y="200" fill="rgba(236,176,0,0.5)" font-size="11" font-family="Georgia, 'Noto Serif TC', serif">${dl({zh:'封塞由水下往水上依序安裝',en:'Set packers from the low side upward',ja:'パッカーは低い側から上へ順に設置',vi:'Lắp packer từ thấp lên cao',ms:'Pasang packer dari sisi rendah ke atas'})}</text>`);
+}
+function drawDiagram_injection() {
+  return baseSvg(`${layers(['sc','wl','gap'])}
+    <rect x="344" y="22" width="22" height="90" rx="2" fill="#ECB000" opacity="0.4" stroke="#ECB000"/>
+    <ellipse cx="355" cy="128" rx="180" ry="10" fill="rgba(236,176,0,0.35)" stroke="#ECB000"/>
+    <rect x="440" y="30" width="175" height="40" rx="6" fill="rgba(236,176,0,0.08)" stroke="rgba(236,176,0,0.2)"/>
+    <text x="527" y="48" fill="#ECB000" font-size="13" font-family="Georgia, 'Noto Serif TC', serif" font-weight="700" text-anchor="middle">&lt; 10 / ≈ 20 Bar</text>
+    <text x="527" y="62" fill="#b3a577" font-size="10" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${dl({zh:'灌注壓力（低／高壓）',en:'Injection pressure (low / high)',ja:'注入圧力（低圧／高圧）',vi:'Áp lực bơm (thấp / cao)',ms:'Tekanan suntikan (rendah / tinggi)'})}</text>
+    <circle cx="200" cy="10" r="5" fill="#3a2c0c" stroke="#5a481f"/>
+    <circle cx="510" cy="10" r="5" fill="#3a2c0c" stroke="#5a481f"/>
+    <path d="M355 128 L200 128" stroke="rgba(236,176,0,0.6)" stroke-width="2" stroke-dasharray="4 2"/>
+    <circle cx="200" cy="128" r="6" fill="rgba(236,176,0,0.5)" stroke="#ECB000"/>
+    <text x="200" y="155" fill="#ECB000" font-size="9" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${dl({zh:'確認相鄰封塞流出',en:'Outflow from neighbouring packer',ja:'隣接パッカーからの溢出を確認',vi:'Trào ra từ packer lân cận',ms:'Limpahan dari packer berjiran'})}</text>`);
+}
+function drawDiagram_plugging() {
+  return baseSvg(`${layers()}
+    <rect x="10" y="110" width="680" height="32" fill="rgba(236,176,0,0.2)" stroke="rgba(236,176,0,0.3)"/>
+    ${[120,240].map(x=>`<rect x="${x-8}" y="8" width="16" height="18" rx="2" fill="#6a5527" opacity="0.9"/><text x="${x}" y="21" fill="#FEDA48" font-size="9" font-family="Georgia, serif" text-anchor="middle">✓</text>`).join('')}
+    <rect x="352" y="22" width="16" height="90" rx="2" fill="#ECB000" opacity="0.4" stroke="#ECB000"/>
+    <text x="360" y="14" fill="#ECB000" font-size="9" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${dl({zh:'灌注中',en:'Injecting',ja:'注入中',vi:'Đang bơm',ms:'Menyuntik'})}</text>
+    <circle cx="480" cy="10" r="6" fill="rgba(254,218,72,0.2)" stroke="#FEDA48"/>
+    <text x="480" y="13" fill="#FEDA48" font-size="8" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${dl({zh:'次',en:'Next',ja:'次',vi:'Kế',ms:'Seterusnya'})}</text>
+    <path d="M380 20 L465 10" stroke="#FEDA48" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="350" y="200" fill="#b3a577" font-size="10" font-family="Georgia, 'Noto Serif TC', serif" text-anchor="middle">${dl({zh:'← 已充填封塞 ｜ 移至下一封塞 →',en:'← Filled packer  |  Move to the next packer →',ja:'← 充填済みパッカー ｜ 次のパッカーへ →',vi:'← Packer đã lấp ｜ Sang packer kế →',ms:'← Packer terisi ｜ Ke packer seterusnya →'})}</text>`);
+}
+function drawDiagram_finishing() {
+  return baseSvg(`${layers()}
+    <rect x="10" y="110" width="680" height="32" fill="rgba(236,176,0,0.2)" stroke="rgba(236,176,0,0.25)"/>
+    ${[120,240,360,480,600].map(x=>`<rect x="${x-8}" y="6" width="16" height="20" rx="2" fill="#6a5527"/><text x="${x}" y="19" fill="#d8e8f5" font-size="7" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" text-anchor="middle">${dl({zh:'砂漿',en:'Mortar',ja:'モルタル',vi:'Vữa',ms:'Mortar'})}</text><circle cx="${x}" cy="50" r="10" fill="rgba(254,218,72,0.1)" stroke="#FEDA48"/><text x="${x}" y="54" fill="#FEDA48" font-size="12" font-family="Georgia, 'Noto Serif TC', 'Noto Serif JP', serif" text-anchor="middle">✓</text>`).join('')}
+    <rect x="130" y="190" width="440" height="28" rx="4" fill="rgba(254,218,72,0.08)" stroke="rgba(254,218,72,0.2)"/>
+    <text x="350" y="208" fill="#FEDA48" font-size="15" font-family="Georgia, 'Noto Serif TC', serif" font-weight="700" text-anchor="middle">${dl({zh:'施工完成 — 防水膜已再生',en:'Complete — membrane regenerated',ja:'施工完了 — 防水膜を再生',vi:'Hoàn tất — màng đã tái tạo',ms:'Selesai — membran dijana semula'})}</text>`);
+}
+
+// ===== MODAL =====
+function openModal(idx) {
+  const s = steps[idx];
+  const lTag = typeof s.tag === 'object' ? (s.tag[curLang]||s.tag.en) : s.tag;
+  const lTitle = typeof s.title === 'object' ? (s.title[curLang]||s.title.en) : s.title;
+  const lOv = typeof s.details.overview === 'object' ? (s.details.overview[curLang]||s.details.overview.en) : s.details.overview;
+  const lPoints = typeof s.details.points === 'object' ? (s.details.points[curLang] || s.details.points.en || []) : s.details.points;
+  const lWarn = typeof s.details.warning === 'object' ? (s.details.warning[curLang]||s.details.warning.en) : s.details.warning;
+  const lTip = typeof s.details.tip === 'object' ? (s.details.tip[curLang]||s.details.tip.en) : s.details.tip;
+  document.getElementById('modalTag').textContent = lTag;
+  document.getElementById('modalTitle').textContent = lTitle;
+  document.getElementById('modalNum').textContent = s.num;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-diagram">${s.diagram()}</div>
+    <div class="modal-section"><h4>${t('modal.overview')}</h4><p>${lOv}</p></div>
+    <div class="modal-section"><h4>${t('modal.points')}</h4><ul class="modal-points">${lPoints.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    ${lWarn ? `<div class="warning-box"><p><strong>${t('modal.warning')}：</strong>${lWarn}</p></div>` : ''}
+    ${lTip ? `<div class="tip-box"><p><strong>${t('modal.tip')}：</strong>${lTip}</p></div>` : ''}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('modalClose').addEventListener('click', () => { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; });
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === document.getElementById('modalOverlay')) { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; } });
+
+// ===== HOW IT WORKS INTERACTION =====
+// Per-model fill groups + per-model label Y positions (re-positioned for the new SVG layout)
+const naruLblEl = document.getElementById('naru-label');
+const howLabelData = {
+  A: [
+    {y:'170',en:'① Screed–membrane gap',zh:'①充填保護層與防水膜的縫隙',ja:'①保護層と防水膜の隙間に充填',vi:'① Khe vữa–màng',ms:'① Celah simen–membran'},
+    {y:'72', en:'② Cracks & deteriorated joints',zh:'②充填裂縫與劣化伸縮縫',ja:'②ひび割れ・劣化目地に充填',vi:'② Vết nứt & mạch hỏng',ms:'② Retak & sambungan rosak'},
+    {y:'196',en:'③ Voids beneath the membrane',zh:'③充填防水膜下方的空鼓',ja:'③防水膜下の空隙に充填',vi:'③ Lỗ rỗng dưới màng',ms:'③ Rongga di bawah membran'},
+    {y:'318',en:'④ Cracks in the slab',zh:'④充填樓板混凝土裂縫',ja:'④スラブのひび割れに充填',vi:'④ Vết nứt bản sàn',ms:'④ Retak pada papak'}
+  ],
+  B: [
+    {y:'180',en:'① Membrane beneath insulation',zh:'①充填隔熱層下方之防水膜',ja:'①断熱材下の防水膜に充填',vi:'① Màng dưới lớp cách nhiệt',ms:'① Membran di bawah penebat'},
+    {y:'66', en:'② Cracks & joints in screed',zh:'②充填保護層裂縫與伸縮縫',ja:'②保護層のひび割れ・目地に充填',vi:'② Nứt & mạch trong vữa',ms:'② Retak & sambungan dalam simen'},
+    {y:'206',en:'③ Voids beneath the membrane',zh:'③充填防水膜下方的空鼓',ja:'③防水膜下の空隙に充填',vi:'③ Lỗ rỗng dưới màng',ms:'③ Rongga di bawah membran'},
+    {y:'318',en:'④ Cracks in the slab',zh:'④充填樓板混凝土裂縫',ja:'④スラブのひび割れに充填',vi:'④ Vết nứt bản sàn',ms:'④ Retak pada papak'}
+  ]
+};
+
+function getActiveFills(){
+  const m = window.currentRoofModel || 'A';
+  return [0,1,2,3].map(i => document.getElementById(`${m}-fill-${i}`));
+}
+function refreshFills(){
+  const idx = parseInt(document.querySelector('.how-step.active')?.dataset.idx || '0');
+  // Reset both models' fills
+  ['A','B'].forEach(m => {
+    [0,1,2,3].forEach(i => {
+      const el = document.getElementById(`${m}-fill-${i}`);
+      if(el) el.style.opacity = '0';
+    });
+  });
+  // Show active model's fills up to current step
+  getActiveFills().forEach((f, fi) => { if(f) f.style.opacity = fi <= idx ? '1' : '0'; });
+  // Step 04 seals the slab cracks — the ceiling leak stops and dries up
+  const drips = document.getElementById('leakDrips');
+  if(drips) drips.style.opacity = idx >= 3 ? '0' : '1';
+  // Update label
+  const m = window.currentRoofModel || 'A';
+  if(naruLblEl){
+    naruLblEl.setAttribute('y', howLabelData[m][idx].y);
+    naruLblEl.textContent = howLabelData[m][idx][curLang] || howLabelData[m][idx].en;
+  }
+}
+
+// Model toggle (A: no insulation / B: with insulation)
+window.currentRoofModel = 'A';
+function applyModel(m){
+  window.currentRoofModel = m;
+  const gA = document.getElementById('model-A');
+  const gB = document.getElementById('model-B');
+  if(gA) gA.style.display = (m==='A') ? '' : 'none';
+  if(gB) gB.style.display = (m==='B') ? '' : 'none';
+  document.querySelectorAll('#modelToggle .model-btn').forEach(b => {
+    const on = b.dataset.model === m;
+    b.style.background = on ? 'var(--accent)' : 'transparent';
+    b.style.color = on ? '#1E1606' : 'var(--sub)';
+    b.classList.toggle('active', on);
+  });
+  const info = document.getElementById('modelInfo');
+  if(info) info.setAttribute('data-i18n', m==='A' ? 'how.modelAdesc' : 'how.modelBdesc');
+  // Re-apply current language to refresh the description text
+  if(typeof applyLanguage === 'function') applyLanguage(curLang || 'en');
+  refreshFills();
+  // Update timeline thumbnails for current model
+  if(typeof renderTimelineThumbs === 'function') renderTimelineThumbs(m);
+  // Notify quotation
+  document.dispatchEvent(new CustomEvent('roofModelChange', {detail:{model:m}}));
+}
+document.querySelectorAll('#modelToggle .model-btn').forEach(b => {
+  b.addEventListener('click', () => applyModel(b.dataset.model));
+});
+window.applyModel = applyModel;
+document.querySelectorAll('.how-step').forEach((el, idx) => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.how-step').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
+    refreshFills();
+  });
+});
+
+// ===== LANG BUTTONS =====
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+});
+
+// ===== LCC BARS ANIMATE =====
+const lccObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    document.querySelectorAll('.bar-fill').forEach(b => { setTimeout(() => { b.style.width = b.dataset.width + '%'; }, 200); });
+    lccObs.disconnect();
+  }
+}, {threshold: 0.3});
+const lccEl = document.getElementById('lccBars');
+if (lccEl) lccObs.observe(lccEl);
+
+// ===== FADE IN =====
+const fadeObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold: 0.1});
+document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+// ===== TWEAKS =====
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').style.display = 'block';
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').style.display = 'none';
+});
+window.parent.postMessage({type:'__edit_mode_available'}, '*');
+
+function applyTweaks() {
+  const accent = document.getElementById('tw-accent').value;
+  const stepw = document.getElementById('tw-stepw').value;
+  document.documentElement.style.setProperty('--accent', accent);
+  document.documentElement.style.setProperty('--step-w', stepw + 'px');
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accent, stepw:parseInt(stepw), lang:curLang}}, '*');
+}
+
+// ===== INIT =====
+const initLang = (TWEAK_DEFAULTS.lang === 'bilingual' || !T[TWEAK_DEFAULTS.lang]) ? 'en' : TWEAK_DEFAULTS.lang;
+document.getElementById('tw-accent').value = TWEAK_DEFAULTS.accent || '#ECB000';
+document.getElementById('tw-stepw').value = TWEAK_DEFAULTS.stepw || 307;
+// ===== 3D MODEL TABS =====
+const M3D_URLS = {
+  A: 'https://www.kiriengine.app/share/shareModel/58ca56cde44e4d7a93ec9b5a09386c24',
+  B: 'https://www.kiriengine.app/share/shareModel/da2aa67dcf5c460fbb460210f8eebec1'
+};
+let m3dCurrent = 'A';
+function m3dLoad(m, force) {
+  const f = document.getElementById('m3dFrame' + m);
+  if (!f) return;
+  if (force) { f.src = 'about:blank'; setTimeout(() => { f.src = M3D_URLS[m]; }, 60); return; }
+  if (!f.getAttribute('src')) f.src = M3D_URLS[m];
+}
+// Initialize the visible frame only once the stage is actually on screen —
+// WebGL viewers can fail to boot when lazy-loaded off-screen or hidden.
+const m3dStageEl = document.querySelector('.m3d-stage');
+if (m3dStageEl && 'IntersectionObserver' in window) {
+  const m3dObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { m3dLoad(m3dCurrent); m3dObs.disconnect(); }
+  }, { rootMargin: '300px' });
+  m3dObs.observe(m3dStageEl);
+} else {
+  m3dLoad('A');
+}
+document.querySelectorAll('.m3d-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const m = btn.dataset.m3d;
+    m3dCurrent = m;
+    document.querySelectorAll('.m3d-tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.m3d-frame-wrap').forEach(w => {
+      w.style.display = (w.dataset.active === m) ? 'block' : 'none';
+    });
+    m3dLoad(m); // load on first activation, while visible
+    const open = document.getElementById('m3dOpen');
+    if (open) open.href = M3D_URLS[m];
+  });
+});
+const m3dReloadBtn = document.getElementById('m3dReload');
+if (m3dReloadBtn) m3dReloadBtn.addEventListener('click', () => m3dLoad(m3dCurrent, true));
+
+document.documentElement.style.setProperty('--step-w', (TWEAK_DEFAULTS.stepw || 307) + 'px');
+applyLanguage(initLang);
+
+// ===== LIQUID GLASS: realtime pointer-interactive material =====
+// 1) --lg-px/--lg-py: a specular light source pinned to the cursor, painted
+//    viewport-fixed so one light travels through every glass pane.
+// 2) --lg-sheen: gloss band swept by scroll + pointer sway.
+// 3) Per-card tilt: hovered panes pivot toward the pointer like glass plates.
+// 4) Adaptive nav tint over dark panes.
+(function () {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf = null, px = 0.5, cx = -999, cy = -999;
+  function update() {
+    raf = null;
+    const scrollPart = ((window.scrollY * 0.07) % 170) - 35;
+    const pointerPart = (px - 0.5) * 26;
+    root.style.setProperty('--lg-sheen', (scrollPart + pointerPart).toFixed(2) + '%');
+    root.style.setProperty('--lg-px', cx + 'px');
+    root.style.setProperty('--lg-py', cy + 'px');
+    adaptNav();
+  }
+  function queue() { if (raf === null) raf = requestAnimationFrame(update); }
+  window.addEventListener('scroll', queue, { passive: true });
+
+  // --- per-card tilt toward the pointer ---
+  const TILT_SEL = '.adv-card, .step-card, .material-card, .m3d-callout, .lcc-env-card, .stat';
+  let tiltEl = null;
+  function clearTilt() {
+    if (tiltEl) { tiltEl.style.removeProperty('--lg-rx'); tiltEl.style.removeProperty('--lg-ry'); tiltEl = null; }
+  }
+  window.addEventListener('pointermove', function (e) {
+    px = e.clientX / window.innerWidth;
+    cx = e.clientX; cy = e.clientY;
+    if (!reduceMotion) {
+      const el = e.target && e.target.closest ? e.target.closest(TILT_SEL) : null;
+      if (tiltEl && tiltEl !== el) clearTilt();
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -3.2;  // pitch
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 4.2;   // yaw
+        el.style.setProperty('--lg-rx', rx.toFixed(2) + 'deg');
+        el.style.setProperty('--lg-ry', ry.toFixed(2) + 'deg');
+        tiltEl = el;
+      }
+    }
+    queue();
+  }, { passive: true });
+  window.addEventListener('pointerleave', clearTilt, { passive: true });
+  document.addEventListener('pointerout', function (e) {
+    if (tiltEl && !e.relatedTarget) clearTilt();
+  }, { passive: true });
+
+  // --- adaptive tint: nav darkens when a dark pane is beneath it ---
+  const navEl = document.querySelector('nav');
+  const darkPanes = Array.from(document.querySelectorAll('.hero, .cta-section, footer, .bill-save'));
+  function adaptNav() {
+    if (!navEl) return;
+    const nr = navEl.getBoundingClientRect();
+    const mid = nr.top + nr.height / 2;
+    const overDark = darkPanes.some(function (p) {
+      const r = p.getBoundingClientRect();
+      return r.top < mid && r.bottom > mid;
+    });
+    navEl.classList.toggle('lg-dark', overDark);
+  }
+  update();
+})();
+</script>
+<script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
+<script src="mechanism-3d.js"></script>
+<script src="facade-backdrop.js"></script>
+<script>
+  // When bundled standalone, point the liquid-glass displacement filter at the inlined blob.
+  (function(){
+    if (window.__resources && window.__resources.lgDisplacement) {
+      var fe = document.getElementById('lgFeImage');
+      if (fe) {
+        fe.setAttribute('href', window.__resources.lgDisplacement);
+        fe.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', window.__resources.lgDisplacement);
+      }
+    }
+  })();
+</script>
+
+<template id="__bundler_thumbnail" data-bg-color="#1c2b22">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1c2b22"/>
+    <rect x="430" y="250" width="340" height="300" rx="26" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+    <text x="600" y="430" font-family="Georgia, serif" font-size="150" font-weight="700" fill="#ECB000" text-anchor="middle">UT</text>
+    <text x="600" y="620" font-family="Georgia, serif" font-size="46" letter-spacing="8" fill="#f4ede1" text-anchor="middle">TOUCHSTONE</text>
+  </svg>
+</template>
+</body>
+</html>
