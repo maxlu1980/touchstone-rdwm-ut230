@@ -1,0 +1,331 @@
+/* =============================================================
+   Touchstone Design System — Colors & Typography tokens
+
+   Color palette is derived directly from the official Touchstone
+   brand guidelines (uploads/touchstone-YS-240421.pdf +
+   uploads/touchstone.jpg). The 5 brand-defined Pantone values are:
+
+     Pantone Black 4 C  →  #3E2D01   (warm olive-black, the "brown" of the mark)
+     Black              →  #000000
+     Pantone 129 C      →  #FEDA48   (light yellow)
+     Pantone 131 C      →  #ECB000   (gold — primary)
+     Pantone 1395 C     →  #B47C01   (dark ochre)
+
+   All other steps (--ts-gold-100..800, --ts-olive-100..900) are
+   tints/shades INTERPOLATED from the official anchors above.
+   ============================================================= */
+
+:root {
+  /* -----------------------------------------------------------
+     OFFICIAL PANTONE PALETTE — the 5 brand-defined colors
+     ----------------------------------------------------------- */
+  --ts-pantone-black4c: #3E2D01;  /* warm olive-black (logo dark) */
+  --ts-pantone-black:   #000000;
+  --ts-pantone-129c:    #FEDA48;  /* light yellow */
+  --ts-pantone-131c:    #ECB000;  /* gold — PRIMARY brand color */
+  --ts-pantone-1395c:   #B47C01;  /* dark ochre */
+
+  /* -----------------------------------------------------------
+     GOLD SCALE — anchored on the three official Pantones.
+     129 C / 131 C / 1395 C correspond to gold-300 / 500 / 700.
+     ----------------------------------------------------------- */
+  --ts-gold-100:        #FEF3B8;  /* pale wash (tint of 129 C)            */
+  --ts-gold-200:        #FEE680;  /* lighter than 129 C                   */
+  --ts-gold-300:        #FEDA48;  /* Pantone 129 C  · light yellow         */
+  --ts-gold-400:        #F8C424;  /* between 129 C and 131 C               */
+  --ts-gold-500:        #ECB000;  /* Pantone 131 C  · GOLD — primary       */
+  --ts-gold-600:        #D09600;  /* between 131 C and 1395 C              */
+  --ts-gold-700:        #B47C01;  /* Pantone 1395 C · dark ochre           */
+  --ts-gold-800:        #876003;  /* shade of 1395 C                       */
+
+  /* -----------------------------------------------------------
+     OLIVE-BLACK SCALE — anchored on Pantone Black 4 C and Black.
+     The logo's "dark" color is olive, not brown — every step in
+     this scale shares its warm yellow undertone.
+     ----------------------------------------------------------- */
+  --ts-olive-100:       #F4EDD2;  /* palest cream-olive                    */
+  --ts-olive-200:       #E6D9A8;
+  --ts-olive-300:       #C9B470;
+  --ts-olive-400:       #93823F;
+  --ts-olive-500:       #685D29;
+  --ts-olive-600:       #4D4515;
+  --ts-olive-700:       #3E2D01;  /* Pantone Black 4 C — brand dark         */
+  --ts-olive-800:       #261C03;  /* shade for max-emphasis surfaces        */
+  --ts-olive-900:       #000000;  /* Black — brand dark                     */
+
+  /* -----------------------------------------------------------
+     LEGACY ALIASES — keep the older --ts-brown-* names working.
+     Internally they all reference the new olive scale. New work
+     should reach for --ts-olive-*; --ts-brown-* is retained for
+     backwards compatibility with components shipped earlier.
+     ----------------------------------------------------------- */
+  --ts-brown:           var(--ts-olive-700);
+  --ts-brown-100:       var(--ts-olive-100);
+  --ts-brown-200:       var(--ts-olive-200);
+  --ts-brown-300:       var(--ts-olive-300);
+  --ts-brown-400:       var(--ts-olive-400);
+  --ts-brown-500:       var(--ts-olive-500);
+  --ts-brown-600:       var(--ts-olive-600);
+  --ts-brown-700:       var(--ts-olive-700);
+  --ts-brown-800:       var(--ts-olive-700);  /* historic "primary brown" */
+  --ts-brown-900:       var(--ts-olive-900);
+  --ts-gold:            var(--ts-gold-500);
+
+  /* -----------------------------------------------------------
+     NEUTRALS — warm gray, never blue-leaning. Sit outside the
+     brand palette but are required for UI chrome (rules, fields,
+     placeholder backgrounds, etc.).
+     ----------------------------------------------------------- */
+  --ts-white:           #FFFFFF;
+  --ts-paper:           #FAF8F2;  /* off-white, warm — "brochure stock" */
+  --ts-gray-50:         #F4F2EB;
+  --ts-gray-100:        #EDEAE0;
+  --ts-gray-200:        #DDDAD0;
+  --ts-gray-300:        #C4C1B5;
+  --ts-gray-400:        #9E9B8F;
+  --ts-gray-500:        #777569;
+  --ts-gray-600:        #55534A;
+  --ts-gray-700:        #3A3933;
+  --ts-gray-800:        #22221E;
+  --ts-gray-900:        #0D0D0C;
+  --ts-black:           #000000;
+
+  /* -----------------------------------------------------------
+     SEMANTIC COLORS
+     ----------------------------------------------------------- */
+
+  /* Text on paper (cream / white backgrounds) */
+  --ts-fg:              var(--ts-olive-700);   /* default body */
+  --ts-fg-strong:       var(--ts-olive-800);   /* headlines */
+  --ts-fg-muted:        var(--ts-gray-600);    /* captions, meta */
+  --ts-fg-subtle:       var(--ts-gray-500);    /* least-emphasized */
+  --ts-fg-accent:       var(--ts-gold-700);    /* gold accent on light bg */
+  --ts-fg-inverse:      var(--ts-paper);
+
+  /* Text on each branded surface */
+  --ts-fg-on-gold:        var(--ts-olive-700);  /* on Pantone 131 C / 129 C */
+  --ts-fg-on-olive:       var(--ts-paper);      /* on Pantone Black 4 C */
+  --ts-fg-on-black:       var(--ts-paper);
+  --ts-fg-on-olive-muted: var(--ts-olive-200);
+  --ts-fg-accent-on-olive: var(--ts-gold-500);
+
+  /* Surfaces */
+  --ts-bg:              var(--ts-paper);
+  --ts-bg-raised:       var(--ts-white);
+  --ts-bg-sunk:         var(--ts-gray-50);
+  --ts-bg-inverse:      var(--ts-olive-700);   /* hero / cover · Black 4 C */
+  --ts-bg-inverse-deep: var(--ts-olive-900);   /* hero / cover · Black */
+  --ts-bg-accent:       var(--ts-gold-500);    /* gold hero · Pantone 131 C */
+  --ts-bg-accent-bright:var(--ts-gold-300);    /* lemon hero · Pantone 129 C */
+  --ts-bg-accent-soft:  var(--ts-gold-100);    /* pale gold band */
+
+  /* Borders / rules */
+  --ts-border:          var(--ts-gray-200);
+  --ts-border-strong:   var(--ts-gray-400);
+  --ts-border-gold:     var(--ts-gold-500);
+  --ts-border-olive:    var(--ts-olive-700);
+
+  /* Status / feedback (reserved, brand-neutral) */
+  --ts-success:         #2E7D32;
+  --ts-warning:         #B47C01;     /* uses Pantone 1395 C — stay on-brand */
+  --ts-danger:          #A83232;
+  --ts-info:            #1F5E91;
+
+  /* Focus / selection */
+  --ts-focus-ring:      color-mix(in srgb, var(--ts-gold-500) 60%, transparent);
+  --ts-selection-bg:    var(--ts-gold-100);
+
+  /* -----------------------------------------------------------
+     TYPOGRAPHY — Fonts
+     Display: Georgia serif (matches the engraved "TOUCHSTONE"
+       wordmark which uses a transitional serif very close to
+       Georgia / Bodoni). Used for cover headlines and product codes.
+     UI / body: Helvetica Neue sans — instructions, spec tables.
+     Mono: ui-monospace — spec values / code.
+     ----------------------------------------------------------- */
+  --ts-font-display:    Georgia, "Times New Roman", "Noto Serif TC", "Songti TC", serif;
+  --ts-font-sans:       "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ts-font-mono:       ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale (5 steps, per brand spec) */
+  --ts-text-32:         32px;  /* display / cover title */
+  --ts-text-24:         24px;  /* section heads, product-code small */
+  --ts-text-16:         16px;  /* body */
+  --ts-text-14:         14px;  /* secondary / UI labels */
+  --ts-text-10:         10px;  /* micro — spine, legal, page numbers */
+
+  --ts-lh-tight:        1.1;
+  --ts-lh-snug:         1.25;
+  --ts-lh-normal:       1.45;
+  --ts-lh-relaxed:      1.6;
+
+  --ts-tracking-tight:  -0.01em;
+  --ts-tracking-normal: 0;
+  --ts-tracking-wide:   0.04em;
+  --ts-tracking-wider:  0.12em;  /* micro caps — spine labels */
+
+  /* Weights */
+  --ts-weight-regular:  400;
+  --ts-weight-medium:   500;
+  --ts-weight-semibold: 600;
+  --ts-weight-bold:     700;
+
+  /* -----------------------------------------------------------
+     SPACING — 4px grid
+     ----------------------------------------------------------- */
+  --ts-space-0:         0;
+  --ts-space-1:         4px;
+  --ts-space-2:         8px;
+  --ts-space-3:         12px;
+  --ts-space-4:         16px;
+  --ts-space-5:         20px;
+  --ts-space-6:         24px;
+  --ts-space-8:         32px;
+  --ts-space-10:        40px;
+  --ts-space-12:        48px;
+  --ts-space-16:        64px;
+  --ts-space-20:        80px;
+  --ts-space-24:        96px;
+
+  /* Layout tokens — brochure page grid */
+  --ts-page-margin:     48px;
+  --ts-page-max:        1240px;
+  --ts-column-gap:      32px;
+  --ts-rule-thin:       1px;
+  --ts-rule-thick:      3px;
+
+  /* -----------------------------------------------------------
+     RADII — square-first; small radii only
+     ----------------------------------------------------------- */
+  --ts-radius-0:        0;
+  --ts-radius-sm:       2px;
+  --ts-radius-md:       4px;
+  --ts-radius-lg:       8px;
+  --ts-radius-pill:     999px;
+
+  /* -----------------------------------------------------------
+     SHADOWS — warm olive-tinted, used sparingly
+     ----------------------------------------------------------- */
+  --ts-shadow-0:        none;
+  --ts-shadow-sm:       0 1px 2px rgba(62, 45, 1, 0.06);
+  --ts-shadow-md:       0 4px 12px rgba(62, 45, 1, 0.08);
+  --ts-shadow-lg:       0 12px 32px rgba(62, 45, 1, 0.14);
+  --ts-shadow-gold:     0 6px 20px rgba(236, 176, 0, 0.28);
+
+  /* -----------------------------------------------------------
+     MOTION
+     ----------------------------------------------------------- */
+  --ts-ease-out:        cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ts-ease-in-out:     cubic-bezier(0.6, 0, 0.2, 1);
+  --ts-duration-1:      120ms;
+  --ts-duration-2:      200ms;
+  --ts-duration-3:      320ms;
+}
+
+/* =============================================================
+   SEMANTIC TYPOGRAPHY CLASSES
+   ============================================================= */
+
+.ts-display, .ts-h1 {
+  font-family: var(--ts-font-display);
+  font-size: var(--ts-text-32);
+  font-weight: var(--ts-weight-bold);
+  line-height: var(--ts-lh-tight);
+  letter-spacing: var(--ts-tracking-tight);
+  color: var(--ts-fg-strong);
+}
+
+.ts-h2 {
+  font-family: var(--ts-font-display);
+  font-size: var(--ts-text-24);
+  font-weight: var(--ts-weight-bold);
+  line-height: var(--ts-lh-snug);
+  color: var(--ts-fg-strong);
+}
+
+.ts-h3 {
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-16);
+  font-weight: var(--ts-weight-bold);
+  line-height: var(--ts-lh-snug);
+  letter-spacing: var(--ts-tracking-wide);
+  text-transform: uppercase;
+  color: var(--ts-fg-strong);
+}
+
+.ts-product-code {
+  font-family: var(--ts-font-display);
+  font-size: var(--ts-text-32);
+  font-weight: var(--ts-weight-bold);
+  letter-spacing: var(--ts-tracking-tight);
+  color: var(--ts-fg-strong);
+}
+
+.ts-eyebrow {
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-10);
+  font-weight: var(--ts-weight-bold);
+  line-height: 1;
+  letter-spacing: var(--ts-tracking-wider);
+  text-transform: uppercase;
+  color: var(--ts-fg-accent);
+}
+
+.ts-spine {
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-10);
+  font-weight: var(--ts-weight-regular);
+  letter-spacing: var(--ts-tracking-wider);
+  text-transform: uppercase;
+  color: var(--ts-fg-muted);
+}
+
+.ts-body {
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-16);
+  font-weight: var(--ts-weight-regular);
+  line-height: var(--ts-lh-relaxed);
+  color: var(--ts-fg);
+}
+
+.ts-body-sm {
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-14);
+  line-height: var(--ts-lh-normal);
+  color: var(--ts-fg);
+}
+
+.ts-caption {
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-10);
+  line-height: var(--ts-lh-normal);
+  letter-spacing: var(--ts-tracking-wide);
+  color: var(--ts-fg-muted);
+  text-transform: uppercase;
+}
+
+.ts-mono {
+  font-family: var(--ts-font-mono);
+  font-size: var(--ts-text-14);
+  color: var(--ts-fg);
+}
+
+/* =============================================================
+   PRIMITIVES
+   ============================================================= */
+
+.ts-rule-gold {
+  height: var(--ts-rule-thick);
+  background: var(--ts-gold-500);
+  border: 0;
+  width: 48px;
+  margin: var(--ts-space-3) 0;
+}
+
+.ts-pillar-rule {
+  border-left: var(--ts-rule-thick) solid var(--ts-gold-500);
+  padding-left: var(--ts-space-4);
+}
+
+::selection { background: var(--ts-selection-bg); color: var(--ts-fg-strong); }
+:focus-visible { outline: 2px solid var(--ts-focus-ring); outline-offset: 2px; }

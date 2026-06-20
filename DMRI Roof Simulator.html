@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMRI Rooftop Operation — UT-230 Simulator</title>
+<style>
+  :root{
+    --gold:#ECB000; --gold-bright:#FEDA48; --gold-deep:#B47C01;
+    --olive:#3E2D01; --ink:#0d0a04; --paper:#FAFAF7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;overflow:hidden;background:#0d0a04;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  #game{position:fixed;inset:0;display:block;cursor:crosshair;}
+  #grade{position:fixed;inset:0;pointer-events:none;z-index:9;
+    background:linear-gradient(rgba(58,86,66,0.05),rgba(58,86,66,0.05)),
+    radial-gradient(125% 110% at 50% 42%, rgba(0,0,0,0) 55%, rgba(8,14,10,0.40) 100%);}
+  #fade{position:fixed;inset:0;pointer-events:none;z-index:18;background:#060503;opacity:0;transition:opacity 0.45s ease;}
+  #fade.on{opacity:1;}
+  .serif{font-family:Georgia,"Times New Roman",serif;}
+
+  /* ---------- crosshair + progress ring ---------- */
+  #xhair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:10;}
+  #xhair .dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(255,255,255,0.9);}
+  #xhair .arm{position:absolute;background:rgba(255,255,255,0.85);}
+  #xhair .arm.n{left:-1px;top:-14px;width:2px;height:8px;}
+  #xhair .arm.s{left:-1px;top:6px;width:2px;height:8px;}
+  #xhair .arm.w{left:-14px;top:-1px;width:8px;height:2px;}
+  #xhair .arm.e{left:6px;top:-1px;width:8px;height:2px;}
+  #xhair.hot .dot,#xhair.hot .arm{background:var(--gold-bright);}
+  #ring{position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;z-index:10;transform:rotate(-90deg);opacity:0;}
+  #ring circle{fill:none;stroke-width:4;}
+  #ring .bg{stroke:rgba(255,255,255,0.18);}
+  #ring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;}
+
+  /* ---------- HUD panels ---------- */
+  .hud{position:fixed;z-index:11;pointer-events:none;color:#f3ead2;}
+  #hudTop{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;}
+  #objective{max-width:380px;background:rgba(13,10,4,0.72);border:1px solid rgba(236,176,0,0.35);border-left:3px solid var(--gold);padding:12px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  #objStep{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright);}
+  #objText{font-size:14px;margin-top:4px;line-height:1.45;}
+  #objCount{font-size:12px;color:#cdbd96;margin-top:4px;font-variant-numeric:tabular-nums;}
+  #statusBox{text-align:right;background:rgba(13,10,4,0.72);border:1px solid rgba(236,176,0,0.35);padding:10px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  #timer{font-size:22px;font-variant-numeric:tabular-nums;color:#fff;}
+  #score{font-size:12px;color:var(--gold-bright);margin-top:2px;font-variant-numeric:tabular-nums;}
+  #brandTag{font-size:9px;letter-spacing:0.14em;color:#cdbd96;margin-top:6px;text-transform:uppercase;}
+
+  /* ---------- prompt ---------- */
+  #prompt{left:50%;top:58%;transform:translateX(-50%);font-size:13px;background:rgba(13,10,4,0.78);border:1px solid rgba(236,176,0,0.4);padding:7px 14px;border-radius:3px;opacity:0;transition:opacity 0.15s;}
+  #prompt b{color:var(--gold-bright);}
+
+  /* ---------- feed ---------- */
+  #feed{left:22px;bottom:108px;display:flex;flex-direction:column-reverse;gap:5px;max-width:340px;}
+  #feed div{background:rgba(13,10,4,0.66);border-left:2px solid var(--gold);padding:5px 10px;font-size:12px;opacity:1;transition:opacity 0.6s;}
+  #feed div span{color:var(--gold-bright);font-variant-numeric:tabular-nums;margin-left:8px;}
+
+  /* ---------- inventory ---------- */
+  #inv{left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;}
+  .slot{width:118px;background:rgba(13,10,4,0.72);border:1px solid rgba(255,255,255,0.16);padding:7px 9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .slot .k{font-size:10px;color:#9a8c66;font-variant-numeric:tabular-nums;}
+  .slot .n{font-size:11px;margin-top:2px;color:#e8ddc0;line-height:1.25;}
+  .slot.active{border-color:var(--gold);background:rgba(62,45,1,0.78);box-shadow:0 0 0 1px rgba(236,176,0,0.35);}
+  .slot.active .k{color:var(--gold-bright);}
+  .slot.done .n{color:#7a6f55;text-decoration:line-through;}
+
+  /* ---------- right readouts: gauge + supplies ---------- */
+  #rightHud{right:22px;bottom:92px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+  #gauge{width:150px;background:rgba(13,10,4,0.72);border:1px solid rgba(236,176,0,0.35);padding:10px 12px;display:none;}
+  #gauge.show{display:block;}
+  #gauge .lbl{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#cdbd96;}
+  #gaugeDial{position:relative;width:120px;height:64px;margin:8px auto 0;overflow:hidden;}
+  #gaugeDial .face{position:absolute;inset:0 0 -56px 0;border-radius:50%;border:2px solid rgba(255,255,255,0.25);
+    background:conic-gradient(from 230deg at 50% 100%, #1c1408 0deg, #1c1408 18deg, rgba(236,176,0,0.30) 18deg, rgba(236,176,0,0.30) 75deg, rgba(46,158,84,0.45) 75deg, rgba(46,158,84,0.45) 96deg, rgba(190,60,40,0.5) 96deg, rgba(190,60,40,0.5) 100deg, #1c1408 100deg);}
+  #needle{position:absolute;left:50%;bottom:0;width:2px;height:54px;background:#fff;transform-origin:50% 100%;transform:rotate(-80deg);}
+  #gaugeVal{text-align:center;font-size:11px;color:var(--gold-bright);margin-top:4px;font-variant-numeric:tabular-nums;}
+  #supplies{background:rgba(13,10,4,0.72);border:1px solid rgba(255,255,255,0.16);padding:8px 12px;text-align:right;}
+  #supplies .row{font-size:12px;color:#e8ddc0;font-variant-numeric:tabular-nums;}
+  #supplies .row b{color:var(--gold-bright);font-size:16px;font-weight:600;}
+  #supplies .cap{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8c66;}
+
+  /* ---------- meter readout ---------- */
+  #meterRead{left:50%;top:64%;transform:translateX(-50%);display:none;background:rgba(13,10,4,0.8);border:1px solid rgba(236,176,0,0.4);padding:8px 16px;text-align:center;}
+  #meterRead.show{display:block;}
+  #meterRead .v{font-size:20px;color:var(--gold-bright);font-variant-numeric:tabular-nums;}
+  #meterRead .l{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#cdbd96;}
+
+  /* ---------- overlays ---------- */
+  .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(8,6,2,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .panel{width:min(620px,92vw);background:linear-gradient(165deg,#1a1306 0%,#0d0a04 100%);border:1px solid rgba(236,176,0,0.45);border-top:3px solid var(--gold);padding:36px 42px;color:#f3ead2;}
+  .panel .eyebrow{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-bright);}
+  .panel h1{font-family:Georgia,serif;font-size:30px;font-weight:700;margin:8px 0 4px;color:#fff;letter-spacing:-0.01em;}
+  .panel h1 .code{color:var(--gold);}
+  .panel p.sub{font-size:13.5px;line-height:1.6;color:#cdbd96;margin-top:8px;}
+  .steps{margin:20px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;}
+  .steps div{font-size:12.5px;color:#e8ddc0;border-left:2px solid rgba(236,176,0,0.5);padding-left:9px;}
+  .steps div b{color:var(--gold-bright);font-variant-numeric:tabular-nums;margin-right:5px;}
+  .keys{margin-top:18px;display:flex;flex-wrap:wrap;gap:7px;}
+  .keys span{font-size:11px;color:#cdbd96;border:1px solid rgba(255,255,255,0.2);padding:4px 9px;border-radius:3px;background:rgba(255,255,255,0.04);}
+  .keys span b{color:#fff;}
+  .btn{display:inline-block;margin-top:24px;background:var(--gold);color:#231a02;border:none;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:13px 30px;cursor:pointer;font-family:inherit;}
+  .btn:hover{background:#d9a510;}
+  .btn.ghost{background:transparent;color:var(--gold-bright);border:1px solid rgba(236,176,0,0.5);margin-left:10px;}
+  .panel a.back{display:inline-block;margin-top:14px;font-size:11px;color:#9a8c66;text-decoration:none;}
+  .panel a.back:hover{color:var(--gold-bright);}
+  #pause,#complete{display:none;}
+  #pause.show,#complete.show{display:flex;}
+  .stats{margin-top:18px;border-top:1px solid rgba(236,176,0,0.3);padding-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .stats .s .v{font-size:24px;font-family:Georgia,serif;color:var(--gold-bright);font-variant-numeric:tabular-nums;}
+  .stats .s .l{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#9a8c66;margin-top:3px;}
+  #rank{margin-top:16px;font-size:13px;color:#e8ddc0;}
+  #rank b{color:var(--gold-bright);}
+
+  #backLink{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:12;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(243,234,210,0.6);text-decoration:none;pointer-events:auto;}
+  #backLink:hover{color:var(--gold-bright);}
+
+  /* ---------- touch controls ---------- */
+  #touchUI{display:none;}
+  body.touch #touchUI{display:block;}
+  #stick{position:fixed;left:26px;bottom:90px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(13,10,4,0.4);z-index:15;}
+  #stickKnob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(236,176,0,0.5);}
+  #actBtn{position:fixed;right:30px;bottom:120px;width:84px;height:84px;border-radius:50%;border:1px solid rgba(236,176,0,0.6);background:rgba(62,45,1,0.7);color:var(--gold-bright);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;z-index:15;}
+  body.touch #inv .slot{pointer-events:auto;}
+  @media (max-width:760px){
+    .slot{width:64px;}
+    .slot .n{display:none;}
+    #feed{display:none;}
+    #objective{max-width:230px;padding:9px 12px;}
+    #objText{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+<div id="grade"></div>
+<div id="fade"></div>
+
+<a id="backLink" href="Touchstone RDWM by UT-230 - Liquid Glass.html" data-gi="ui.exit">Touchstone / Exit to product page</a>
+
+<div id="xhair"><span class="dot"></span><span class="arm n"></span><span class="arm s"></span><span class="arm w"></span><span class="arm e"></span></div>
+<svg id="ring" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"></circle><circle class="fg" cx="32" cy="32" r="26"></circle></svg>
+
+<div class="hud" id="hudTop">
+  <div id="objective">
+    <div id="objStep" data-gi="ph.observe">Phase 1 / 7 — Observe</div>
+    <div id="objText" data-gi="txt.observe">Water is coming through the ceiling. Log each active leak point with the moisture meter.</div>
+    <div id="objCount">0 / 3 leak points logged</div>
+  </div>
+  <div id="statusBox">
+    <div id="timer">0:00</div>
+    <div id="score">SCORE 0</div>
+    <div id="brandTag">Touchstone DMRI / UT-230</div>
+  </div>
+</div>
+
+<div class="hud" id="prompt"></div>
+
+<div class="hud" id="meterRead"><div class="v">12%</div><div class="l" data-gi="ui.moisture">Moisture</div></div>
+
+<div class="hud" id="feed"></div>
+
+<div class="hud" id="rightHud">
+  <div id="gauge">
+    <div class="lbl" data-gi="ui.injPressure">Injection pressure</div>
+    <div id="gaugeDial"><div class="face"></div><div id="needle"></div></div>
+    <div id="gaugeVal">0 bar</div>
+  </div>
+  <div id="supplies">
+    <div class="row"><b id="resinCt">9</b> <span data-gi="ui.cartridge">× UT-230 cartridge</span></div>
+    <div class="row"><b id="packerCt">9</b> <span data-gi="ui.packerSupply">× injection packer</span></div>
+    <div class="cap" data-gi="ui.resinMix">2K PU resin / mix 1:1</div>
+  </div>
+</div>
+
+<div class="hud" id="inv"></div>
+
+<div id="touchUI">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <button id="actBtn" type="button" data-gi="ui.act">Act</button>
+</div>
+
+<div class="overlay" id="briefing">
+  <div class="panel">
+    <div class="eyebrow" data-gi="brief.eyebrow">Operation briefing — Top floor, Block C</div>
+    <h1><span class="code">DMRI</span> <span data-gi="brief.title">Rooftop Operation</span></h1>
+    <p class="sub" data-gi="brief.sub">You start in the top-floor living room: water is dripping from the ceiling into buckets. Nothing on the roof is broken to the eye — only standing water and a damp patch betray the failed membrane. Log the leak points, take the stairwell up, and execute the full Damaged Membrane Regeneration by Injection procedure with UT-230: nine holes in a checkerboard grid across a Ø3 m zone — without removing a single tile.</p>
+    <div class="steps">
+      <div><b>01</b><span data-gi="brief.s1">Observe — log the ceiling leak points in the room</span></div>
+      <div><b>02</b><span data-gi="brief.s2">Take the stairs to the roof; survey the damp zones</span></div>
+      <div><b>03</b><span data-gi="brief.s3">Mark a Ø3 m checkerboard grid of drill points</span></div>
+      <div><b>04</b><span data-gi="brief.s4">Drill ∅10 mm holes — plumb, 90° to the floor</span></div>
+      <div><b>05</b><span data-gi="brief.s5">Seat and crank the injection packers tight</span></div>
+      <div><b>06</b><span data-gi="brief.s6">Inject UT-230 until backflow at the next packer</span></div>
+      <div><b>07</b><span data-gi="brief.s7">Back the packers out and fill holes with mortar</span></div>
+    </div>
+    <div class="keys">
+      <span><b>W A S D</b> <span data-gi="keys.move">move</span></span>
+      <span><b>Mouse</b> <span data-gi="keys.look">free look</span></span>
+      <span><b>Hold LMB</b> <span data-gi="keys.use">use tool</span></span>
+      <span><b>1–5</b> <span data-gi="keys.tools">tools</span></span>
+      <span><b>Shift</b> <span data-gi="keys.run">run</span></span>
+      <span><b>M</b> <span data-gi="keys.mute">mute</span></span>
+      <span><b>Esc</b> <span data-gi="keys.pause">pause</span></span>
+    </div>
+    <button class="btn" id="startBtn" type="button" data-gi="brief.start">Begin operation</button>
+    <br><a class="back" href="Touchstone RDWM by UT-230 - Liquid Glass.html" data-gi="ui.back">← Back to UT-230 product page</a>
+  </div>
+</div>
+
+<div class="overlay" id="pause">
+  <div class="panel">
+    <div class="eyebrow" data-gi="pause.eyebrow">Operation paused</div>
+    <h1 data-gi="pause.title">On standby</h1>
+    <p class="sub" data-gi="pause.sub">The site is waiting. Resume to continue the injection sequence.</p>
+    <button class="btn" id="resumeBtn" type="button" data-gi="pause.resume">Resume</button>
+    <button class="btn ghost" id="restartBtn" type="button" data-gi="pause.restart">Restart</button>
+    <br><a class="back" href="Touchstone RDWM by UT-230 - Liquid Glass.html" data-gi="ui.back">← Back to UT-230 product page</a>
+  </div>
+</div>
+
+<div class="overlay" id="complete">
+  <div class="panel">
+    <div class="eyebrow" data-gi="done.eyebrow">Operation report</div>
+    <h1><span data-gi="done.title1">Membrane </span><span class="code" data-gi="done.title2">regenerated</span></h1>
+    <p class="sub" data-gi="done.sub">Resin has dispersed across the membrane interface and cured into a continuous elastic barrier. Leak sealed — no tiles removed, no occupants displaced.</p>
+    <div class="stats">
+      <div class="s"><div class="v" id="stTime">—</div><div class="l" data-gi="done.time">Time</div></div>
+      <div class="s"><div class="v" id="stScore">—</div><div class="l" data-gi="done.score">Score</div></div>
+      <div class="s"><div class="v" id="stBest">—</div><div class="l" data-gi="done.best">Best time</div></div>
+    </div>
+    <div id="rank"><span data-gi="done.crew">Crew rating: </span><b id="rankName">Certified applicator</b></div>
+    <button class="btn" id="againBtn" type="button" data-gi="done.again">Run it again</button>
+    <br><a class="back" href="Touchstone RDWM by UT-230 - Liquid Glass.html" data-gi="ui.back">← Back to UT-230 product page</a>
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
+<script src="dmri-i18n.js"></script>
+<script src="dmri-game-world.js"></script>
+<script src="dmri-game-room.js"></script>
+<script src="dmri-game.js"></script>
+</body>
+</html>
