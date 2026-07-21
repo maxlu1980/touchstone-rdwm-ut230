@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="ext-resource-dependency" content="assets/lg-displacement.png" data-resource-id="lgDisplacement" />
@@ -12,6 +10,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="touchstone-tokens.css">
 <link rel="stylesheet" href="liquid-glass.css">
+<style>
+/* ============================================================
+   RESPONSIVE OPERATION PASS — mobile nav, touch targets,
+   quotation fit (glass-styled to match liquid-glass.css)
+   ============================================================ */
+.nav-menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:auto;margin-right:8px;flex-shrink:0;
+  background:rgba(255,255,255,0.35);border:1px solid rgba(62,45,1,0.18);border-radius:12px;color:var(--text);cursor:pointer;font-size:17px;line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.7);}
+nav.lg-dark .nav-menu-btn{background:rgba(255,255,255,0.10);border-color:rgba(254,218,72,0.28);color:var(--olive-200);}
+@media (max-width:1180px){.nav-menu-btn{display:inline-flex;}}
+nav.nav-open .nav-links{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;
+  background:rgba(255,255,255,0.82);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
+  border:1px solid rgba(62,45,1,0.15);border-radius:18px;box-shadow:0 24px 48px -28px rgba(62,45,1,0.4);
+  padding:10px 14px;gap:2px;max-height:calc(100vh - 90px);overflow-y:auto;z-index:120;}
+nav.nav-open .nav-links a{padding:12px 10px;font-size:13px;border-bottom:1px dashed rgba(62,45,1,0.12);border-radius:10px;}
+nav.nav-open .nav-links a:last-child{border-bottom:none;}
+
+@media (pointer:coarse){
+  .lang-btn{padding:10px 9px;}
+  .mech3d-mark{font-size:11px;padding:6px 10px;top:-16px;}
+  .mech3d-scrub{height:30px;}
+  .quotation-section input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  .quotation-section select,
+  .quotation-section textarea{font-size:16px !important;}   /* below 16px iOS auto-zooms on focus */
+}
+
+/* quotation: A4 sheet scales to fit its frame (JS sets --a4-fit) */
+.q-a4{zoom:var(--a4-fit,1);}
+@media (max-width:1180px){
+  body .quotation-section .q-form{position:static;max-height:none;overflow:visible;padding-right:0;}
+}
+
+/* tap-to-load poster button for the 3D model viewer on mobile */
+#m3dLoadBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  background:var(--accent2);color:var(--olive);border:none;border-radius:14px;padding:14px 26px;
+  font-family:var(--ts-font-sans);font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 12px 30px -12px rgba(236,176,0,0.7), inset 0 1px 0 rgba(255,255,255,0.5);}
+</style>
 </head>
 <body>
 
@@ -39,6 +75,7 @@
     <a href="#compare" data-i18n="nav.cmp"></a>
     <a href="DMRI Roof Simulator.html" class="nav-sim">Simulator</a>
   </div>
+  <button class="nav-menu-btn" id="navMenuBtn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   <div class="lang-switcher">
     <button class="lang-btn active" data-lang="en" title="English">English</button>
     <button class="lang-btn" data-lang="zh" title="Traditional Chinese">繁體中文</button>
@@ -481,7 +518,7 @@
       <a class="practice-btn" href="DMRI Roof Simulator.html">
         <span data-i18n="game.btn">Play DMRI Rooftop Operation ↗</span>
       </a>
-      <div class="practice-hint" data-i18n="game.hint">Opens in a new window · WASD + mouse · ~10 min</div>
+      <div class="practice-hint" data-i18n="game.hint">Opens in a new window · WASD + mouse or touch · ~10 min</div>
     </div>
   </div>
 </div>
@@ -568,7 +605,7 @@
 <footer>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:540px;">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
-      <img src="assets/logo-mark-transparent.png" alt="Touchstone mark" style="height:30px;">
+      <img src="assets/logo-mark-transparent.png" alt="Touchstone mark" style="height:30px;width:auto;" width="108" height="120" loading="lazy" decoding="async">
       <span class="foot-brand">TOUCHSTONE</span>
     </div>
     <p class="foot-brand" style="font-size:13px;" data-i18n="footer.company"></p>
@@ -691,7 +728,7 @@ const T = {
     "m3d.label":"3D Inspection","m3d.title":"Interactive 3D inspection","m3d.sub":"Drag to rotate, scroll to zoom, Shift+drag to pan. Inspect a photogrammetry scan of a cracked concrete structure and packer detail from any angle.",
     "m3d.tabA":"A · Structure","m3d.tabB":"B · Packer detail",
     "m3d.hint":"Drag · Scroll · Shift+Drag","m3d.open":"Open full screen ↗",
-    "game.label":"Hands-on Training","game.title":"Practise the procedure","game.desc":"Step into a first-person site simulation: trace the ceiling leak, climb to the roof, and complete the full DMRI injection sequence — survey, mark, drill, pack, inject and seal — with your own hands.","game.btn":"Play DMRI Rooftop Operation ↗","game.hint":"WASD + mouse · ~10 min · return link inside",
+    "game.label":"Hands-on Training","game.title":"Practise the procedure","game.desc":"Step into a first-person site simulation: trace the ceiling leak, climb to the roof, and complete the full DMRI injection sequence — survey, mark, drill, pack, inject and seal — with your own hands.","game.btn":"Play DMRI Rooftop Operation ↗","game.hint":"Opens in a new window · WASD + mouse or touch · ~10 min",
     "m3d.co1.t":"Locate the leak","m3d.co1.d":"Find cracks and seepage on the negative (underside) face and project them to the surface above.",
     "m3d.co2.t":"Set the matrix","m3d.co2.d":"Lay out a checkerboard of packer holes 30–60 cm apart over a 3 m radius around the leak.",
     "m3d.co3.t":"Verify the seal","m3d.co3.d":"Resin spilling from neighbouring packers confirms the membrane plane is continuously filled.",
@@ -768,7 +805,7 @@ const T = {
     "m3d.label":"3D 實地診查","m3d.title":"互動式 3D 診查","m3d.sub":"拖曳旋轉、滾輪縮放、Shift+拖曳平移。以實體掃描的 3D 模型從任意角度觀察開裂混凝土結構與封塞細部。",
     "m3d.tabA":"A · 結構","m3d.tabB":"B · 封塞細部",
     "m3d.hint":"拖曳 · 滾輪 · Shift+拖曳","m3d.open":"全螢幕顯示 ↗",
-    "game.label":"實作訓練","game.title":"親手演練施工程序","game.desc":"進入第一人稱工地模擬：從天花板漏水點開始追查，登上屋頂，親手完成 DMRI 注入全流程——探測、放樣、鑽孔、封塞、注入與封孔。","game.btn":"開始 DMRI 屋頂作業 ↗","game.hint":"WASD + 滑鼠 · 約 10 分鐘 · 內有返回連結",
+    "game.label":"實作訓練","game.title":"親手演練施工程序","game.desc":"進入第一人稱工地模擬：從天花板漏水點開始追查，登上屋頂，親手完成 DMRI 注入全流程——探測、放樣、鑽孔、封塞、注入與封孔。","game.btn":"開始 DMRI 屋頂作業 ↗","game.hint":"另開視窗 · WASD+滑鼠 或 觸控操作 · 約 10 分鐘",
     "m3d.co1.t":"確認滲漏位置","m3d.co1.d":"於背水面（下方）找出裂縫與滲漏點，並投影至上方表面。",
     "m3d.co2.t":"佈設矩陣孔位","m3d.co2.d":"以漏水點為中心、半徑 3 m 範圍內，佈設孔距 30–60 cm 的棋盤式封塞孔。",
     "m3d.co3.t":"確認止水效果","m3d.co3.d":"樹脂自相鄰封塞溢出，即確認防水膜層位已連續充填。",
@@ -845,7 +882,7 @@ const T = {
     "m3d.label":"3D インスペクション","m3d.title":"インタラクティブ 3D インスペクション","m3d.sub":"ドラッグで回転、スクロールでズーム、Shift+ドラッグで移動。ひび割れたコンクリート構造とパッカー詳細をあらゆる角度から確認できます。",
     "m3d.tabA":"A · 構造","m3d.tabB":"B · パッカー詳細",
     "m3d.hint":"ドラッグ · スクロール · Shift+ドラッグ","m3d.open":"全画面表示 ↗",
-    "game.label":"ハンズオン訓練","game.title":"手順をシミュレーションで練習","game.desc":"一人称視点の現場シミュレーションで、天井の漏水確認から屋上での DMRI 注入工程（調査・マーキング・穿孔・パッカー・注入・仕上げ）まで一通り体験できます。","game.btn":"DMRI 屋上オペレーションを開始 ↗","game.hint":"WASD + マウス · 約10分 · 戻りリンクあり",
+    "game.label":"ハンズオン訓練","game.title":"手順をシミュレーションで練習","game.desc":"一人称視点の現場シミュレーションで、天井の漏水確認から屋上での DMRI 注入工程（調査・マーキング・穿孔・パッカー・注入・仕上げ）まで一通り体験できます。","game.btn":"DMRI 屋上オペレーションを開始 ↗","game.hint":"別ウィンドウで開く · WASD+マウス／タッチ操作 · 約10分",
     "m3d.co1.t":"漏水位置の特定","m3d.co1.d":"背面（下面）のひび割れや漏水点を見つけ、上面に投影します。",
     "m3d.co2.t":"マトリックスを設定","m3d.co2.d":"漏水点を中心に半径3m、間隔30–60cmの碁盤目状にパッカー孔を配置します。",
     "m3d.co3.t":"止水を確認","m3d.co3.d":"隣接パッカーから樹脂が溢れ出れば、防水膜の層位が連続充填された証です。",
@@ -922,7 +959,7 @@ const T = {
     "m3d.label":"Kiểm tra 3D","m3d.title":"Kiểm tra 3D tương tác","m3d.sub":"Kéo để xoay, cuộn để phóng, Shift+kéo để di chuyển. Quan sát mô hình quét kết cấu bê tông nứt và chi tiết packer từ mọi góc.",
     "m3d.tabA":"A · Kết cấu","m3d.tabB":"B · Chi tiết packer",
     "m3d.hint":"Kéo · Cuộn · Shift+Kéo","m3d.open":"Mở toàn màn hình ↗",
-    "game.label":"Thực hành","game.title":"Luyện tập quy trình","game.desc":"Bước vào mô phỏng công trường góc nhìn thứ nhất: lần theo điểm rò trên trần, lên mái và tự tay hoàn thành toàn bộ trình tự bơm DMRI — khảo sát, đánh dấu, khoan, đặt packer, bơm và trám.","game.btn":"Chơi DMRI Rooftop Operation ↗","game.hint":"WASD + chuột · ~10 phút · có liên kết quay lại",
+    "game.label":"Thực hành","game.title":"Luyện tập quy trình","game.desc":"Bước vào mô phỏng công trường góc nhìn thứ nhất: lần theo điểm rò trên trần, lên mái và tự tay hoàn thành toàn bộ trình tự bơm DMRI — khảo sát, đánh dấu, khoan, đặt packer, bơm và trám.","game.btn":"Chơi DMRI Rooftop Operation ↗","game.hint":"Mở cửa sổ mới · WASD + chuột hoặc cảm ứng · ~10 phút",
     "m3d.co1.t":"Xác định điểm rò","m3d.co1.d":"Tìm vết nứt và thấm ở mặt âm (mặt dưới) rồi chiếu lên bề mặt phía trên.",
     "m3d.co2.t":"Bố trí ma trận","m3d.co2.d":"Bố trí các lỗ packer dạng bàn cờ, cách nhau 30–60 cm trong bán kính 3 m quanh điểm rò.",
     "m3d.co3.t":"Kiểm chứng độ kín","m3d.co3.d":"Nhựa tràn ra từ các packer lân cận xác nhận cao độ màng đã được lấp đầy liên tục.",
@@ -999,7 +1036,7 @@ const T = {
     "m3d.label":"Pemeriksaan 3D","m3d.title":"Pemeriksaan 3D interaktif","m3d.sub":"Seret untuk putar, tatal untuk zum, Shift+seret untuk alih. Periksa imbasan struktur konkrit retak dan butiran packer dari sebarang sudut.",
     "m3d.tabA":"A · Struktur","m3d.tabB":"B · Butiran packer",
     "m3d.hint":"Seret · Tatal · Shift+Seret","m3d.open":"Buka skrin penuh ↗",
-    "game.label":"Latihan Praktikal","game.title":"Berlatih prosedur","game.desc":"Masuki simulasi tapak orang pertama: jejak kebocoran siling, naik ke bumbung dan lengkapkan keseluruhan urutan suntikan DMRI — tinjau, tanda, gerudi, packer, suntik dan kambus.","game.btn":"Main DMRI Rooftop Operation ↗","game.hint":"WASD + tetikus · ~10 minit · pautan kembali disediakan",
+    "game.label":"Latihan Praktikal","game.title":"Berlatih prosedur","game.desc":"Masuki simulasi tapak orang pertama: jejak kebocoran siling, naik ke bumbung dan lengkapkan keseluruhan urutan suntikan DMRI — tinjau, tanda, gerudi, packer, suntik dan kambus.","game.btn":"Main DMRI Rooftop Operation ↗","game.hint":"Tetingkap baharu · WASD + tetikus atau sentuhan · ~10 min",
     "m3d.co1.t":"Kesan kebocoran","m3d.co1.d":"Cari retak dan resapan pada muka negatif (bawah) dan unjurkannya ke permukaan atas.",
     "m3d.co2.t":"Tetapkan matriks","m3d.co2.d":"Susun lubang packer corak papan dam, 30–60 cm jarak, dalam jejari 3 m sekeliling bocor.",
     "m3d.co3.t":"Sahkan kedap","m3d.co3.d":"Resin melimpah dari packer berjiran mengesahkan aras membran telah diisi berterusan.",
@@ -1780,8 +1817,18 @@ function m3dLoad(m, force) {
 }
 // Initialize the visible frame only once the stage is actually on screen —
 // WebGL viewers can fail to boot when lazy-loaded off-screen or hidden.
+// Mobile/tablet: the third-party viewer pulls its own three.js runtime plus a
+// multi-MB model and opens another WebGL context — make it tap-to-load there.
 const m3dStageEl = document.querySelector('.m3d-stage');
-if (m3dStageEl && 'IntersectionObserver' in window) {
+const M3D_DESK = !(window.matchMedia &&
+  (matchMedia('(max-width: 1024px)').matches || matchMedia('(pointer: coarse)').matches));
+if (m3dStageEl && !M3D_DESK) {
+  const pb = document.createElement('button');
+  pb.id = 'm3dLoadBtn'; pb.type = 'button';
+  pb.innerHTML = '▶&nbsp;&nbsp;Load 3D model / 載入 3D 模型';
+  m3dStageEl.appendChild(pb);
+  pb.addEventListener('click', () => { pb.remove(); m3dLoad(m3dCurrent); });
+} else if (m3dStageEl && 'IntersectionObserver' in window) {
   const m3dObs = new IntersectionObserver(entries => {
     if (entries[0].isIntersecting) { m3dLoad(m3dCurrent); m3dObs.disconnect(); }
   }, { rootMargin: '300px' });
@@ -1797,6 +1844,8 @@ document.querySelectorAll('.m3d-tab').forEach(btn => {
     document.querySelectorAll('.m3d-frame-wrap').forEach(w => {
       w.style.display = (w.dataset.active === m) ? 'block' : 'none';
     });
+    const poster = document.getElementById('m3dLoadBtn');
+    if (poster) poster.remove();   // switching tabs counts as the load gesture
     m3dLoad(m); // load on first activation, while visible
     const open = document.getElementById('m3dOpen');
     if (open) open.href = M3D_URLS[m];
@@ -1807,6 +1856,54 @@ if (m3dReloadBtn) m3dReloadBtn.addEventListener('click', () => m3dLoad(m3dCurren
 
 document.documentElement.style.setProperty('--step-w', (TWEAK_DEFAULTS.stepw || 307) + 'px');
 applyLanguage(initLang);
+
+// ===== MOBILE NAV MENU =====
+(function () {
+  const nav = document.querySelector('nav');
+  const btn = document.getElementById('navMenuBtn');
+  if (!nav || !btn) return;
+  function close() {
+    nav.classList.remove('nav-open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '☰';
+  }
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = nav.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('nav-open') && !nav.contains(e.target)) close();
+  });
+})();
+
+// ===== QUOTATION A4 PREVIEW — scale to fit the frame =====
+// The A4 sheet is a fixed 794px; on anything narrower than ~1500px the frame
+// can't hold it and the user had to pan sideways. --a4-fit zooms it to fit
+// (zoom, not transform, so layout follows; the print window is unaffected).
+(function () {
+  function fitA4() {
+    const f = document.querySelector('.q-a4-frame');
+    const s = document.querySelector('.q-a4');
+    if (!f || !s) return;
+    const cs = getComputedStyle(f);
+    const avail = f.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const z = Math.min(1, avail / 794);
+    document.documentElement.style.setProperty('--a4-fit', z.toFixed(4));
+  }
+  window.addEventListener('resize', fitA4);
+  const t = setInterval(() => {
+    const f = document.querySelector('.q-a4-frame');
+    if (f) {
+      clearInterval(t);
+      fitA4();
+      if (window.ResizeObserver) new ResizeObserver(fitA4).observe(f);
+    }
+  }, 400);
+  setTimeout(() => clearInterval(t), 15000);
+})();
 
 // ===== LIQUID GLASS: realtime pointer-interactive material =====
 // 1) --lg-px/--lg-py: a specular light source pinned to the cursor, painted

@@ -10,11 +10,14 @@
    - Glossy amber resin: MeshPhysicalMaterial w/ clearcoat, irregular pool
      edge, hanging cured drips under the membrane seam
    Timeline / UI / camera path / i18n logic unchanged from v2. */
-(function init() {
+function mech3dInit() {
   'use strict';
   if (typeof THREE === 'undefined') return;
   var host = document.getElementById('mech3d');
   if (!host) return;
+  // quality tier: phones get half-res shadows, hard PCF and a lower DPR cap
+  var lowGPU = window.innerWidth < 760;
+  var maxDpr = lowGPU ? 1.5 : 2;
 
   var DUR = 30;
   var STEP_T = [0.44, 0.57, 0.69, 0.80];
@@ -439,18 +442,18 @@
     // blocked"). Don't abort the script — retry init when a context slot likely frees up so the
     // scene self-heals. (We bail before any event listeners are bound, so no double-bind.)
     var tries = (host.__glTries = (host.__glTries || 0) + 1);
-    if (tries <= 12) setTimeout(init, 900);
+    if (tries <= 12) setTimeout(mech3dInit, 900);
     if (tries === 1) {
-      var reinit = function () { if (!host.__glOK) init(); };
+      var reinit = function () { if (!host.__glOK) mech3dInit(); };
       document.addEventListener('visibilitychange', reinit);
       window.addEventListener('focus', reinit);
     }
     return;
   }
   host.__glOK = true;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = lowGPU ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
@@ -496,7 +499,7 @@
   canvas.addEventListener('webglcontextrestored', function () {
     try {
       ctxLost = false;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       buildEnv();
       scene.traverse(function (o) {
         if (!o.material) return;
@@ -517,7 +520,7 @@
   scene.add(new THREE.AmbientLight(0x4a4238, 0.30));
   var key = new THREE.SpotLight(0xffd9a0, 1.35, 0, Math.PI / 4.6, 0.5, 1);
   key.position.set(7, 9, 7); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(lowGPU ? 1024 : 2048, lowGPU ? 1024 : 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
   scene.add(key);
   var rim = new THREE.DirectionalLight(0x8aa0c0, 0.40);
   rim.position.set(-6, 4, -5);
@@ -1688,6 +1691,10 @@
   }
   new ResizeObserver(resize).observe(host);
   resize();
+  // prime one frame so the canvas is never blank while scrolling into view
+  // (also warms shader compilation during load instead of on first scroll)
+  apply(T, 0);
+  renderer.render(scene, camera);
 
   var saveTick = 0, lastSecond = -1;
   function loop(ts) {
@@ -1695,6 +1702,7 @@
     if (lastFrame === null) lastFrame = ts;
     var dt = Math.min((ts - lastFrame) / 1000, 0.1);
     lastFrame = ts;
+    if (!visible) return;   // fully idle while the section is off screen
     if (playing) {
       T += dt / DUR;
       dragYaw *= Math.pow(0.2, dt); dragPitch *= Math.pow(0.2, dt);
@@ -1709,11 +1717,22 @@
       host.setAttribute('data-screen-label', 'Mechanism 3D t=' + sec + 's');
     }
     updateCaption(T);
-    if (!visible && started) return;
     if (ctxLost || renderer.getContext().isContextLost()) return;  // skip drawing on a dead context
     apply(T, ts / 1000);
     renderer.render(scene, camera);
   }
   scrub.value = Math.round(T * 1000);
   requestAnimationFrame(loop);
+}
+
+// Build the scene only when the user approaches the section — the procedural
+// texture/normal-map generation is heavy main-thread work best kept off page load.
+(function () {
+  var host = document.getElementById('mech3d');
+  if (!host) return;
+  if (!('IntersectionObserver' in window)) { mech3dInit(); return; }
+  var io = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { io.disconnect(); mech3dInit(); }
+  }, { rootMargin: '800px 0px' });
+  io.observe(host);
 })();

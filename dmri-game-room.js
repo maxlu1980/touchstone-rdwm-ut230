@@ -7,6 +7,8 @@
 window.DMRIRoom = (function () {
   'use strict';
 
+  var COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
   // geometry constants
   var FY = -4.2;          // room floor
   var CY = -1.35;         // room ceiling (underside of roof slab)
@@ -25,7 +27,7 @@ window.DMRIRoom = (function () {
   function tex(c) {
     var t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = 8;
+    t.anisotropy = COARSE ? 4 : 8;
     t.encoding = THREE.sRGBEncoding;
     return t;
   }
@@ -33,7 +35,7 @@ window.DMRIRoom = (function () {
   function texLin(c) {
     var t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = 8;
+    t.anisotropy = COARSE ? 4 : 8;
     return t;
   }
   // grey-scale height canvas -> tangent-space normal map (matches the rooftop world's pipeline)

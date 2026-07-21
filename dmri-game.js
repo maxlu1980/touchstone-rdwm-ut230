@@ -12,10 +12,13 @@
 
   // ---------- renderer / scene ----------
   var canvas = document.getElementById('game');
+  // touch devices: lower DPR cap + hard PCF shadows — mid-range phones
+  // can't sustain full-res soft shadows at dpr 2
+  var COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = COARSE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
@@ -266,13 +269,25 @@
       feed(GT(muted ? 'fd.audioMuted' : 'fd.audioOn'));
     }
     if (e.code === 'Escape' && !locked && started && !finished && !paused) {
-      paused = true;
-      el.pause.classList.add('show');
+      doPause();
     }
   });
   addEventListener('keyup', function (e) { keys[e.code] = false; });
 
   var locked = false, paused = true, noLock = false, started = false;
+  // central pause: freezes the run, remembers when, and silences audio.
+  // pausedAt lets resume shift t0 so paused time never counts against the score.
+  var pausedAt = 0;
+  function doPause() {
+    if (paused || !started || finished) return;
+    paused = true;
+    pausedAt = performance.now();
+    el.pause.classList.add('show');
+    try { if (AC && AC.state === 'running') AC.suspend(); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) doPause();   // app switch / screen lock on mobile
+  });
   function enterFallback() {
     if (noLock || isTouch) return;
     noLock = true;
@@ -288,8 +303,7 @@
   document.addEventListener('pointerlockchange', function () {
     locked = document.pointerLockElement === canvas;
     if (!locked && !finished && started && !isTouch && !noLock) {
-      paused = true;
-      el.pause.classList.add('show');
+      doPause();
     }
   });
 
@@ -321,20 +335,26 @@
   if (isTouch) {
     var stick = document.getElementById('stick'), knob = document.getElementById('stickKnob');
     var sid = null;
-    stick.addEventListener('pointerdown', function (e) { sid = e.pointerId; stick.setPointerCapture(sid); });
-    stick.addEventListener('pointermove', function (e) {
-      if (e.pointerId !== sid) return;
-      var r = stick.getBoundingClientRect();
-      var dx = (e.clientX - r.left - 55) / 55, dy = (e.clientY - r.top - 55) / 55;
+    function stickAt(e) {
+      var r = stick.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2;
+      var dx = (e.clientX - r.left - cx) / cx, dy = (e.clientY - r.top - cy) / cy;
       var m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
       stickVec = [dx, dy];
-      knob.style.transform = 'translate(' + dx * 28 + 'px,' + dy * 28 + 'px)';
+      knob.style.transform = 'translate(' + dx * cx * 0.52 + 'px,' + dy * cy * 0.52 + 'px)';
+    }
+    stick.addEventListener('pointerdown', function (e) { sid = e.pointerId; stick.setPointerCapture(sid); stickAt(e); });
+    stick.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== sid) return;
+      stickAt(e);
     });
     ['pointerup', 'pointercancel'].forEach(function (ev) {
       stick.addEventListener(ev, function () { sid = null; stickVec = [0, 0]; knob.style.transform = ''; });
     });
     var lookId = null, llx = 0, lly = 0;
-    canvas.addEventListener('pointerdown', function (e) { lookId = e.pointerId; llx = e.clientX; lly = e.clientY; });
+    canvas.addEventListener('pointerdown', function (e) {
+      if (e.clientX < innerWidth / 2) return;   // left half belongs to the move stick — a stray left thumb must not yank the camera
+      lookId = e.pointerId; llx = e.clientX; lly = e.clientY;
+    });
     canvas.addEventListener('pointermove', function (e) {
       if (e.pointerId !== lookId) return;
       yaw -= (e.clientX - llx) * 0.004;
@@ -345,9 +365,18 @@
       canvas.addEventListener(ev, function (e) { if (e.pointerId === lookId) lookId = null; });
     });
     var act = document.getElementById('actBtn');
-    act.addEventListener('pointerdown', function () { holding = true; });
+    act.addEventListener('pointerdown', function (e) { e.preventDefault(); if (started && !paused && !finished) holding = true; });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
       act.addEventListener(ev, function () { holding = false; });
+    });
+    document.getElementById('pauseBtn').addEventListener('click', function () {
+      doPause();
+    });
+    slots.forEach(function (s, k) {
+      s.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (started && !paused && !finished) equip(k);
+      });
     });
   }
 
@@ -365,6 +394,8 @@
   });
   el.resumeBtn.addEventListener('click', function () {
     el.pause.classList.remove('show');
+    if (pausedAt) { t0 += performance.now() - pausedAt; pausedAt = 0; }   // paused time doesn't count
+    try { if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {}
     paused = false;
     if (!isTouch) lock();
   });
@@ -552,7 +583,7 @@
       if (keys.KeyA || keys.ArrowLeft) mvR -= 1;
       mvF -= stickVec[1]; mvR += stickVec[0];
     }
-    var run = (keys.ShiftLeft || keys.ShiftRight) ? 5.6 : 3.4;
+    var run = (keys.ShiftLeft || keys.ShiftRight || Math.hypot(stickVec[0], stickVec[1]) > 0.94) ? 5.6 : 3.4;
     if (area === 'lower') run *= 0.8;
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     var rx = Math.cos(yaw), rz = -Math.sin(yaw);

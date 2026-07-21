@@ -59,6 +59,13 @@
     'keys.mute':      { en: 'mute', zh: '靜音', ja: 'ミュート', vi: 'tắt tiếng', ms: 'senyap' },
     'keys.pause':     { en: 'pause', zh: '暫停', ja: '一時停止', vi: 'tạm dừng', ms: 'jeda' },
 
+    // ---- touch legend ----
+    'keys.tmove':     { en: 'Left stick — move · full tilt to run', zh: '左搖桿 — 移動，推到底奔跑', ja: '左スティック — 移動・倒し切りで走る', vi: 'Cần trái — di chuyển · đẩy hết để chạy', ms: 'Kayu kiri — gerak · tolak penuh untuk lari' },
+    'keys.tlook':     { en: 'Drag screen — look around', zh: '拖拽畫面 — 環視四周', ja: '画面ドラッグ — 視点移動', vi: 'Kéo màn hình — nhìn quanh', ms: 'Seret skrin — lihat sekeliling' },
+    'keys.tact':      { en: 'Hold ACT — use tool', zh: '按住「操作」— 使用工具', ja: '「操作」長押し — 工具を使用', vi: 'Giữ nút thao tác — dùng dụng cụ', ms: 'Tahan butang — guna alat' },
+    'keys.ttool':     { en: 'Tap toolbar — switch tool', zh: '點選工具列 — 切換工具', ja: 'ツールバーをタップ — 工具切替', vi: 'Chạm thanh dụng cụ — đổi dụng cụ', ms: 'Ketik bar alat — tukar alat' },
+    'ui.rotate':      { en: 'Rotate to landscape for a wider view', zh: '建議橫向持機，視野更寬', ja: '横向きにすると視野が広がります', vi: 'Xoay ngang máy để có tầm nhìn rộng hơn', ms: 'Pusing melintang untuk pandangan lebih luas' },
+
     // ---- pause ----
     'pause.eyebrow':  { en: 'Operation paused', zh: '作業已暫停', ja: '作業を一時停止', vi: 'Đã tạm dừng', ms: 'Operasi dijeda' },
     'pause.title':    { en: 'On standby', zh: '待命中', ja: '待機中', vi: 'Đang chờ', ms: 'Dalam sedia' },

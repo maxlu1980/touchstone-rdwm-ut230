@@ -2695,8 +2695,8 @@
     const css = `
       .quotation-section { padding: 100px 0; background: var(--bg); border-top: 1px solid var(--border); position: relative; }
       .quotation-section .container { max-width: 1480px; }
-      .q-grid { display: grid; grid-template-columns: 480px 1fr; gap: 40px; margin-top: 40px; align-items: start; }
-      @media (max-width: 1180px){ .q-grid { grid-template-columns: 1fr; } }
+      .q-grid { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 40px; margin-top: 40px; align-items: start; }
+      @media (max-width: 1180px){ .q-grid { grid-template-columns: minmax(0, 1fr); } }
       .q-form { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; overflow-x: hidden; padding-right: 8px; min-width: 0; }
       .q-form::-webkit-scrollbar { width: 6px; } .q-form::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
       .q-panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; min-width: 0; }
@@ -2796,7 +2796,7 @@
         font-size: 11px; line-height: 1.5; white-space: pre;
       }
 
-      .q-preview-wrap { }
+      .q-preview-wrap { min-width: 0; max-width: 100%; }
       .q-preview-label { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Georgia', sans-serif; }
       .q-a4-frame { background: var(--ts-gray-100); padding: 24px; border: 1px solid var(--border); border-radius: 4px; box-shadow: var(--ts-shadow-md); overflow: auto; max-height: calc(100vh - 60px); }
       .q-a4 { width: 794px; min-height: 1123px; background: #fff; color: #2A1F05; padding: 50px 50px; font-family: 'Noto Sans TC','Noto Sans JP','Helvetica Neue',sans-serif; font-size: 11px; line-height: 1.5; margin: 0 auto; }

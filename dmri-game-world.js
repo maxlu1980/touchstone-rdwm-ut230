@@ -8,6 +8,7 @@
 window.DMRIWorld = (function () {
   'use strict';
 
+  var COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var _seed = 13;
   function rnd() { _seed = (_seed * 16807) % 2147483647; return (_seed - 1) / 2147483646; }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -17,7 +18,7 @@ window.DMRIWorld = (function () {
   function canvasTex(c, srgb) {
     var t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = 8;
+    t.anisotropy = COARSE ? 4 : 8;
     if (srgb) t.encoding = THREE.sRGBEncoding;
     return t;
   }
@@ -172,7 +173,7 @@ window.DMRIWorld = (function () {
   SCANS = [[LC[0] + 0.15, LC[1] + 0.1], [LC[0] - 0.95, LC[1] + 0.75], [LC[0] + 0.85, LC[1] - 0.85]];
 
   // ---------- floor decal system ----------
-  var DEC = { x0: -2.6, z0: -5.8, w: 10.4, h: 10.4, px: 1024 };
+  var DEC = { x0: -2.6, z0: -5.8, w: 10.4, h: 10.4, px: COARSE ? 512 : 1024 };
   var PXM = DEC.px / DEC.w;             // pixels per metre
   function w2c(x, z) { return [(x - DEC.x0) * PXM, (z - DEC.z0) / DEC.h * DEC.px]; }
   function buildDecal(scene) {
@@ -966,7 +967,7 @@ window.DMRIWorld = (function () {
     var sun = new THREE.DirectionalLight(0xfff2dc, 1.55);   // warm midday sun
     sun.position.set(26, 36, 12);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(COARSE ? 1024 : 2048, COARSE ? 1024 : 2048);
     sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
     sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
     sun.shadow.camera.far = 90;
