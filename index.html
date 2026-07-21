@@ -20,6 +20,11 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.7);}
 nav.lg-dark .nav-menu-btn{background:rgba(255,255,255,0.10);border-color:rgba(254,218,72,0.28);color:var(--olive-200);}
 @media (max-width:1180px){.nav-menu-btn{display:inline-flex;}}
+/* liquid-glass.css sets nav{overflow:hidden} to clip its light overlay to the
+   capsule — that also clips the dropdown into the 58px pill, so nothing shows.
+   Relax it only while the menu is open (nav::after self-clips via
+   border-radius:inherit, so the capsule still looks right). */
+nav.nav-open{overflow:visible;}
 nav.nav-open .nav-links{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;
   background:rgba(255,255,255,0.82);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
   border:1px solid rgba(62,45,1,0.15);border-radius:18px;box-shadow:0 24px 48px -28px rgba(62,45,1,0.4);
